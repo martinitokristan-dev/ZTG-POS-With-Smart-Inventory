@@ -5,6 +5,7 @@ namespace App\Services\Employees;
 use App\Models\User;
 use App\Models\StaffVerificationToken;
 use App\Enums\UserStatus;
+use App\Services\UserManagement\Validators\PrivilegeEscalationValidator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -14,8 +15,17 @@ use Illuminate\Validation\ValidationException;
 
 class EmployeeService
 {
+    protected PrivilegeEscalationValidator $privilegeValidator;
+
+    public function __construct(?PrivilegeEscalationValidator $privilegeValidator = null)
+    {
+        $this->privilegeValidator = $privilegeValidator ?? app(PrivilegeEscalationValidator::class);
+    }
+
     /**
      * Get all employees.
+     *
+     * @return Collection<int, User>
      */
     public function getAll(): Collection
     {
@@ -24,9 +34,15 @@ class EmployeeService
 
     /**
      * Create a new employee user.
+     *
+     * @param  array<string, mixed>  $data
+     * @param  User|null             $actor  Authenticated user performing the action.
+     * @return User
      */
-    public function createEmployee(array $data): User
+    public function createEmployee(array $data, ?User $actor = null): User
     {
+        $this->privilegeValidator->assertCanCreateEmployee($actor ?? auth()->user(), (string) ($data['role'] ?? ''));
+
         if (empty($data['status'])) {
             $data['status'] = UserStatus::ACTIVE;
         }
@@ -59,9 +75,16 @@ class EmployeeService
 
     /**
      * Update an employee's details.
+     *
+     * @param  User                  $employee
+     * @param  array<string, mixed>  $data
+     * @param  User|null             $actor  Authenticated user performing the action.
+     * @return User
      */
-    public function updateEmployee(User $employee, array $data): User
+    public function updateEmployee(User $employee, array $data, ?User $actor = null): User
     {
+        $this->privilegeValidator->assertCanModifyEmployee($actor ?? auth()->user(), $employee, $data);
+
         $passwordChanged = false;
         if (!empty($data['password'])) {
             if (empty($data['pin'])) {
@@ -86,9 +109,16 @@ class EmployeeService
     /**
      * Toggle an employee's status between Active and Inactive.
      * Cannot deactivate the default admin (id=1 or username=admin).
+     *
+     * @param  User       $employee
+     * @param  User|null  $actor  Authenticated user performing the action.
+     * @return User
+     * @throws ValidationException
      */
-    public function toggleStatus(User $employee): User
+    public function toggleStatus(User $employee, ?User $actor = null): User
     {
+        $this->privilegeValidator->assertCanToggleEmployee($actor ?? auth()->user(), $employee);
+
         if ($employee->id === 1 || $employee->username === 'admin') {
             throw ValidationException::withMessages([
                 'employee' => ['Cannot deactivate the default administrator (admin).'],
@@ -112,9 +142,15 @@ class EmployeeService
     /**
      * Revoke any existing verification tokens for the employee and issue a fresh one,
      * then resend the staff activation email. Used by admin when staff misses the original email.
+     *
+     * @param  User       $employee
+     * @param  User|null  $actor  Authenticated user performing the action.
+     * @return void
      */
-    public function resendVerification(User $employee): void
+    public function resendVerification(User $employee, ?User $actor = null): void
     {
+        $this->privilegeValidator->assertCanResendVerification($actor ?? auth()->user(), $employee);
+
         if (empty($employee->email)) {
             throw new \InvalidArgumentException('This staff account has no email address on file.');
         }

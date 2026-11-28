@@ -29,6 +29,7 @@ api.interceptors.response.use(
         if (error.response && error.response.status === 401) {
             removeAuthToken();
             removeAuthUser();
+            window.dispatchEvent(new Event('auth_user_updated'));
             if (window.location.pathname !== '/login') {
                 window.location.href = '/login';
             }

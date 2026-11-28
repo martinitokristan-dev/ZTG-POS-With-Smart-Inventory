@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../../shared/api';
+import { getAuthToken, getAuthUser, clearAuth } from '../../../../shared/auth';
 import { useProducts } from '../../../../contexts/ProductContext';
 import { resetDashboardCache } from '../../../../shared/hooks/useDashboardCache';
 import { resetReportsCache } from '../../../../shared/hooks/useReportsCache';
-import echo from '../../../../lib/echo';
+import echo, { canSubscribeChannel } from '../../../../lib/echo';
 import { confirmDialog } from '../../../../shared/utils/confirmDialog';
 import { showToast } from '../../../../utils/toast';
 
@@ -220,57 +221,61 @@ export default function useProductManagement() {
     }, [search, categoryId, statusFilter, viewMode, restockSearch, restockCategory, page]);
 
     useEffect(() => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+        const token = getAuthToken();
+        const user = getAuthUser();
         let productChannel = null;
         let inventoryChannel = null;
 
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            if (['Admin', 'Supervisor'].includes(user.role)) {
-                 productChannel = echo.private('products')
-                    .listen('.ProductUpdated', (e) => {
-                        const updateProductRecursively = (products) => {
-                            return products.map(p => {
-                                if (p.id === e.productId) {
-                                    return { ...p, ...e.changedFields };
-                                }
-                                if (p.variants && p.variants.length > 0) {
-                                    return { ...p, variants: updateProductRecursively(p.variants) };
-                                }
-                                return p;
-                            });
-                        };
-                        setProducts(prev => updateProductRecursively(prev));
-                    });
+        const handleProductUpdated = (e) => {
+            const updateProductRecursively = (products) => {
+                return products.map(p => {
+                    if (p.id === e.productId) {
+                        return { ...p, ...e.changedFields };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        return { ...p, variants: updateProductRecursively(p.variants) };
+                    }
+                    return p;
+                });
+            };
+            setProducts(prev => updateProductRecursively(prev));
+        };
 
-                 inventoryChannel = echo.private('inventory')
-                    .listen('.InventoryUpdated', (e) => {
-                        const updateProductRecursively = (products) => {
-                            return products.map(p => {
-                                if (p.id === e.productId) {
-                                    return { ...p, stock: e.newQuantity, sales_count: e.salesCount };
-                                }
-                                if (p.variants && p.variants.length > 0) {
-                                    return { ...p, variants: updateProductRecursively(p.variants) };
-                                }
-                                return p;
-                            });
-                        };
-                        setProducts(prev => updateProductRecursively(prev));
-                    });
+        const handleInventoryUpdated = (e) => {
+            const updateProductRecursively = (products) => {
+                return products.map(p => {
+                    if (p.id === e.productId) {
+                        return { ...p, stock: e.newQuantity, sales_count: e.salesCount };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        return { ...p, variants: updateProductRecursively(p.variants) };
+                    }
+                    return p;
+                });
+            };
+            setProducts(prev => updateProductRecursively(prev));
+        };
+
+        if (token && user) {
+            if (canSubscribeChannel(user, 'products')) {
+                productChannel = echo.private('products')
+                    .listen('.ProductUpdated', handleProductUpdated);
+            }
+
+            if (canSubscribeChannel(user, 'inventory')) {
+                inventoryChannel = echo.private('inventory')
+                    .listen('.InventoryUpdated', handleInventoryUpdated);
             }
         }
 
         return () => {
-            // stopListening removes only this hook's callbacks — do NOT call
-            // echo.leaveChannel() here, which would destroy the global
-            // ProductContext and InventoryContext Pusher subscriptions.
+            // Pass exact callback references so stopListening unbinds ONLY this hook's
+            // listeners without disturbing ProductContext / InventoryContext global listeners.
             if (productChannel) {
-                productChannel.stopListening('.ProductUpdated');
+                productChannel.stopListening('.ProductUpdated', handleProductUpdated);
             }
             if (inventoryChannel) {
-                inventoryChannel.stopListening('.InventoryUpdated');
+                inventoryChannel.stopListening('.InventoryUpdated', handleInventoryUpdated);
             }
         };
     }, []);
@@ -407,7 +412,8 @@ export default function useProductManagement() {
             const nav = pendingNavigation;
             setPendingNavigation(null);
             if (nav.isLogout) {
-                localStorage.clear();
+                clearAuth();
+                window.dispatchEvent(new Event('auth_user_updated'));
                 navigate('/login');
             } else if (nav.targetPath) {
                 navigate(nav.targetPath);
@@ -429,7 +435,8 @@ export default function useProductManagement() {
             const nav = pendingNavigation;
             setPendingNavigation(null);
             if (nav.isLogout) {
-                localStorage.clear();
+                clearAuth();
+                window.dispatchEvent(new Event('auth_user_updated'));
                 navigate('/login');
             } else if (nav.targetPath) {
                 navigate(nav.targetPath);

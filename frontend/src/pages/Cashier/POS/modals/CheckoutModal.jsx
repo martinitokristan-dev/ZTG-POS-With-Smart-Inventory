@@ -247,8 +247,8 @@ export default function CheckoutModal({
             date: new Date(completedTx.created_at || completedTx.date || Date.now()).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }),
             customer: completedTx.customer?.name || 'Walk-in',
             phone: completedTx.customer?.phone || '',
-            buyerTin: completedTx.customer?.tin || '',
-            buyerAddress: completedTx.customer?.address || '',
+            buyerTin: completedTx.customer_tin || completedTx.customer?.tin || '',
+            buyerAddress: completedTx.customer_address || completedTx.customer?.address || '',
             items: mappedItems,
             total: completedTx.amount,
             // Every peso discount on this invoice: the order discount plus each line's item discount.
@@ -282,6 +282,8 @@ export default function CheckoutModal({
         const user = userStr ? JSON.parse(userStr) : {};
         const cashierName = completedTx.cashier?.full_name || completedTx.cashier?.name || user.full_name || user.name || 'Cashier';
         const checkerName = completedTx.checker?.name || completedTx.checker?.checker_name || null;
+        const buyerTin = completedTx.customer_tin || completedTx.customer?.tin || '';
+        const buyerAddress = completedTx.customer_address || completedTx.customer?.address || '';
         
         // Business info from snapshot
         let cachedBiz = {};
@@ -414,6 +416,22 @@ export default function CheckoutModal({
                                         <div style={{ textAlign: checkerName ? 'right' : 'left' }}>
                                             <span style={{ color: '#64748B', fontSize: '11.5px' }}>Phone:</span>
                                             <div style={{ fontWeight: '500', color: '#1E293B' }}>{completedTx.customer.phone}</div>
+                                        </div>
+                                    )}
+                                    {(buyerTin || buyerAddress) && (
+                                        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: buyerTin && buyerAddress ? '1fr 1fr' : '1fr', gap: '6px 16px' }}>
+                                            {buyerTin && (
+                                                <div>
+                                                    <span style={{ color: '#64748B', fontSize: '11.5px' }}>Buyer&apos;s TIN:</span>
+                                                    <div style={{ fontWeight: '500', color: '#1E293B' }}>{buyerTin}</div>
+                                                </div>
+                                            )}
+                                            {buyerAddress && (
+                                                <div style={{ textAlign: buyerTin ? 'right' : 'left' }}>
+                                                    <span style={{ color: '#64748B', fontSize: '11.5px' }}>Business Address:</span>
+                                                    <div style={{ fontWeight: '500', color: '#1E293B' }}>{buyerAddress}</div>
+                                                </div>
+                                            )}
                                         </div>
                                     )}
                                 </div>

@@ -4,11 +4,19 @@ namespace App\Services\UserManagement;
 
 use App\Models\User;
 use App\Models\UserPermissionOverride;
+use App\Services\UserManagement\Validators\PrivilegeEscalationValidator;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Support\Facades\DB;
 
 class UserPermissionService
 {
+    protected PrivilegeEscalationValidator $privilegeValidator;
+
+    public function __construct(?PrivilegeEscalationValidator $privilegeValidator = null)
+    {
+        $this->privilegeValidator = $privilegeValidator ?? app(PrivilegeEscalationValidator::class);
+    }
+
     /**
      * Get effective permissions and raw overrides for a user.
      *
@@ -41,12 +49,15 @@ class UserPermissionService
     /**
      * Save custom permission overrides for a specific user.
      *
-     * @param User $user
-     * @param array<string, array<string, mixed>> $overrides
+     * @param User                                 $user
+     * @param array<string, array<string, mixed>>  $overrides
+     * @param User|null                            $actor  Authenticated user performing the action.
      * @return array<string, mixed>
      */
-    public function saveUserOverrides(User $user, array $overrides): array
+    public function saveUserOverrides(User $user, array $overrides, ?User $actor = null): array
     {
+        $this->privilegeValidator->assertCanUpdateUserOverrides($actor ?? auth()->user(), $user, $overrides);
+
         DB::transaction(function () use ($user, $overrides) {
             $allModules = array_keys(RolePermissionSeeder::MODULES);
 
@@ -77,11 +88,14 @@ class UserPermissionService
     /**
      * Reset all custom overrides for a user, restoring their base role permissions.
      *
-     * @param User $user
+     * @param User      $user
+     * @param User|null $actor  Authenticated user performing the action.
      * @return array<string, mixed>
      */
-    public function resetUserOverrides(User $user): array
+    public function resetUserOverrides(User $user, ?User $actor = null): array
     {
+        $this->privilegeValidator->assertCanResetUserOverrides($actor ?? auth()->user(), $user);
+
         $user->permissionOverrides()->delete();
         return $this->getUserPermissionSummary($user->fresh());
     }

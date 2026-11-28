@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateEmployeeRequest;
 use App\Models\User;
 use App\Services\Employees\EmployeeService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
 {
@@ -30,7 +31,7 @@ class EmployeeController extends Controller
      */
     public function store(StoreEmployeeRequest $request): JsonResponse
     {
-        $employee = $this->employeeService->createEmployee($request->validated());
+        $employee = $this->employeeService->createEmployee($request->validated(), $request->user());
 
         return response()->json([
             'message' => 'Employee created successfully.',
@@ -43,7 +44,7 @@ class EmployeeController extends Controller
      */
     public function update(UpdateEmployeeRequest $request, User $employee): JsonResponse
     {
-        $updatedEmployee = $this->employeeService->updateEmployee($employee, $request->validated());
+        $updatedEmployee = $this->employeeService->updateEmployee($employee, $request->validated(), $request->user());
 
         return response()->json([
             'message' => 'Employee updated successfully.',
@@ -54,9 +55,9 @@ class EmployeeController extends Controller
     /**
      * Toggle status (active/inactive) for the employee.
      */
-    public function toggle(User $employee): JsonResponse
+    public function toggle(Request $request, User $employee): JsonResponse
     {
-        $updatedEmployee = $this->employeeService->toggleStatus($employee);
+        $updatedEmployee = $this->employeeService->toggleStatus($employee, $request->user());
 
         return response()->json([
             'message' => 'Employee status toggled successfully.',
@@ -68,10 +69,12 @@ class EmployeeController extends Controller
      * Resend the staff verification email (admin action).
      * Generates a fresh token + temp password and re-locks the account until verified.
      */
-    public function resendVerification(User $employee): JsonResponse
+    public function resendVerification(Request $request, User $employee): JsonResponse
     {
         try {
-            $this->employeeService->resendVerification($employee);
+            $this->employeeService->resendVerification($employee, $request->user());
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            throw $e;
         } catch (\InvalidArgumentException $e) {
             return response()->json(['message' => $e->getMessage()], 422);
         } catch (\Throwable $e) {

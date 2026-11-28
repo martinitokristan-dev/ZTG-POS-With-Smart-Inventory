@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import api from '../api';
 import { PAGINATED_CACHE_MAX_PAGES } from '../../config/constants';
 
@@ -46,14 +46,17 @@ export default function usePaginatedCache(storeName, endpoint, params) {
     const [refreshKey, setRefreshKey] = useState(0);
 
     const paramsStr = JSON.stringify(params);
+    const pageRef = useRef(page);
+    pageRef.current = page;
 
-    const refetch = () => {
-        if (caches[storeName] && caches[storeName].pages[page]) {
-            delete caches[storeName].pages[page];
-            caches[storeName].lru = caches[storeName].lru.filter(p => p !== page);
+    const refetch = useCallback(() => {
+        const currentPage = pageRef.current;
+        if (caches[storeName] && caches[storeName].pages[currentPage]) {
+            delete caches[storeName].pages[currentPage];
+            caches[storeName].lru = caches[storeName].lru.filter(p => p !== currentPage);
         }
         setRefreshKey(prev => prev + 1);
-    };
+    }, [storeName]);
 
     useEffect(() => {
         if (!caches[storeName]) {

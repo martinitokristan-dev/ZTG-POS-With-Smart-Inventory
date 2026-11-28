@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import api from '../../../../shared/api';
+import { getAuthToken, getAuthUser } from '../../../../shared/auth';
 import { useInventory as useGlobalInventory } from '../../../../contexts/InventoryContext';
 import { useProducts as useGlobalProducts } from '../../../../contexts/ProductContext';
 import { flattenToSellableSKUs } from '../../../../shared/utils/skuHelpers';
 import useFindAndHighlight from '../../../../shared/hooks/useFindAndHighlight';
-import echo from '../../../../lib/echo';
+import echo, { canSubscribeChannel } from '../../../../lib/echo';
 
 const productRowSelector = (id) => `[data-product-id="${id}"]`;
 
@@ -86,54 +87,61 @@ export function useInventory() {
 
     // Listen for real-time inventory updates on active page dataset
     useEffect(() => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+        const token = getAuthToken();
+        const user = getAuthUser();
         let productChannel = null;
         let inventoryChannel = null;
 
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            if (['Admin', 'Supervisor', 'Cashier', 'Checker'].includes(user.role)) {
-                productChannel = echo.private('products')
-                    .listen('.ProductUpdated', (e) => {
-                        const updateProductRecursively = (products) => {
-                            return products.map(p => {
-                                if (p.id === e.productId) {
-                                    return { ...p, ...e.changedFields };
-                                }
-                                if (p.variants && p.variants.length > 0) {
-                                    return { ...p, variants: updateProductRecursively(p.variants) };
-                                }
-                                return p;
-                            });
-                        };
-                        setPaginatedProducts(prev => updateProductRecursively(prev));
-                    });
+        const handleProductUpdated = (e) => {
+            const updateProductRecursively = (products) => {
+                return products.map(p => {
+                    if (p.id === e.productId) {
+                        return { ...p, ...e.changedFields };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        return { ...p, variants: updateProductRecursively(p.variants) };
+                    }
+                    return p;
+                });
+            };
+            setPaginatedProducts(prev => updateProductRecursively(prev));
+        };
 
+        const handleInventoryUpdated = (e) => {
+            const updateProductRecursively = (products) => {
+                return products.map(p => {
+                    if (p.id === e.productId) {
+                        return { ...p, stock: e.newQuantity, sales_count: e.salesCount };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        return { ...p, variants: updateProductRecursively(p.variants) };
+                    }
+                    return p;
+                });
+            };
+            setPaginatedProducts(prev => updateProductRecursively(prev));
+        };
+
+        if (token && user) {
+            if (canSubscribeChannel(user, 'products')) {
+                productChannel = echo.private('products')
+                    .listen('.ProductUpdated', handleProductUpdated);
+            }
+
+            if (canSubscribeChannel(user, 'inventory')) {
                 inventoryChannel = echo.private('inventory')
-                    .listen('.InventoryUpdated', (e) => {
-                        const updateProductRecursively = (products) => {
-                            return products.map(p => {
-                                if (p.id === e.productId) {
-                                    return { ...p, stock: e.newQuantity, sales_count: e.salesCount };
-                                }
-                                if (p.variants && p.variants.length > 0) {
-                                    return { ...p, variants: updateProductRecursively(p.variants) };
-                                }
-                                return p;
-                            });
-                        };
-                        setPaginatedProducts(prev => updateProductRecursively(prev));
-                    });
+                    .listen('.InventoryUpdated', handleInventoryUpdated);
             }
         }
 
         return () => {
+            // Pass exact callback references so stopListening unbinds ONLY this hook's
+            // listeners without disturbing ProductContext / InventoryContext global listeners.
             if (productChannel) {
-                productChannel.stopListening('.ProductUpdated');
+                productChannel.stopListening('.ProductUpdated', handleProductUpdated);
             }
             if (inventoryChannel) {
-                inventoryChannel.stopListening('.InventoryUpdated');
+                inventoryChannel.stopListening('.InventoryUpdated', handleInventoryUpdated);
             }
         };
     }, []);

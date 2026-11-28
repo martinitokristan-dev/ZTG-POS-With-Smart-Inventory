@@ -79,11 +79,8 @@ class CheckoutService
             // 5. Apply stock updates (consolidated from processor)
             $processor->applyStockUpdates();
 
-            // 6. Upsert customer by name
-            $customer = Customer::firstOrCreate(
-                ['name' => $data['customer_name']],
-                ['phone' => $data['customer_phone'] ?? null]
-            );
+            // 6. Resolve customer (persisting buyer TIN & address without polluting shared Walk-in records)
+            $customer = $this->resolveCustomer($data);
 
             // 7. Resolve SI / OR Number:
             //    - If cashier typed a value → use it directly (counter does NOT advance)
@@ -295,6 +292,84 @@ class CheckoutService
     public function buildPaymentMethodString(array $data): string
     {
         return $data['payment_method'];
+    }
+
+    /**
+     * Resolve or create the customer record for a checkout, persisting buyer TIN and address.
+     *
+     * Named customers are upserted by name and updated with any newly supplied phone, TIN, or
+     * address. Walk-in sales that include a buyer TIN or address get their own Customer row so
+     * that invoice keeps its exact BIR buyer details without polluting future Walk-in sales.
+     *
+     * @param  array<string, mixed>  $data  Validated checkout payload.
+     * @return Customer
+     */
+    private function resolveCustomer(array $data): Customer
+    {
+        $name    = trim((string) ($data['customer_name'] ?? 'Walk-in'));
+        $phone   = $this->nullIfBlank($data['customer_phone'] ?? null);
+        $tin     = $this->nullIfBlank($data['customer_tin'] ?? null);
+        $address = $this->nullIfBlank($data['customer_address'] ?? null);
+
+        if ($this->isWalkInName($name)) {
+            if ($tin !== null || $address !== null) {
+                return Customer::create([
+                    'name'    => $name,
+                    'phone'   => $phone,
+                    'tin'     => $tin,
+                    'address' => $address,
+                ]);
+            }
+
+            $sharedWalkIn = Customer::where('name', $name)
+                ->whereNull('tin')
+                ->whereNull('address')
+                ->first();
+
+            return $sharedWalkIn ?? Customer::create([
+                'name'    => $name,
+                'phone'   => $phone,
+                'tin'     => null,
+                'address' => null,
+            ]);
+        }
+
+        $customer = Customer::firstOrCreate(
+            ['name' => $name],
+            [
+                'phone'   => $phone,
+                'tin'     => $tin,
+                'address' => $address,
+            ]
+        );
+
+        if (! $customer->wasRecentlyCreated) {
+            $updates = array_filter([
+                'phone'   => $phone,
+                'tin'     => $tin,
+                'address' => $address,
+            ], fn ($value) => $value !== null);
+
+            if ($updates !== []) {
+                $customer->update($updates);
+            }
+        }
+
+        return $customer;
+    }
+
+    // True for generic walk-in customer placeholders whose shared row must stay anonymous.
+    private function isWalkInName(string $name): bool
+    {
+        return Customer::isWalkInName($name);
+    }
+
+    // Trim an optional string input and convert blank values to null.
+    private function nullIfBlank(?string $value): ?string
+    {
+        $trimmed = trim((string) ($value ?? ''));
+
+        return $trimmed === '' ? null : $trimmed;
     }
 
     /**

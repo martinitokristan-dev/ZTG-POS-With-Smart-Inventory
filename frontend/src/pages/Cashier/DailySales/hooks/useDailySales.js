@@ -1,6 +1,7 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import usePaginatedCache, { invalidateCachePage } from '../../../../shared/hooks/usePaginatedCache';
-import echo from '../../../../lib/echo';
+import echo, { canSubscribeChannel } from '../../../../lib/echo';
+import { getAuthToken, getAuthUser } from '../../../../shared/auth';
 import { getLineItemName, getLineItemPartNo } from '../../../../shared/utils/lineItemDisplay';
 
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
@@ -60,8 +61,9 @@ export default function useDailySales() {
         return params;
     }, [timeFilter, cashierId]);
 
+    const storeKey = `daily-sales-${cashierId || 'all'}-${timeFilter}`;
     const { data: transactions, loading, page, setPage, pagination, summary, refetch } = usePaginatedCache(
-        `daily-sales-${cashierId || 'all'}-${timeFilter}`,
+        storeKey,
         '/transactions',
         queryParams
     );
@@ -71,33 +73,37 @@ export default function useDailySales() {
         setPage(1);
     };
 
+    const pageRef = useRef(page);
+    pageRef.current = page;
+    const storeKeyRef = useRef(storeKey);
+    storeKeyRef.current = storeKey;
+    const refetchRef = useRef(refetch);
+    refetchRef.current = refetch;
+
     useEffect(() => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+        const token = getAuthToken();
+        const user = getAuthUser();
         let channel = null;
 
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            const userRole = typeof user.role === 'object' ? (user.role.value || user.role.name) : user.role;
-            if (['Admin', 'Supervisor', 'Cashier', 'Checker'].includes(userRole)) {
-                channel = echo.private('transactions')
-                    .listen('.TransactionCreated', (e) => {
-                        invalidateCachePage(`daily-sales-${cashierId || 'all'}`, page);
-                        refetch();
-                    })
-                    .listen('.TransactionUpdated', (e) => {
-                        invalidateCachePage(`daily-sales-${cashierId || 'all'}`, page);
-                        refetch();
-                    });
-            }
+        const handleTransactionEvent = () => {
+            invalidateCachePage(storeKeyRef.current, pageRef.current);
+            refetchRef.current();
+        };
+
+        if (token && user && canSubscribeChannel(user, 'transactions')) {
+            channel = echo.private('transactions')
+                .listen('.TransactionCreated', handleTransactionEvent)
+                .listen('.TransactionUpdated', handleTransactionEvent);
         }
 
         return () => {
             if (channel) {
+                channel.stopListening('.TransactionCreated', handleTransactionEvent);
+                channel.stopListening('.TransactionUpdated', handleTransactionEvent);
                 echo.leaveChannel('private-transactions');
             }
         };
-    }, [refetch, page, cashierId]);
+    }, []);
 
     // Exclude inventory/system/restock transactions, Voids, Pendings, and 100% fully refunded/returned transactions
     const EXCLUDED_STATUSES = new Set(['Restocked', 'Damaged', 'Security Alert', 'Void', 'Pending', 'Cancelled']);

@@ -50,7 +50,7 @@ class UserPermissionController extends Controller
             'overrides' => 'required|array',
         ]);
 
-        $summary = $this->userPermissionService->saveUserOverrides($user, $validated['overrides']);
+        $summary = $this->userPermissionService->saveUserOverrides($user, $validated['overrides'], $request->user());
 
         return response()->json([
             'message' => "Custom permissions for {$user->username} updated successfully.",
@@ -61,9 +61,9 @@ class UserPermissionController extends Controller
     /**
      * Reset user overrides back to base role defaults.
      */
-    public function reset(User $user): JsonResponse
+    public function reset(Request $request, User $user): JsonResponse
     {
-        $summary = $this->userPermissionService->resetUserOverrides($user);
+        $summary = $this->userPermissionService->resetUserOverrides($user, $request->user());
 
         return response()->json([
             'message' => "Permissions for {$user->username} reset to {$user->role} role defaults.",

@@ -47,7 +47,7 @@ class RoleController extends Controller
             'permissions' => 'nullable|array',
         ]);
 
-        $role = $this->roleService->createRole($validated);
+        $role = $this->roleService->createRole($validated, $request->user());
 
         return response()->json([
             'message' => "Role '{$role->name}' created successfully.",
@@ -77,7 +77,7 @@ class RoleController extends Controller
             'permissions' => 'nullable|array',
         ]);
 
-        $updated = $this->roleService->updateRole($role, $validated);
+        $updated = $this->roleService->updateRole($role, $validated, $request->user());
 
         return response()->json([
             'message' => "Role '{$updated->name}' updated successfully.",
@@ -88,10 +88,10 @@ class RoleController extends Controller
     /**
      * Delete a custom role.
      */
-    public function destroy(Role $role): JsonResponse
+    public function destroy(Request $request, Role $role): JsonResponse
     {
         $roleName = $role->name;
-        $this->roleService->deleteRole($role);
+        $this->roleService->deleteRole($role, $request->user());
 
         return response()->json([
             'message' => "Role '{$roleName}' deleted successfully.",
@@ -120,7 +120,7 @@ class RoleController extends Controller
             'user_id' => 'required|integer|exists:users,id',
         ]);
 
-        $user = $this->roleService->assignUserToRole($role, $validated['user_id']);
+        $user = $this->roleService->assignUserToRole($role, $validated['user_id'], $request->user());
 
         return response()->json([
             'message' => "User '{$user->username}' assigned to role '{$role->name}' successfully.",
@@ -139,7 +139,7 @@ class RoleController extends Controller
             'target_role' => 'nullable|string|exists:roles,name',
         ]);
 
-        $user = $this->roleService->removeUserFromRole($role, $validated['user_id'], $validated['target_role'] ?? null);
+        $user = $this->roleService->removeUserFromRole($role, $validated['user_id'], $validated['target_role'] ?? null, $request->user());
 
         return response()->json([
             'message' => "User '{$user->username}' reassigned from role '{$role->name}' to '{$user->role}'.",

@@ -57,9 +57,7 @@ class ForgotPasswordController extends Controller
             ]);
         }
 
-        $user = User::where('email', $request->email)
-            ->orWhereHas('profile', fn($q) => $q->where('email', $request->email))
-            ->first();
+        $user = User::whereHas('profile', fn($q) => $q->where('email', $request->email))->first();
 
         if (!$user) {
             // Record rate limit hit even on non-existent email to prevent enumeration
@@ -189,9 +187,15 @@ class ForgotPasswordController extends Controller
             ]);
         }
 
-        $user = User::where('email', $request->email)
-            ->orWhereHas('profile', fn($q) => $q->where('email', $request->email))
-            ->first();
+        $user = User::whereHas('profile', fn($q) => $q->where('email', $request->email))->first();
+
+        if (!$user) {
+            DB::table('password_reset_tokens')->where('email', $request->email)->delete();
+
+            throw ValidationException::withMessages([
+                'email' => ['We could not find an account associated with this email address.'],
+            ]);
+        }
 
         // Update password and keep PIN synchronized
         $user->password = Hash::make($request->password);

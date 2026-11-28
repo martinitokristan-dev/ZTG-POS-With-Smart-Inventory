@@ -219,14 +219,8 @@ class ReservationService
             // 2. Calculate total
             $total = array_sum(array_map(fn($i) => $i['price'] * $i['qty'], $data['items']));
 
-            // 3. Upsert customer
-            $customer = Customer::firstOrCreate(
-                ['name' => $data['customer_name']],
-                [
-                    'phone' => $data['customer_phone'] ?? null,
-                    'email' => $data['customer_email'] ?? null,
-                ]
-            );
+            // 3. Resolve customer without attaching generic walk-ins to TIN/address-specific walk-in rows
+            $customer = $this->resolveCustomer($data);
 
             // 4. Generate Order No (Format: RS-YYYY-XXX)
             $orderNo = $this->generateReservationNo();
@@ -483,5 +477,34 @@ class ReservationService
         }
 
         return $candidate;
+    }
+
+    // Resolve a reservation customer without matching generic walk-ins to TIN/address-specific walk-in rows.
+    private function resolveCustomer(array $data): Customer
+    {
+        $name = trim((string) ($data['customer_name'] ?? 'Walk-in')) ?: 'Walk-in';
+        $phone = $data['customer_phone'] ?? null;
+        $email = $data['customer_email'] ?? null;
+
+        if (Customer::isWalkInName($name)) {
+            $existing = Customer::whereRaw('LOWER(name) = ?', [mb_strtolower($name)])
+                ->whereNull('tin')
+                ->whereNull('address')
+                ->first();
+
+            return $existing ?? Customer::create([
+                'name'  => $name,
+                'phone' => $phone,
+                'email' => $email,
+            ]);
+        }
+
+        return Customer::firstOrCreate(
+            ['name' => $name],
+            [
+                'phone' => $phone,
+                'email' => $email,
+            ]
+        );
     }
 }

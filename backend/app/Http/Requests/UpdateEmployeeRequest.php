@@ -2,12 +2,31 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
+use App\Services\UserManagement\Validators\PrivilegeEscalationValidator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateEmployeeRequest extends FormRequest
 {
     public function authorize(): bool
     {
+        $target = $this->route('employee');
+        if ($target instanceof User) {
+            $payload = [];
+            if (is_string($this->input('role'))) {
+                $payload['role'] = $this->input('role');
+            }
+            if (is_string($this->input('status'))) {
+                $payload['status'] = $this->input('status');
+            }
+
+            app(PrivilegeEscalationValidator::class)->assertCanModifyEmployee(
+                $this->user(),
+                $target,
+                $payload
+            );
+        }
+
         return true;
     }
 
@@ -31,6 +50,7 @@ class UpdateEmployeeRequest extends FormRequest
             'password'     => ['nullable', 'string', 'min:6', 'regex:/[A-Z]/', 'regex:/[\W_]/'],
             'pin'          => 'nullable|string|max:50',
             'role'         => [
+                'bail',
                 'required',
                 'string',
                 'max:50',

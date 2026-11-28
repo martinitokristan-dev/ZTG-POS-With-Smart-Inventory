@@ -43,10 +43,15 @@ export default function usePOS() {
             const docTypeStr = payload.doc_type || payload.docType || 'S.I.';
             const amountTenderedVal = paymentObj.amount_tendered ?? payload.amount_tendered ?? null;
 
+            const trimmedTin = (payload.customerTin ?? customerHook.customerTin ?? '').trim();
+            const trimmedAddress = (payload.customerAddress ?? customerHook.customerAddress ?? '').trim();
+
             const res = await api.post('/pos/checkout', {
                 cart: mappedCart,
                 customer_name: (payload.customerName || customerHook.selectedCustomer?.name || customerHook.newCustomerName || 'Walk-in').trim() || 'Walk-in',
                 customer_phone: customerHook.customerPhone || null,
+                customer_tin: trimmedTin || null,
+                customer_address: trimmedAddress || null,
                 checker_id: customerHook.selectedChecker ? customerHook.selectedChecker : null,
                 si_no: payload.si_no || payload.siNo || null,
                 payment_method: paymentMethodStr,
@@ -67,9 +72,9 @@ export default function usePOS() {
                 resetDashboardCache();
                 resetReportsCache();
 
-                // Only reset customer cache if a new customer was registered
+                // Reset customer cache if a new customer was registered or TIN/address details were updated
                 const registeredNewCustomer = !customerHook.selectedCustomer && customerHook.newCustomerName.trim() !== '';
-                if (registeredNewCustomer) { resetCustomerCache(); }
+                if (registeredNewCustomer || trimmedTin || trimmedAddress) { resetCustomerCache(); }
 
                 resetDashboardCache();
                 resetReportsCache();
@@ -83,7 +88,26 @@ export default function usePOS() {
                 customerHook.setCustomerAddress('');
                 customerHook.setExistingCustomerSearch('');
                 customerHook.setSelectedChecker('');
-                return { success: true, transaction: res.data.transaction };
+
+                const serverTx = res.data.transaction;
+                const buyerTin = serverTx?.customer_tin || serverTx?.customer?.tin || trimmedTin || null;
+                const buyerAddress = serverTx?.customer_address || serverTx?.customer?.address || trimmedAddress || null;
+                const enrichedTx = serverTx
+                    ? {
+                        ...serverTx,
+                        customer_tin: buyerTin,
+                        customer_address: buyerAddress,
+                        customer: serverTx.customer
+                            ? {
+                                ...serverTx.customer,
+                                tin: serverTx.customer.tin || buyerTin,
+                                address: serverTx.customer.address || buyerAddress,
+                            }
+                            : serverTx.customer,
+                    }
+                    : serverTx;
+
+                return { success: true, transaction: enrichedTx };
             }
         } catch (err) {
             // err.message is already plain language (shared/api.js interceptor).

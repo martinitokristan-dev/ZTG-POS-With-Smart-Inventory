@@ -9,7 +9,8 @@ import { showToast } from '../../../../utils/toast';
 import { printCollectionReceipt } from '../../../../utils/printReceipt';
 import { getLineItemName } from '../../../../shared/utils/lineItemDisplay';
 import { hasPrice } from '../../../../shared/utils/price';
-import echo from '../../../../lib/echo';
+import { getAuthToken, getAuthUser } from '../../../../shared/auth';
+import echo, { canSubscribeChannel } from '../../../../lib/echo';
 
 const fmt = (n) => `₱${Number(n || 0).toLocaleString('en-US')}`;
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
@@ -189,28 +190,31 @@ export default function useReservations() {
 
     useEffect(() => { loadReservations(); }, [loadReservations]);
 
+    const loadReservationsRef = useRef(loadReservations);
+    loadReservationsRef.current = loadReservations;
+
     useEffect(() => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+        const token = getAuthToken();
+        const user = getAuthUser();
         let channel = null;
 
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            if (['Admin', 'Supervisor', 'Cashier'].includes(user.role)) {
-                channel = echo.private('reservations')
-                    .listen('.ReservationUpdated', (e) => {
-                        resetReservationsCache();
-                        loadReservations();
-                    });
-            }
+        const handleReservationUpdated = () => {
+            resetReservationsCache();
+            loadReservationsRef.current();
+        };
+
+        if (token && user && canSubscribeChannel(user, 'reservations')) {
+            channel = echo.private('reservations')
+                .listen('.ReservationUpdated', handleReservationUpdated);
         }
 
         return () => {
             if (channel) {
+                channel.stopListening('.ReservationUpdated', handleReservationUpdated);
                 echo.leaveChannel('private-reservations');
             }
         };
-    }, [loadReservations]);
+    }, []);
 
     /* ──────────────────────────────────────────────── */
     /* PRODUCT SEARCH (for Add modal)                   */

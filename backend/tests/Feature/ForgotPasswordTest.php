@@ -171,4 +171,73 @@ class ForgotPasswordTest extends TestCase
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['password']);
     }
+
+    public function test_forgot_and_reset_password_query_user_profiles_without_referencing_users_email_column(): void
+    {
+        Mail::fake();
+        Http::fake([
+            'https://api.brevo.com/*' => Http::response(['messageId' => '<test-msg-id@brevo>'], 200),
+        ]);
+
+        User::factory()->create([
+            'email'     => 'mysql.safe@ztg.com',
+            'full_name' => 'MySQL Safe Staff',
+            'status'    => 'Active',
+        ]);
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this->postJson('/api/forgot-password', [
+            'email' => 'mysql.safe@ztg.com',
+        ])->assertStatus(200);
+
+        $plainToken = Str::random(64);
+        DB::table('password_reset_tokens')->where('email', 'mysql.safe@ztg.com')->update([
+            'token'      => Hash::make($plainToken),
+            'created_at' => now(),
+        ]);
+
+        $this->postJson('/api/reset-password', [
+            'email'                 => 'mysql.safe@ztg.com',
+            'token'                 => $plainToken,
+            'password'              => 'SafePass*2026',
+            'password_confirmation' => 'SafePass*2026',
+        ])->assertStatus(200);
+
+        $queries = DB::getQueryLog();
+        DB::disableQueryLog();
+
+        foreach ($queries as $entry) {
+            $sql = strtolower($entry['query']);
+            if (str_contains($sql, 'from "users"') || str_contains($sql, 'from `users`')) {
+                $this->assertStringNotContainsString('where "email"', $sql, 'Must never query dropped users.email column');
+                $this->assertStringNotContainsString('where `email`', $sql, 'Must never query dropped users.email column');
+                $this->assertStringNotContainsString('"users"."email"', $sql, 'Must never query dropped users.email column');
+                $this->assertStringNotContainsString('`users`.`email`', $sql, 'Must never query dropped users.email column');
+            }
+        }
+    }
+
+    public function test_reset_password_returns_422_and_clears_token_when_user_is_missing(): void
+    {
+        $plainToken = Str::random(64);
+        DB::table('password_reset_tokens')->insert([
+            'email'      => 'deleted.staff@ztg.com',
+            'token'      => Hash::make($plainToken),
+            'created_at' => now(),
+        ]);
+
+        $this->postJson('/api/reset-password', [
+            'email'                 => 'deleted.staff@ztg.com',
+            'token'                 => $plainToken,
+            'password'              => 'ValidPass*2026',
+            'password_confirmation' => 'ValidPass*2026',
+        ])->assertStatus(422)
+            ->assertJsonValidationErrors(['email']);
+
+        $this->assertDatabaseMissing('password_reset_tokens', [
+            'email' => 'deleted.staff@ztg.com',
+        ]);
+    }
 }

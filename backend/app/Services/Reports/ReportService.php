@@ -515,13 +515,21 @@ class ReportService
 
     /**
      * Customer Log: customer aggregated purchase stats.
+     *
+     * Returns saved TIN and business address for named customers and collapses
+     * all generic Walk-in rows (including per-invoice TIN/address walk-in rows)
+     * into a single Walk-in summary entry so dropdowns and directories stay deduplicated.
+     *
+     * @return array<int, array<string, mixed>>
      */
     public function getCustomerLog(): array
     {
-        return Transaction::select(
-            'customer_id',
-            'customers.name',
-            'customers.phone',
+        $rows = Transaction::select(
+            'transactions.customer_id',
+            DB::raw('MAX(customers.name) as name'),
+            DB::raw('MAX(customers.phone) as phone'),
+            DB::raw('MAX(customers.tin) as tin'),
+            DB::raw('MAX(customers.address) as address'),
             DB::raw('COUNT(*) as tx_count'),
             DB::raw('SUM(transactions.amount) as total_spent'),
             DB::raw('MIN(transactions.date) as first_transaction'),
@@ -529,22 +537,88 @@ class ReportService
         )
             ->join('customers', 'transactions.customer_id', '=', 'customers.id')
             ->where(fn ($query) => $this->whereCountsAsSale($query, 'transactions.'))
-            ->groupBy('customer_id', 'customers.name', 'customers.phone')
+            ->groupBy('transactions.customer_id')
             ->orderByDesc('total_spent')
-            ->get()
-            ->map(fn($row) => [
-                'customer_id' => $row->customer_id,
-                'name' => $row->name,
-                'phone' => $row->phone,
-                'contact_number' => $row->phone,
-                'tx_count' => (int) $row->tx_count,
-                'total_purchases' => (int) $row->tx_count,
-                'total_spent' => (float) $row->total_spent,
+            ->get();
+
+        $namedEntries = [];
+        $walkInSummary = null;
+
+        foreach ($rows as $row) {
+            if (\App\Models\Customer::isWalkInName($row->name)) {
+                $walkInSummary = $this->mergeWalkInCustomerRow($walkInSummary, $row);
+                continue;
+            }
+
+            $namedEntries[] = [
+                'customer_id'         => $row->customer_id,
+                'name'                => $row->name,
+                'phone'               => $row->phone,
+                'contact_number'      => $row->phone,
+                'tin'                 => $row->tin,
+                'address'             => $row->address,
+                'tx_count'            => (int) $row->tx_count,
+                'total_purchases'     => (int) $row->tx_count,
+                'total_spent'         => (float) $row->total_spent,
                 'first_purchase_date' => $row->first_transaction,
-                'last_purchase_date' => $row->last_transaction,
-                'last_transaction' => $row->last_transaction,
-            ])
-            ->toArray();
+                'last_purchase_date'  => $row->last_transaction,
+                'last_transaction'    => $row->last_transaction,
+            ];
+        }
+
+        if ($walkInSummary !== null) {
+            unset($walkInSummary['_is_anonymous']);
+            $namedEntries[] = $walkInSummary;
+        }
+
+        usort($namedEntries, fn (array $a, array $b) => $b['total_spent'] <=> $a['total_spent']);
+
+        return $namedEntries;
+    }
+
+    // Merge a walk-in customer aggregate row into the single consolidated Walk-in summary entry.
+    private function mergeWalkInCustomerRow(?array $summary, object $row): array
+    {
+        $isAnonymous = ($row->tin === null && $row->address === null);
+
+        if ($summary === null) {
+            return [
+                'customer_id'         => $row->customer_id,
+                'name'                => $row->name,
+                'phone'               => null,
+                'contact_number'      => null,
+                'tin'                 => null,
+                'address'             => null,
+                'tx_count'            => (int) $row->tx_count,
+                'total_purchases'     => (int) $row->tx_count,
+                'total_spent'         => round((float) $row->total_spent, 2),
+                'first_purchase_date' => $row->first_transaction,
+                'last_purchase_date'  => $row->last_transaction,
+                'last_transaction'    => $row->last_transaction,
+                '_is_anonymous'       => $isAnonymous,
+            ];
+        }
+
+        if ($isAnonymous && ! $summary['_is_anonymous']) {
+            $summary['customer_id'] = $row->customer_id;
+            $summary['name'] = $row->name;
+            $summary['_is_anonymous'] = true;
+        }
+
+        $summary['tx_count'] += (int) $row->tx_count;
+        $summary['total_purchases'] = $summary['tx_count'];
+        $summary['total_spent'] = round($summary['total_spent'] + (float) $row->total_spent, 2);
+
+        if ($row->first_transaction !== null && ($summary['first_purchase_date'] === null || $row->first_transaction < $summary['first_purchase_date'])) {
+            $summary['first_purchase_date'] = $row->first_transaction;
+        }
+
+        if ($row->last_transaction !== null && ($summary['last_purchase_date'] === null || $row->last_transaction > $summary['last_purchase_date'])) {
+            $summary['last_purchase_date'] = $row->last_transaction;
+            $summary['last_transaction'] = $row->last_transaction;
+        }
+
+        return $summary;
     }
 
     /** Product columns the app-wide stock list needs (dashboard totals, critical-stock widget, inventory header counts). */

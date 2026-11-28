@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import api from '../shared/api';
-import echo from '../lib/echo';
+import echo, { canSubscribeChannel } from '../lib/echo';
+import { getAuthToken, getAuthUser } from '../shared/auth';
 import { NOTIFICATION_POLL_INTERVAL_MS, REALTIME_DEBOUNCE_POLL_MS, NOTIFICATION_BUBBLE_DISPLAY_MS, NOTIFICATION_PAGE_SIZE } from '../config/constants';
 
 const NotificationContext = createContext();
@@ -41,14 +42,21 @@ export const mapNotification = (n) => ({
 
 const byNewest = (a, b) => b.timestamp - a.timestamp;
 
-/** Only Admin and Supervisor receive notifications. */
+/** Roles/permissions aligned with backend/routes/channels.php notifications channel. */
 const getNotifUser = () => {
-    const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
+    const token = getAuthToken();
     if (!token) return null;
-    const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
-    let user = null;
-    try { user = userStr ? JSON.parse(userStr) : null; } catch { /* corrupt storage */ }
-    return user && ['Admin', 'Supervisor'].includes(user.role) ? user : null;
+    const user = getAuthUser();
+    if (!user) return null;
+    return canSubscribeChannel(user, 'notifications') ? user : null;
+};
+
+const readNotifAuthKey = () => {
+    const token = getAuthToken();
+    const user = getNotifUser();
+    if (!token || !user) return 'anon';
+    const role = typeof user.role === 'object' ? (user.role.value || user.role.name || '') : (user.role || '');
+    return `${token}:${user.id ?? ''}:${role}`;
 };
 
 export const NotificationProvider = ({ children }) => {
@@ -57,6 +65,7 @@ export const NotificationProvider = ({ children }) => {
     const [hasMore, setHasMore] = useState(false);      // Older notifications exist on the server
     const [loadingMore, setLoadingMore] = useState(false);
     const [bubbleNotif, setBubbleNotif] = useState(null); // The one notification shown in the pop-up bubble
+    const [authKey, setAuthKey] = useState(readNotifAuthKey);
     const optimisticTimestamps = useRef({});
     const pollTimer = useRef(null);
     const seenIds = useRef(new Set()); // IDs already seen on first load — never bubble these
@@ -173,7 +182,7 @@ export const NotificationProvider = ({ children }) => {
                 return merged;
             });
         } catch (err) {
-            if (err.response?.status !== 401) {
+            if (err.response?.status !== 401 && err.response?.status !== 403) {
                 console.error("Failed to load notifications:", err);
             }
         }
@@ -181,51 +190,92 @@ export const NotificationProvider = ({ children }) => {
 
     const schedulePoll = useCallback((delay = NOTIFICATION_POLL_INTERVAL_MS) => { // 15 seconds fallback for responsive UI
         if (pollTimer.current) clearTimeout(pollTimer.current);
+        if (!getNotifUser()) return;
         pollTimer.current = setTimeout(() => {
-            fetchNotifications().finally(() => schedulePoll());
+            if (!getNotifUser()) return;
+            fetchNotifications().finally(() => {
+                if (getNotifUser()) schedulePoll();
+            });
         }, delay);
     }, [fetchNotifications]);
 
     useEffect(() => {
-        fetchNotifications().finally(() => schedulePoll(NOTIFICATION_POLL_INTERVAL_MS));
+        const syncAuth = () => setAuthKey(readNotifAuthKey());
+        window.addEventListener('auth_user_updated', syncAuth);
+        window.addEventListener('storage', syncAuth);
+        return () => {
+            window.removeEventListener('auth_user_updated', syncAuth);
+            window.removeEventListener('storage', syncAuth);
+        };
+    }, []);
 
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
-        let channel = null;
-
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            if (['Admin', 'Supervisor'].includes(user.role)) {
-                channel = echo.private('notifications')
-                    .listen('.NotificationSent', (e) => {
-                        if (!e?.notification?.id) return;
-                        // Same shape as polled rows, so "View" links work on realtime pushes too.
-                        const newNotification = mapNotification(e.notification);
-                        // Side effects stay outside the state updater (StrictMode may run updaters twice).
-                        if (!seenIds.current.has(newNotification.id)) {
-                            seenIds.current.add(newNotification.id);
-                            if (!newNotification.read) {
-                                showBubble(newNotification); // Bubble real-time push notifications immediately
-                                setUnreadCount(c => c + 1);
-                            }
-                        }
-                        setNotifications(prev => (
-                            prev.some(n => n.id === newNotification.id)
-                                ? prev
-                                : [newNotification, ...prev].sort(byNewest)
-                        ));
-                    });
+    useEffect(() => {
+        if (authKey === 'anon') {
+            if (pollTimer.current) {
+                clearTimeout(pollTimer.current);
+                pollTimer.current = null;
             }
+            if (bubbleTimer.current) {
+                clearTimeout(bubbleTimer.current);
+                bubbleTimer.current = null;
+            }
+            seenIds.current.clear();
+            initialLoad.current = true;
+            loadedOlderPages.current = false;
+            pageTopId.current = null;
+            optimisticTimestamps.current = {};
+            setNotifications([]);
+            setUnreadCount(0);
+            setHasMore(false);
+            setBubbleNotif(null);
+            return undefined;
         }
 
+        let active = true;
+        fetchNotifications().finally(() => {
+            if (active && getNotifUser()) {
+                schedulePoll(NOTIFICATION_POLL_INTERVAL_MS);
+            }
+        });
+
+        const handleNotificationSent = (e) => {
+            if (!e?.notification?.id) return;
+            // Same shape as polled rows, so "View" links work on realtime pushes too.
+            const newNotification = mapNotification(e.notification);
+            // Side effects stay outside the state updater (StrictMode may run updaters twice).
+            if (!seenIds.current.has(newNotification.id)) {
+                seenIds.current.add(newNotification.id);
+                if (!newNotification.read) {
+                    showBubble(newNotification); // Bubble real-time push notifications immediately
+                    setUnreadCount(c => c + 1);
+                }
+            }
+            setNotifications(prev => (
+                prev.some(n => n.id === newNotification.id)
+                    ? prev
+                    : [newNotification, ...prev].sort(byNewest)
+            ));
+        };
+
+        const channel = echo.private('notifications')
+            .listen('.NotificationSent', handleNotificationSent);
+
         return () => {
-            if (pollTimer.current) clearTimeout(pollTimer.current);
-            if (bubbleTimer.current) clearTimeout(bubbleTimer.current);
+            active = false;
+            if (pollTimer.current) {
+                clearTimeout(pollTimer.current);
+                pollTimer.current = null;
+            }
+            if (bubbleTimer.current) {
+                clearTimeout(bubbleTimer.current);
+                bubbleTimer.current = null;
+            }
             if (channel) {
+                channel.stopListening('.NotificationSent', handleNotificationSent);
                 echo.leaveChannel('private-notifications');
             }
         };
-    }, [fetchNotifications, schedulePoll, showBubble]);
+    }, [authKey, fetchNotifications, schedulePoll, showBubble]);
 
     const debouncePoll = () => {
         schedulePoll(REALTIME_DEBOUNCE_POLL_MS);

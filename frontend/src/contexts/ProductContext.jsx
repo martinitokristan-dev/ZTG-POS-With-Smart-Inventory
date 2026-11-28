@@ -1,16 +1,29 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import api from '../shared/api';
-import echo from '../lib/echo';
+import echo, { canSubscribeChannel } from '../lib/echo';
+import { getAuthToken, getAuthUser } from '../shared/auth';
 import { INVENTORY_POLL_INTERVAL_MS, REALTIME_DEBOUNCE_POLL_MS } from '../config/constants';
 
 const ProductContext = createContext();
 
 export const useProducts = () => useContext(ProductContext);
 
+const normalizeRole = (user) => (
+    typeof user?.role === 'object' ? (user.role.value || user.role.name || '') : (user?.role || '')
+);
+
+const readProductAuthKey = () => {
+    const token = getAuthToken();
+    const user = getAuthUser();
+    if (!token || !user) return 'anon';
+    return `${token}:${user.id ?? ''}:${normalizeRole(user)}:${canSubscribeChannel(user, 'products') ? 1 : 0}:${canSubscribeChannel(user, 'inventory') ? 1 : 0}`;
+};
+
 export const ProductProvider = ({ children }) => {
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
     const [initialLoading, setInitialLoading] = useState(true);
+    const [authKey, setAuthKey] = useState(readProductAuthKey);
     
     // Tracks { [id]: { time: number, action: 'update' | 'delete' } }
     const optimisticTimestamps = useRef({});
@@ -18,7 +31,7 @@ export const ProductProvider = ({ children }) => {
     const pollTimer = useRef(null);
 
     const fetchData = useCallback(async () => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
+        const token = getAuthToken();
         if (!token) {
             setInitialLoading(false);
             return;
@@ -95,93 +108,117 @@ export const ProductProvider = ({ children }) => {
 
     const schedulePoll = useCallback((delay = INVENTORY_POLL_INTERVAL_MS) => { // 5 minutes fallback
         if (pollTimer.current) clearTimeout(pollTimer.current);
+        if (!getAuthToken()) return;
         pollTimer.current = setTimeout(() => {
-            fetchData().finally(() => schedulePoll());
+            if (!getAuthToken()) return;
+            fetchData().finally(() => {
+                if (getAuthToken()) schedulePoll();
+            });
         }, delay);
     }, [fetchData]);
 
     useEffect(() => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        if (token) {
-            fetchData().finally(() => schedulePoll(INVENTORY_POLL_INTERVAL_MS));
-        } else {
+        const syncAuth = () => setAuthKey(readProductAuthKey());
+        window.addEventListener('auth_user_updated', syncAuth);
+        window.addEventListener('storage', syncAuth);
+        return () => {
+            window.removeEventListener('auth_user_updated', syncAuth);
+            window.removeEventListener('storage', syncAuth);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (authKey === 'anon') {
+            if (pollTimer.current) {
+                clearTimeout(pollTimer.current);
+                pollTimer.current = null;
+            }
+            optimisticTimestamps.current = {};
+            categoryOptimisticTimestamps.current = {};
+            setProducts([]);
+            setCategories([]);
             setInitialLoading(false);
+            return undefined;
         }
 
-        const handleAuthChange = () => {
-            const currentToken = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-            if (currentToken) {
-                fetchData();
+        let active = true;
+        fetchData().finally(() => {
+            if (active && getAuthToken()) {
+                schedulePoll(INVENTORY_POLL_INTERVAL_MS);
             }
-        };
+        });
 
-        window.addEventListener('storage', handleAuthChange);
-        window.addEventListener('auth-change', handleAuthChange);
-
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+        const user = getAuthUser();
         let productChannel = null;
         let inventoryChannel = null;
 
-        if (token && userStr) {
-            try {
-                const user = JSON.parse(userStr);
-                if (['Admin', 'Supervisor', 'Cashier'].includes(user.role)) {
-                    productChannel = echo.private('products')
-                        .listen('.ProductUpdated', (e) => {
-                            setProducts(prev => prev.map(p => {
-                                if (p.id === e.productId) {
-                                    const newStatus = e.changedFields.status ?? p.status;
-                                    const newVariants = p.variants ? p.variants.map(v => ({
-                                        ...v,
-                                        status: newStatus === 'Disabled' ? 'Disabled' : (v.status === 'Disabled' ? 'Active' : v.status)
-                                    })) : p.variants;
-                                    return {
-                                        ...p,
-                                        ...e.changedFields,
-                                        status: newStatus,
-                                        variants: newVariants,
-                                        price: parseFloat(e.changedFields.price1 ?? p.price1 ?? p.price),
-                                        retail_price: parseFloat(e.changedFields.price1 ?? p.price1 ?? p.retail_price)
-                                    };
-                                }
-                                return p;
-                            }));
-                        });
-
-                    inventoryChannel = echo.private('inventory')
-                        .listen('.InventoryUpdated', (e) => {
-                            const updateProductRecursively = (productsList) => {
-                                return productsList.map(p => {
-                                    let updated = p;
-                                    if (p.id === e.productId) {
-                                        updated = { ...updated, stock: e.newQuantity };
-                                    }
-                                    if (p.variants && p.variants.length > 0) {
-                                        updated = { ...updated, variants: updateProductRecursively(p.variants) };
-                                    }
-                                    return updated;
-                                });
-                            };
-                            setProducts(prev => updateProductRecursively(prev));
-                        });
+        const handleProductUpdated = (e) => {
+            setProducts(prev => prev.map(p => {
+                if (p.id === e.productId) {
+                    const newStatus = e.changedFields.status ?? p.status;
+                    const newVariants = p.variants ? p.variants.map(v => ({
+                        ...v,
+                        status: newStatus === 'Disabled' ? 'Disabled' : (v.status === 'Disabled' ? 'Active' : v.status)
+                    })) : p.variants;
+                    return {
+                        ...p,
+                        ...e.changedFields,
+                        status: newStatus,
+                        variants: newVariants,
+                        price: parseFloat(e.changedFields.price1 ?? p.price1 ?? p.price),
+                        retail_price: parseFloat(e.changedFields.price1 ?? p.price1 ?? p.retail_price)
+                    };
                 }
-            } catch (err) {
-                console.error("Failed to parse auth_user for Echo subscription:", err);
-            }
+                return p;
+            }));
+        };
+
+        const handleInventoryUpdated = (e) => {
+            const updateProductRecursively = (productsList) => {
+                return productsList.map(p => {
+                    let updated = p;
+                    if (p.id === e.productId) {
+                        updated = { ...updated, stock: e.newQuantity };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        updated = { ...updated, variants: updateProductRecursively(p.variants) };
+                    }
+                    return updated;
+                });
+            };
+            setProducts(prev => updateProductRecursively(prev));
+        };
+
+        if (canSubscribeChannel(user, 'products')) {
+            productChannel = echo.private('products')
+                .listen('.ProductUpdated', handleProductUpdated);
+        }
+
+        if (canSubscribeChannel(user, 'inventory')) {
+            inventoryChannel = echo.private('inventory')
+                .listen('.InventoryUpdated', handleInventoryUpdated);
         }
 
         return () => {
-            window.removeEventListener('storage', handleAuthChange);
-            window.removeEventListener('auth-change', handleAuthChange);
-            if (pollTimer.current) clearTimeout(pollTimer.current);
+            active = false;
+            if (pollTimer.current) {
+                clearTimeout(pollTimer.current);
+                pollTimer.current = null;
+            }
             if (productChannel) {
-                echo.leaveChannel('private-products');
+                productChannel.stopListening('.ProductUpdated', handleProductUpdated);
+                if (!getAuthToken()) {
+                    echo.leaveChannel('private-products');
+                }
             }
             if (inventoryChannel) {
-                echo.leaveChannel('private-inventory');
+                inventoryChannel.stopListening('.InventoryUpdated', handleInventoryUpdated);
+                if (!getAuthToken()) {
+                    echo.leaveChannel('private-inventory');
+                }
             }
         };
-    }, [fetchData, schedulePoll]);
+    }, [authKey, fetchData, schedulePoll]);
 
     const debouncePoll = () => {
         schedulePoll(REALTIME_DEBOUNCE_POLL_MS);

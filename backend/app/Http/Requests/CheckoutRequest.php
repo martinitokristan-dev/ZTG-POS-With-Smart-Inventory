@@ -27,6 +27,8 @@ class CheckoutRequest extends FormRequest
             // Customer & Checker info
             'customer_name'          => 'required|string|max:100',
             'customer_phone'         => ['nullable', 'string', 'regex:/^09\d{9}$/'],
+            'customer_tin'           => 'nullable|string|max:30',
+            'customer_address'       => 'nullable|string|max:500',
             'checker_id'             => 'nullable|exists:checkers,id',
 
             // Discount info

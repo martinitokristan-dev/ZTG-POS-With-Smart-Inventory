@@ -440,6 +440,7 @@ export function printCollectionReceipt(options) {
         date = '',
         customer = '',
         customerName = '',
+        buyerAddress = '',
         address = '',
         phone = '',
         enginePlate = '',
@@ -460,7 +461,7 @@ export function printCollectionReceipt(options) {
 
     const finalReceiptNo = escapeHtml(receiptNo || siNo || invoiceNo || '—');
     const finalCustomer = escapeHtml(customer || customerName || 'Walk-in Customer');
-    const finalAddress = escapeHtml(address || [phone, enginePlate].filter(Boolean).join(' · ') || '—');
+    const finalAddress = escapeHtml(buyerAddress || address || [phone, enginePlate].filter(Boolean).join(' · ') || '—');
     const finalDate = escapeHtml(date || new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: '2-digit' }));
     const finalPaymentMethod = String(paymentMethod || payment || 'Cash').toUpperCase(); // Only compared, never printed
     const finalChequeNo = escapeHtml(chequeNumber || options.cheque_number || '');

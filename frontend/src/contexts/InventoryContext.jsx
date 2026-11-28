@@ -1,14 +1,35 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import api from '../shared/api';
-import echo from '../lib/echo';
+import echo, { canSubscribeChannel, hasModuleViewPermission } from '../lib/echo';
+import { getAuthToken, getAuthUser } from '../shared/auth';
 import { INVENTORY_POLL_INTERVAL_MS, REALTIME_DEBOUNCE_POLL_MS, INVENTORY_FRESH_MS } from '../config/constants';
 
 const InventoryContext = createContext();
 
 export const useInventory = () => useContext(InventoryContext);
 
+const normalizeRole = (user) => (
+    typeof user?.role === 'object' ? (user.role.value || user.role.name || '') : (user?.role || '')
+);
+
+/** Mirrors GET /api/inventory middleware (`permission:inventory,can_view`). */
+const canLoadInventory = (user) => {
+    if (!user) return false;
+    const role = normalizeRole(user).toLowerCase();
+    if (role === 'admin' || role === 'administrator') return true;
+    return hasModuleViewPermission(user, 'inventory');
+};
+
+const readInventoryAuthKey = () => {
+    const token = getAuthToken();
+    const user = getAuthUser();
+    if (!token || !user) return 'anon';
+    return `${token}:${user.id ?? ''}:${normalizeRole(user)}:${canLoadInventory(user) ? 1 : 0}:${canSubscribeChannel(user, 'inventory') ? 1 : 0}:${canSubscribeChannel(user, 'products') ? 1 : 0}`;
+};
+
 export const InventoryProvider = ({ children }) => {
     const [inventoryData, setInventoryData] = useState({ summary: {}, products: [] });
+    const [authKey, setAuthKey] = useState(readInventoryAuthKey);
     
     // Tracks { [id]: { time: number, action: 'update', newStock: number } }
     const optimisticTimestamps = useRef({});
@@ -18,14 +39,13 @@ export const InventoryProvider = ({ children }) => {
     const lastFetchedAt = useRef(0);     // When the last successful load finished
 
     const loadInventory = useCallback(async () => {
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
-        if (!token || !userStr) return;
+        const token = getAuthToken();
+        const user = getAuthUser();
+        if (!token || !user) return;
 
         try {
-            const user = JSON.parse(userStr);
-            if (user.role !== 'Admin') {
-                return; // Silence 403/Forbidden console error for non-admins
+            if (!canLoadInventory(user)) {
+                return; // Silence 403/Forbidden console error for roles without inventory/dashboard access
             }
             
             const fetchStart = Date.now();
@@ -56,7 +76,9 @@ export const InventoryProvider = ({ children }) => {
                 };
             });
         } catch (err) {
-            console.error("Failed to load inventory:", err);
+            if (err.response?.status !== 401 && err.response?.status !== 403) {
+                console.error("Failed to load inventory:", err);
+            }
         }
     }, []);
 
@@ -98,75 +120,119 @@ export const InventoryProvider = ({ children }) => {
 
     const schedulePoll = useCallback((delay = INVENTORY_POLL_INTERVAL_MS) => { // 5 minutes fallback
         if (pollTimer.current) clearTimeout(pollTimer.current);
+        if (!getAuthToken() || !canLoadInventory(getAuthUser())) return;
         pollTimer.current = setTimeout(() => {
-            fetchInventory().finally(() => schedulePoll());
+            if (!getAuthToken() || !canLoadInventory(getAuthUser())) return;
+            fetchInventory().finally(() => {
+                if (getAuthToken() && canLoadInventory(getAuthUser())) schedulePoll();
+            });
         }, delay);
     }, [fetchInventory]);
 
     useEffect(() => {
-        // refreshIfStale: a remount (e.g. React StrictMode in dev) joins the first load instead of repeating it.
-        refreshIfStale().finally(() => schedulePoll(INVENTORY_POLL_INTERVAL_MS));
+        const syncAuth = () => setAuthKey(readInventoryAuthKey());
+        window.addEventListener('auth_user_updated', syncAuth);
+        window.addEventListener('storage', syncAuth);
+        return () => {
+            window.removeEventListener('auth_user_updated', syncAuth);
+            window.removeEventListener('storage', syncAuth);
+        };
+    }, []);
 
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+    useEffect(() => {
+        if (authKey === 'anon') {
+            if (pollTimer.current) {
+                clearTimeout(pollTimer.current);
+                pollTimer.current = null;
+            }
+            optimisticTimestamps.current = {};
+            rerunAfter.current = false;
+            lastFetchedAt.current = 0;
+            setInventoryData({ summary: {}, products: [] });
+            return undefined;
+        }
+
+        let active = true;
+        const user = getAuthUser();
+
+        if (canLoadInventory(user)) {
+            // refreshIfStale: a remount (e.g. React StrictMode in dev) joins the first load instead of repeating it.
+            refreshIfStale().finally(() => {
+                if (active && getAuthToken()) {
+                    schedulePoll(INVENTORY_POLL_INTERVAL_MS);
+                }
+            });
+        }
+
         let inventoryChannel = null;
         let productChannel = null;
 
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            if (['Admin', 'Supervisor', 'Cashier', 'Checker'].includes(user.role)) {
-                inventoryChannel = echo.private('inventory')
-                    .listen('.InventoryUpdated', (e) => {
-                        const updateProductRecursively = (products) => {
-                            return products.map(p => {
-                                if (p.id === e.productId) {
-                                    return { ...p, stock: e.newQuantity, sales_count: e.salesCount };
-                                }
-                                if (p.variants && p.variants.length > 0) {
-                                    return { ...p, variants: updateProductRecursively(p.variants) };
-                                }
-                                return p;
-                            });
-                        };
-                        setInventoryData(prev => ({
-                            ...prev,
-                            products: updateProductRecursively(prev.products || [])
-                        }));
-                    });
-            }
+        const handleInventoryUpdated = (e) => {
+            const updateProductRecursively = (products) => {
+                return products.map(p => {
+                    if (p.id === e.productId) {
+                        return { ...p, stock: e.newQuantity, sales_count: e.salesCount };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        return { ...p, variants: updateProductRecursively(p.variants) };
+                    }
+                    return p;
+                });
+            };
+            setInventoryData(prev => ({
+                ...prev,
+                products: updateProductRecursively(prev.products || [])
+            }));
+        };
 
-            if (['Admin', 'Supervisor', 'Cashier'].includes(user.role)) {
-                productChannel = echo.private('products')
-                    .listen('.ProductUpdated', (e) => {
-                        const updateProductRecursively = (products) => {
-                            return products.map(p => {
-                                if (p.id === e.productId) {
-                                    return { ...p, ...e.changedFields };
-                                }
-                                if (p.variants && p.variants.length > 0) {
-                                    return { ...p, variants: updateProductRecursively(p.variants) };
-                                }
-                                return p;
-                            });
-                        };
-                        setInventoryData(prev => ({
-                            ...prev,
-                            products: updateProductRecursively(prev.products || [])
-                        }));
-                    });
-            }
+        const handleProductUpdated = (e) => {
+            const updateProductRecursively = (products) => {
+                return products.map(p => {
+                    if (p.id === e.productId) {
+                        return { ...p, ...e.changedFields };
+                    }
+                    if (p.variants && p.variants.length > 0) {
+                        return { ...p, variants: updateProductRecursively(p.variants) };
+                    }
+                    return p;
+                });
+            };
+            setInventoryData(prev => ({
+                ...prev,
+                products: updateProductRecursively(prev.products || [])
+            }));
+        };
+
+        if (canSubscribeChannel(user, 'inventory')) {
+            inventoryChannel = echo.private('inventory')
+                .listen('.InventoryUpdated', handleInventoryUpdated);
+        }
+
+        if (canSubscribeChannel(user, 'products')) {
+            productChannel = echo.private('products')
+                .listen('.ProductUpdated', handleProductUpdated);
         }
 
         return () => {
-            if (pollTimer.current) clearTimeout(pollTimer.current);
+            active = false;
+            if (pollTimer.current) {
+                clearTimeout(pollTimer.current);
+                pollTimer.current = null;
+            }
             if (inventoryChannel) {
-                echo.leaveChannel('private-inventory');
+                inventoryChannel.stopListening('.InventoryUpdated', handleInventoryUpdated);
+                if (!getAuthToken()) {
+                    echo.leaveChannel('private-inventory');
+                }
             }
             if (productChannel) {
-                echo.leaveChannel('private-products');
+                productChannel.stopListening('.ProductUpdated', handleProductUpdated);
+                if (!getAuthToken()) {
+                    echo.leaveChannel('private-products');
+                }
             }
         };
-    }, [refreshIfStale, schedulePoll]);
+    }, [authKey, refreshIfStale, schedulePoll]);
 
     const debouncePoll = () => {
         schedulePoll(REALTIME_DEBOUNCE_POLL_MS);

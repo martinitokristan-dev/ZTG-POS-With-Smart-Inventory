@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import api from '../../../../shared/api';
+import { getAuthToken, getAuthUser } from '../../../../shared/auth';
 import { fetchReportsData, resetReportsCache } from '../../../../shared/hooks/useReportsCache';
-import echo from '../../../../lib/echo';
+import echo, { canSubscribeChannel } from '../../../../lib/echo';
 
 const fmtDate = (d) => d ? new Date(d).toLocaleString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 const fmt = (n) => `₱${Number(n || 0).toLocaleString('en-US')}`;
@@ -57,33 +58,35 @@ export default function useReports() {
 
     useEffect(() => {
         loadReports();
+    }, [loadReports]);
 
-        const token = (sessionStorage.getItem('auth_token') ?? localStorage.getItem('auth_token'));
-        const userStr = (sessionStorage.getItem('auth_user') ?? localStorage.getItem('auth_user'));
+    const loadReportsRef = useRef(loadReports);
+    loadReportsRef.current = loadReports;
+
+    useEffect(() => {
+        const token = getAuthToken();
+        const user = getAuthUser();
         let channel = null;
 
-        if (token && userStr) {
-            const user = JSON.parse(userStr);
-            const userRole = typeof user.role === 'object' ? (user.role.value || user.role.name) : user.role;
-            if (['Admin', 'Supervisor', 'Cashier', 'Checker'].includes(userRole)) {
-                channel = echo.private('transactions')
-                    .listen('.TransactionCreated', () => {
-                        resetReportsCache();
-                        loadReports();
-                    })
-                    .listen('.TransactionUpdated', () => {
-                        resetReportsCache();
-                        loadReports();
-                    });
-            }
+        const handleTransactionEvent = () => {
+            resetReportsCache();
+            loadReportsRef.current();
+        };
+
+        if (token && user && canSubscribeChannel(user, 'transactions')) {
+            channel = echo.private('transactions')
+                .listen('.TransactionCreated', handleTransactionEvent)
+                .listen('.TransactionUpdated', handleTransactionEvent);
         }
 
         return () => {
             if (channel) {
+                channel.stopListening('.TransactionCreated', handleTransactionEvent);
+                channel.stopListening('.TransactionUpdated', handleTransactionEvent);
                 echo.leaveChannel('private-transactions');
             }
         };
-    }, [loadReports, startDate, endDate]);
+    }, []);
 
     return {
         loading,

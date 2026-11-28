@@ -2,12 +2,21 @@
 
 namespace App\Http\Requests;
 
+use App\Services\UserManagement\Validators\PrivilegeEscalationValidator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreEmployeeRequest extends FormRequest
 {
     public function authorize(): bool
     {
+        $role = $this->input('role');
+        if (is_string($role) && trim($role) !== '') {
+            app(PrivilegeEscalationValidator::class)->assertCanCreateEmployee(
+                $this->user(),
+                $role
+            );
+        }
+
         return true;
     }
 
@@ -26,6 +35,7 @@ class StoreEmployeeRequest extends FormRequest
             'username' => 'required|string|unique:users,username|max:50',
             'pin' => 'nullable|string|max:50',
             'role' => [
+                'bail',
                 'required',
                 'string',
                 'max:50',

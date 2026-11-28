@@ -5,6 +5,7 @@ namespace App\Services\UserManagement;
 use App\Models\Role;
 use App\Models\RolePermission;
 use App\Models\User;
+use App\Services\UserManagement\Validators\PrivilegeEscalationValidator;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,13 @@ use Illuminate\Validation\ValidationException;
 
 class RoleService
 {
+    protected PrivilegeEscalationValidator $privilegeValidator;
+
+    public function __construct(?PrivilegeEscalationValidator $privilegeValidator = null)
+    {
+        $this->privilegeValidator = $privilegeValidator ?? app(PrivilegeEscalationValidator::class);
+    }
+
     /**
      * Get the list of all available system modules with labels & descriptions.
      *
@@ -53,15 +61,18 @@ class RoleService
      * Create a new custom role with its module permissions matrix.
      *
      * @param array<string, mixed> $data
+     * @param User|null            $actor  Authenticated user performing the action.
      * @return Role
      * @throws ValidationException
      */
-    public function createRole(array $data): Role
+    public function createRole(array $data, ?User $actor = null): Role
     {
         $name = trim($data['name'] ?? '');
         if (empty($name)) {
             throw ValidationException::withMessages(['name' => 'The role name is required.']);
         }
+
+        $this->privilegeValidator->assertCanCreateRole($actor ?? auth()->user(), $name, $data['permissions'] ?? []);
 
         if (Role::where('name', $name)->exists()) {
             throw ValidationException::withMessages(['name' => 'A role with this name already exists.']);
@@ -83,13 +94,16 @@ class RoleService
     /**
      * Update a role's metadata and permissions matrix.
      *
-     * @param Role $role
+     * @param Role                 $role
      * @param array<string, mixed> $data
+     * @param User|null            $actor  Authenticated user performing the action.
      * @return Role
      * @throws ValidationException
      */
-    public function updateRole(Role $role, array $data): Role
+    public function updateRole(Role $role, array $data, ?User $actor = null): Role
     {
+        $this->privilegeValidator->assertCanModifyRole($actor ?? auth()->user(), $role, $data);
+
         // Disallow modifying system roles (Admin, Cashier, Technical Operations)
         if ($role->is_system) {
             throw ValidationException::withMessages([
@@ -127,12 +141,15 @@ class RoleService
     /**
      * Delete a custom role.
      *
-     * @param Role $role
+     * @param Role      $role
+     * @param User|null $actor  Authenticated user performing the action.
      * @return bool
      * @throws ValidationException
      */
-    public function deleteRole(Role $role): bool
+    public function deleteRole(Role $role, ?User $actor = null): bool
     {
+        $this->privilegeValidator->assertCanDeleteRole($actor ?? auth()->user(), $role);
+
         if ($role->is_system) {
             throw ValidationException::withMessages([
                 'role' => 'System roles cannot be deleted as they are required by core workflows.',
@@ -152,14 +169,17 @@ class RoleService
     /**
      * Assign an existing user to a role.
      *
-     * @param Role $role
-     * @param int $userId
+     * @param Role      $role
+     * @param int       $userId
+     * @param User|null $actor  Authenticated user performing the action.
      * @return User
      * @throws ValidationException
      */
-    public function assignUserToRole(Role $role, int $userId): User
+    public function assignUserToRole(Role $role, int $userId, ?User $actor = null): User
     {
         $user = User::findOrFail($userId);
+
+        $this->privilegeValidator->assertCanAssignUserToRole($actor ?? auth()->user(), $role, $user);
 
         if ($user->username === 'admin' && $role->name !== 'Admin') {
             throw ValidationException::withMessages([
@@ -181,15 +201,18 @@ class RoleService
     /**
      * Remove / Reassign a user from a role to another role.
      *
-     * @param Role $role
-     * @param int $userId
+     * @param Role        $role
+     * @param int         $userId
      * @param string|null $targetRoleName
+     * @param User|null   $actor  Authenticated user performing the action.
      * @return User
      * @throws ValidationException
      */
-    public function removeUserFromRole(Role $role, int $userId, ?string $targetRoleName = null): User
+    public function removeUserFromRole(Role $role, int $userId, ?string $targetRoleName = null, ?User $actor = null): User
     {
         $user = User::findOrFail($userId);
+
+        $this->privilegeValidator->assertCanRemoveUserFromRole($actor ?? auth()->user(), $role, $user, $targetRoleName);
 
         if ($user->username === 'admin' || $user->username === 'techops') {
             throw ValidationException::withMessages([
