@@ -429,13 +429,13 @@ export default function RefundModal({ isOpen, onClose, onSubmit, transaction, fm
                                 </div>
 
                                 <div>
-                                    <h4 style={{ fontSize: '11px', fontWeight: '600', color: '#6B7280', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '0.5px' }}>Stock Restoration</h4>
+                                    <h4 style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-secondary, #6B7280)', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '0.5px' }}>Stock Restoration</h4>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                                        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '13px', cursor: 'pointer', color: '#374151' }}>
+                                        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '13px', cursor: 'pointer', color: 'var(--text-primary, #374151)' }}>
                                             <input type="checkbox" checked={restoreStock} onChange={(e) => setRestoreStock(e.target.checked)} style={{ marginTop: '3px', accentColor: '#3B82F6', width: '16px', height: '16px' }} />
                                             <span>Restore items to inventory (add back to stock)</span>
                                         </label>
-                                        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '13px', cursor: 'pointer', color: '#374151' }}>
+                                        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '13px', cursor: 'pointer', color: 'var(--text-primary, #374151)' }}>
                                             <input type="checkbox" checked={markDamaged} onChange={(e) => setMarkDamaged(e.target.checked)} style={{ marginTop: '3px', accentColor: '#3B82F6', width: '16px', height: '16px' }} />
                                             <span>Mark items as damaged (add to damaged count, not available for sale)</span>
                                         </label>
@@ -506,7 +506,7 @@ export default function RefundModal({ isOpen, onClose, onSubmit, transaction, fm
                                     </div>
                                     <div>
                                         <label style={{ fontSize: '12px', color: '#4B5563', marginBottom: '4px', display: 'block', visibility: 'hidden' }}>Internal Notes</label>
-                                        <input type="text" className="form-control" placeholder="Internal Notes" value={internalNotes} onChange={(e) => setInternalNotes(e.target.value)} style={{ border: '1px solid #E5E7EB', borderRadius: '6px', padding: '10px 12px', fontSize: '13px', width: '100%', marginTop: '-16px' }} />
+                                        <input type="text" className="form-control" placeholder="Internal Notes" value={internalNotes} onChange={(e) => setInternalNotes(e.target.value)} style={{ border: '1px solid var(--border, #E5E7EB)', borderRadius: '6px', padding: '10px 12px', fontSize: '13px', width: '100%', marginTop: '-16px' }} />
                                     </div>
                                 </div>
                             </div>

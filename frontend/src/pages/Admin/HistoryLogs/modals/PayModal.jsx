@@ -63,55 +63,55 @@ export default function PayModal({ isOpen, onClose, onSubmit, transaction, fmtDa
 
     return (
         <div className="modal-overlay" style={{ zIndex: 999 }}>
-            <div className="modal-card" style={{ maxWidth: '500px', width: '95%', background: '#FFFFFF', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.12)', border: '1px solid #E2E8F0' }}>
+            <div className="modal-card" style={{ maxWidth: '500px', width: '95%', background: 'var(--bg-card, #FFFFFF)', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.12)', border: '1px solid var(--border, #E2E8F0)' }}>
                 <form onSubmit={handleSubmit}>
-                    <div className="modal-header" style={{ position: 'relative', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', padding: '20px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '8px' }}>
-                        <button type="button" style={{ position: 'absolute', top: '16px', right: '16px', color: '#94A3B8', background: 'none', border: 'none', cursor: 'pointer', padding: '4px', transition: 'color 0.2s' }} onClick={onClose} disabled={isSubmitting}>
+                    <div className="modal-header" style={{ position: 'relative', background: 'var(--bg-secondary, #F8FAFC)', borderBottom: '1px solid var(--border, #E2E8F0)', padding: '20px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '8px' }}>
+                        <button type="button" style={{ position: 'absolute', top: '16px', right: '16px', color: 'var(--text-muted, #94A3B8)', background: 'none', border: 'none', cursor: 'pointer', padding: '4px', transition: 'color 0.2s' }} onClick={onClose} disabled={isSubmitting}>
                             <svg viewBox="0 0 24 24" style={{ width: '20px', height: '20px', fill: 'none', stroke: 'currentColor', strokeWidth: '2' }}><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                         </button>
                         
                         <div style={{
                             width: '42px', height: '42px',
-                            background: '#ECFDF5',
+                            background: 'var(--success-light, #ECFDF5)',
                             borderRadius: '50%',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            border: '1.5px solid #10B981',
+                            border: '1.5px solid var(--success, #10B981)',
                             flexShrink: 0
                         }}>
-                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" strokeWidth="2.5" style={{ color: '#047857' }}>
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" strokeWidth="2.5" style={{ color: 'var(--success-hover, #047857)' }}>
                                 <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                             </svg>
                         </div>
                         <div>
-                            <h3 style={{ color: '#047857', fontSize: '18px', fontWeight: '700', margin: '0 0 2px 0' }}>
+                            <h3 style={{ color: 'var(--success-hover, #047857)', fontSize: '18px', fontWeight: '700', margin: '0 0 2px 0' }}>
                                 Pay Pending Order
                             </h3>
-                            <p style={{ color: '#6B7280', fontSize: '13px', margin: 0 }}>Collect payment for a parked P.O. transaction</p>
+                            <p style={{ color: 'var(--text-secondary, #6B7280)', fontSize: '13px', margin: 0 }}>Collect payment for a parked P.O. transaction</p>
                         </div>
                     </div>
     
                     <div className="modal-body" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', maxHeight: '75vh', overflowY: 'auto' }}>
     
                         {errorMessage && (
-                            <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', padding: '12px 16px', color: '#DC2626', fontSize: '13px', fontWeight: '500' }}>
+                            <div style={{ background: 'var(--danger-light, #FEF2F2)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', padding: '12px 16px', color: 'var(--danger, #DC2626)', fontSize: '13px', fontWeight: '500' }}>
                                 {errorMessage}
                             </div>
                         )}
 
                         {/* Transaction Summary */}
-                        <div style={{ background: '#F8FAFC', borderRadius: '12px', padding: '16px', border: '1px solid #E2E8F0' }}>
+                        <div style={{ background: 'var(--bg-secondary, #F8FAFC)', borderRadius: '12px', padding: '16px', border: '1px solid var(--border, #E2E8F0)' }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                                 <div style={{ gridColumn: 'span 2' }}>
-                                    <div style={{ fontSize: '11px', color: '#64748B', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Transaction / Receipt</div>
-                                    <div style={{ fontSize: '14px', fontWeight: '600', color: '#1E293B' }}>{transaction.si_no || transaction.receipt_number}</div>
+                                    <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Transaction / Receipt</div>
+                                    <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary, #1E293B)' }}>{transaction.si_no || transaction.receipt_number}</div>
                                 </div>
                                 <div>
-                                    <div style={{ fontSize: '11px', color: '#64748B', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Customer</div>
-                                    <div style={{ fontSize: '14px', fontWeight: '500', color: '#334155' }}>{transaction.customer?.name || 'Guest'}</div>
+                                    <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Customer</div>
+                                    <div style={{ fontSize: '14px', fontWeight: '500', color: 'var(--text-primary, #334155)' }}>{transaction.customer?.name || 'Guest'}</div>
                                 </div>
                                 <div>
-                                    <div style={{ fontSize: '11px', color: '#64748B', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Amount Due</div>
-                                    <div style={{ fontSize: '16px', fontWeight: '700', color: '#047857' }}>{fmt(transaction.amount)}</div>
+                                    <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '4px' }}>Amount Due</div>
+                                    <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--success-hover, #047857)' }}>{fmt(transaction.amount)}</div>
                                 </div>
                             </div>
                         </div>
@@ -119,7 +119,7 @@ export default function PayModal({ isOpen, onClose, onSubmit, transaction, fmtDa
                         {/* Form Fields */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                             <div className="form-group" style={{ marginBottom: 0 }}>
-                                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>Payment Method <span style={{ color: '#EF4444' }}>*</span></label>
+                                <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: 'var(--text-primary, #334155)', marginBottom: '6px' }}>Payment Method <span style={{ color: '#EF4444' }}>*</span></label>
                                 <IOSSelect
                                     value={paymentMethod}
                                     onChange={(e) => {
@@ -141,11 +141,11 @@ export default function PayModal({ isOpen, onClose, onSubmit, transaction, fmtDa
 
                             {paymentMethod === 'Cheque' && (
                                 <div className="form-group" style={{ marginBottom: 0 }}>
-                                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: '#334155', marginBottom: '6px' }}>Cheque Number <span style={{ color: '#EF4444' }}>*</span></label>
+                                    <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '600', color: 'var(--text-primary, #334155)', marginBottom: '6px' }}>Cheque Number <span style={{ color: '#EF4444' }}>*</span></label>
                                     <input 
                                         type="text" 
                                         className="form-control" 
-                                        style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '14px', fontWeight: '600' }}
+                                        style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border, #CBD5E1)', fontSize: '14px', fontWeight: '600' }}
                                         value={chequeNumber}
                                         onChange={(e) => setChequeNumber(e.target.value)}
                                         placeholder="e.g. CHK-987654"
@@ -179,9 +179,9 @@ export default function PayModal({ isOpen, onClose, onSubmit, transaction, fmtDa
                             </div>
 
                             {amountTendered !== '' && (
-                                <div style={{ background: isChangeSufficient ? '#ECFDF5' : '#FEF2F2', border: `1px solid ${isChangeSufficient ? '#D1FAE5' : '#FECACA'}`, borderRadius: '8px', padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <span style={{ fontSize: '13px', fontWeight: '600', color: isChangeSufficient ? '#059669' : '#DC2626' }}>Change Due</span>
-                                    <span style={{ fontSize: '16px', fontWeight: '800', color: isChangeSufficient ? '#10B981' : '#EF4444' }}>
+                                <div style={{ background: isChangeSufficient ? 'var(--success-light, #ECFDF5)' : 'var(--danger-light, #FEF2F2)', border: `1px solid ${isChangeSufficient ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`, borderRadius: '8px', padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <span style={{ fontSize: '13px', fontWeight: '600', color: isChangeSufficient ? 'var(--success-hover, #059669)' : 'var(--danger, #DC2626)' }}>Change Due</span>
+                                    <span style={{ fontSize: '16px', fontWeight: '800', color: isChangeSufficient ? 'var(--success, #10B981)' : 'var(--danger, #EF4444)' }}>
                                         {fmt(changeDue)}
                                     </span>
                                 </div>

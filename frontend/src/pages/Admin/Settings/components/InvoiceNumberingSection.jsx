@@ -82,7 +82,7 @@ export default function InvoiceNumberingSection({ settings }) {
                         <div style={cardStyle(true, '#3B82F6')}>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', gap: '8px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', backgroundColor: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB' }}>
+                                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', backgroundColor: 'var(--badge-blue-bg, #EFF6FF)', border: '1px solid var(--badge-blue-border, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--badge-blue-text, #2563EB)' }}>
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <path d="M12 20h9" />
                                             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
@@ -90,7 +90,7 @@ export default function InvoiceNumberingSection({ settings }) {
                                     </div>
                                     <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)' }}>Manual Pre-Printed Booklet</span>
                                 </div>
-                                <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#2563EB', backgroundColor: 'rgba(59, 130, 246, 0.12)', borderRadius: '6px', padding: '3px 8px' }}>In use</span>
+                                <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--badge-blue-text, #2563EB)', backgroundColor: 'var(--badge-blue-bg, rgba(59, 130, 246, 0.12))', border: '1px solid var(--badge-blue-border, transparent)', borderRadius: '6px', padding: '3px 8px' }}>In use</span>
                             </div>
                             <p style={{ fontSize: '11.5px', color: 'var(--text-secondary)', margin: '0 0 0 36px', lineHeight: 1.45 }}>
                                 The cashier types the number from the BIR-registered paper booklet for each sale, so paper and system stay the same.
@@ -113,7 +113,7 @@ export default function InvoiceNumberingSection({ settings }) {
                         </div>
                     </div>
 
-                    <div style={{ marginTop: '14px', border: '1px solid rgba(59, 130, 246, 0.35)', backgroundColor: 'rgba(59, 130, 246, 0.05)', borderRadius: '12px', padding: '14px 16px', fontSize: '12px', color: 'var(--text-primary)' }}>
+                    <div style={{ marginTop: '14px', border: '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.35))', backgroundColor: 'var(--detail-panel-bg, rgba(59, 130, 246, 0.05))', borderRadius: '12px', padding: '14px 16px', fontSize: '12px', color: 'var(--text-primary)' }}>
                         <strong>Want system-generated numbers?</strong> Contact Technical Operations with:
                         <ol style={{ margin: '8px 0 0 18px', padding: 0, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                             <li>Your BIR permit / accreditation number for this POS</li>

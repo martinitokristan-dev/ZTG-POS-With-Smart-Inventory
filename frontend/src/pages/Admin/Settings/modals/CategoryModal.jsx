@@ -152,7 +152,7 @@ export default function CategoryModal({
                         </div>
                     </div>
 
-                    <div className="modal-footer" style={{ padding: '14px 20px', borderTop: '1px solid var(--border)', background: 'var(--bg-main)', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                    <div className="modal-footer" style={{ padding: '14px 20px', borderTop: '1px solid var(--border)', background: 'var(--bg-secondary, #F8FAFC)', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                         <button type="button" onClick={handleClose} className="btn btn-secondary" disabled={isSubmitting}>Cancel</button>
                         <button id="submitCategoryBtn" type="submit" className="btn btn-primary" disabled={isSubmitting}>
                             {categorySubmitting ? (

@@ -66,7 +66,7 @@ export default function FulfillOrderModal({
                                         ].map(([label, val]) => (
                                             <tr key={label} style={{ borderBottom: '1px solid var(--border)' }}>
                                                 <td style={{ padding: '8px 0', color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 500 }}>{label}</td>
-                                                <td style={{ padding: '8px 0', textAlign: 'right', fontWeight: 600, color: label === 'Deposit C.R. No.' ? '#059669' : 'var(--text-primary)' }}>{val}</td>
+                                                <td style={{ padding: '8px 0', textAlign: 'right', fontWeight: 600, color: label === 'Deposit C.R. No.' ? 'var(--accent-green-text, #059669)' : 'var(--text-primary)' }}>{val}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -87,7 +87,7 @@ export default function FulfillOrderModal({
                                                         )}
                                                     </td>
                                                     <td style={{ padding: '10px 14px', color: 'var(--text-secondary)', textAlign: 'center', fontWeight: 600 }}>×{item.qty}</td>
-                                                    <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{fmt(item.price * item.qty)}</td>
+                                                    <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: 700, color: 'var(--accent-blue-text, var(--primary))' }}>{fmt(item.price * item.qty)}</td>
                                                 </tr>
                                             )) || <tr><td colSpan="3" style={{ padding: '16px', textAlign: 'center', color: 'var(--text-muted)' }}>No items</td></tr>}
                                         </tbody>
@@ -123,7 +123,7 @@ export default function FulfillOrderModal({
                                         ))}
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', paddingTop: '8px', borderTop: '1px solid var(--border)' }}>
                                             <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)' }}>Total Amount</span>
-                                            <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--primary)', fontVariantNumeric: 'tabular-nums' }}>{fmt(selected.total)}</span>
+                                            <span style={{ fontSize: '15px', fontWeight: 800, color: 'var(--accent-blue-text, var(--primary))', fontVariantNumeric: 'tabular-nums' }}>{fmt(selected.total)}</span>
                                         </div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', fontSize: '12px' }}>
                                             <span>Deposit Paid</span><span style={{ fontWeight: 600, color: '#38BDF8', fontVariantNumeric: 'tabular-nums' }}>− {fmt(selected.deposit)}</span>
@@ -229,8 +229,8 @@ export default function FulfillOrderModal({
                                             fontSize: '13px', 
                                             fontWeight: 600,
                                             border: siNumberingMode === 'auto' && ffSiNo ? '1.5px solid #10B981' : '1px solid var(--border)',
-                                            backgroundColor: siNumberingMode === 'auto' ? '#F0FDF4' : '#FFFFFF',
-                                            color: siNumberingMode === 'auto' ? '#047857' : 'var(--text-primary)',
+                                            backgroundColor: siNumberingMode === 'auto' ? 'var(--success-light, #F0FDF4)' : 'var(--bg-card, #FFFFFF)',
+                                            color: siNumberingMode === 'auto' ? 'var(--success-hover, #047857)' : 'var(--text-primary)',
                                             cursor: siNumberingMode === 'auto' ? 'not-allowed' : 'text'
                                         }} 
                                     />

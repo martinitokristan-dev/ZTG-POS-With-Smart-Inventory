@@ -66,7 +66,7 @@ export default function HistoryLogs() {
 
                 <div className="content-body">
                     <div style={{ marginBottom: '16px' }}>
-                        <div className="table-filters" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', background: '#FFFFFF', padding: '12px', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                        <div className="table-filters" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', background: 'var(--bg-card, #FFFFFF)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border)' }}>
                             <div style={{ flex: '1', minWidth: '250px', position: 'relative' }}>
                                 <svg style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', width: '18px', height: '18px', color: 'var(--text-muted)' }} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -108,7 +108,7 @@ export default function HistoryLogs() {
                             />
                         </div>
 
-                        <div style={{ marginTop: '12px', background: 'var(--primary-light)', border: '1px solid rgba(59,130,246,0.2)', borderRadius: '6px', padding: '10px 16px', fontSize: '11px', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div style={{ marginTop: '12px', background: 'var(--detail-panel-bg, var(--primary-light))', border: '1px solid var(--detail-panel-border, rgba(59,130,246,0.2))', borderRadius: '6px', padding: '10px 16px', fontSize: '11px', color: 'var(--accent-blue-text, var(--primary))', display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <svg viewBox="0 0 24 24" style={{ width: '16px', height: '16px', flexShrink: 0, fill: 'none', stroke: 'currentColor', strokeWidth: '2' }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                             <span><strong>Business Activity Log:</strong> Records all business transactions — sales, refunds, returns, voids, restocks, and order releases.</span>
                         </div>

@@ -15,14 +15,15 @@ export function showToast(message, type = 'success') {
     ensureToastContainer();
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
     toast.style.cssText = `
-        background: #0F172A;
-        color: #F8FAFC;
+        background: ${isDark ? '#2C2C2E' : '#0F172A'};
+        color: ${isDark ? '#F5F5F7' : '#F8FAFC'};
         padding: 11px 20px;
         border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+        border: 1px solid ${isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.12)'};
+        box-shadow: ${isDark ? '0 20px 30px -5px rgba(0, 0, 0, 0.6), 0 8px 12px -6px rgba(0, 0, 0, 0.4)' : '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.15)'};
         font-size: 13.5px;
         font-weight: 600;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -59,6 +60,7 @@ export function showCenterToast(message, duration = 2800) {
     const existing = document.getElementById('center-toast-notification');
     if (existing) existing.remove();
 
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const toast = document.createElement('div');
     toast.id = 'center-toast-notification';
     toast.style.cssText = `
@@ -66,12 +68,12 @@ export function showCenterToast(message, duration = 2800) {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%) scale(0.94);
-        background: rgba(255, 255, 255, 0.90);
-        color: #0F172A;
+        background: ${isDark ? 'rgba(44, 44, 46, 0.96)' : 'rgba(255, 255, 255, 0.90)'};
+        color: ${isDark ? '#F5F5F7' : '#0F172A'};
         padding: 14px 26px;
         border-radius: 12px;
-        border: 1px solid rgba(0, 0, 0, 0.12);
-        box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.08);
+        border: 1px solid ${isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.12)'};
+        box-shadow: ${isDark ? '0 20px 40px -5px rgba(0, 0, 0, 0.65), 0 10px 18px -5px rgba(0, 0, 0, 0.45)' : '0 20px 35px -5px rgba(0, 0, 0, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.08)'};
         font-size: 13.5px;
         font-weight: 600;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

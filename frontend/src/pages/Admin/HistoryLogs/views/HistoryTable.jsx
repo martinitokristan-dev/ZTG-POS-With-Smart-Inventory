@@ -82,7 +82,7 @@ export default function HistoryTable({
 
     if (transactions.length === 0) {
         return (
-            <div style={{ padding: '40px 20px', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--text-secondary, #64748B)' }}>
                 No history logs found for the selected filters.
             </div>
         );
@@ -92,7 +92,7 @@ export default function HistoryTable({
         <div className="card table-card" style={{ overflow: 'visible', paddingBottom: '120px' }}>
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
                 <table className="data-table" style={{ width: '100%', minWidth: '780px', borderCollapse: 'collapse', textAlign: 'left' }}>
-                    <thead style={{ borderBottom: '2px solid var(--table-border)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748B', background: 'var(--table-header-bg)' }}>
+                    <thead style={{ borderBottom: '2px solid var(--table-border)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--table-text-secondary, #64748B)', background: 'var(--table-header-bg)' }}>
                         <tr>
                             <th style={{ padding: '12px 16px', fontWeight: '600' }}>Transaction Date & Time</th>
                             <th style={{ padding: '12px 16px', fontWeight: '600' }}>Receipt/Invoice</th>
@@ -167,7 +167,7 @@ export default function HistoryTable({
                                     <td style={{ padding: '16px' }}>
                                         <StatusBadge status={rowStatus} />
                                     </td>
-                                    <td style={{ padding: '16px', color: '#64748B', fontSize: '12px' }}>
+                                    <td style={{ padding: '16px', color: 'var(--text-secondary, #64748B)', fontSize: '12px' }}>
                                         {reasonVal}
                                     </td>
                                     <td style={{ padding: '12px 16px', textAlign: 'center', verticalAlign: 'middle', whiteSpace: 'nowrap', width: '120px', minWidth: '120px' }}>

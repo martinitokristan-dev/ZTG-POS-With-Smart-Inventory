@@ -10,17 +10,17 @@ export default function SalesTable({ loading, items, fmt, fmtDate, highlightedId
 
     if (items.length === 0) {
         return (
-            <div style={{ padding: '40px 20px', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--text-secondary, #64748B)' }}>
                 No sales items found for the selected filters.
             </div>
         );
     }
 
     return (
-        <div className="card table-card" style={{ background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--border)' }}>
+        <div className="card table-card" style={{ background: 'var(--bg-card, #FFFFFF)', borderRadius: '10px', border: '1px solid var(--border)' }}>
             <div style={{ overflowX: 'auto' }}>
                 <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
-                    <thead style={{ borderBottom: '2px solid var(--table-border)', fontSize: '11px', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em', background: 'var(--table-header-bg)', whiteSpace: 'nowrap' }}>
+                    <thead style={{ borderBottom: '2px solid var(--table-border)', fontSize: '11px', color: 'var(--table-text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em', background: 'var(--table-header-bg)', whiteSpace: 'nowrap' }}>
                         <tr>
                             <th style={{ padding: '10px 12px', fontWeight: '600' }}>Date</th>
                             <th style={{ padding: '10px 12px', fontWeight: '600' }}>S.I./C.R./D.R.</th>
@@ -82,10 +82,10 @@ export default function SalesTable({ loading, items, fmt, fmtDate, highlightedId
                                     <td style={{ padding: '8px 10px', fontWeight: '600', textAlign: 'right', color: amountColor, fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>{fmt(netRowAmount)}</td>
                                     <td style={{ padding: '8px 12px', color: 'var(--table-text-secondary)', fontSize: '14px', fontWeight: '500', whiteSpace: 'normal' }}>{item._txCustomer}</td>
                                     <td style={{ padding: '8px 10px', color: 'var(--table-text-secondary)', fontSize: '14px', fontWeight: '500' }}>{item._txPayment}</td>
-                                    <td style={{ padding: '8px 8px', textAlign: 'center', color: breakdown.discountRate > 0 ? '#2563EB' : 'var(--table-text-muted)', fontWeight: breakdown.discountRate > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+                                    <td style={{ padding: '8px 8px', textAlign: 'center', color: breakdown.discountRate > 0 ? 'var(--accent-blue-text, #2563EB)' : 'var(--table-text-muted)', fontWeight: breakdown.discountRate > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
                                         {breakdown.formattedRate}
                                     </td>
-                                    <td style={{ padding: '8px 10px', textAlign: 'right', color: discountVal > 0 ? '#2563EB' : 'var(--table-text-muted)', fontWeight: discountVal > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+                                    <td style={{ padding: '8px 10px', textAlign: 'right', color: discountVal > 0 ? 'var(--accent-blue-text, #2563EB)' : 'var(--table-text-muted)', fontWeight: discountVal > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
                                         {discountVal > 0 ? `-${fmt(discountVal)}` : fmt(0)}
                                     </td>
                                     <td style={{ padding: '8px 10px', color: 'var(--table-text-secondary)', fontSize: '14px', fontWeight: '500' }}>{(item._txChecker || '—').split(' ')[0]}</td>

@@ -9,7 +9,7 @@ export default function ForceLogoutModal({ isOpen, onClose, session, onConfirm, 
                 {/* Modal Header */}
                 <div style={{ padding: '20px 24px 16px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#FEE2E2', color: '#DC2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: 'var(--badge-red-bg, #FEE2E2)', color: 'var(--badge-red-text, #DC2626)', border: '1px solid var(--badge-red-border, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
                                 <line x1="12" y1="2" x2="12" y2="12"></line>
@@ -37,7 +37,7 @@ export default function ForceLogoutModal({ isOpen, onClose, session, onConfirm, 
                 <div style={{ padding: '20px 24px' }}>
                     {/* User Card */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px', backgroundColor: 'var(--bg-secondary)', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '16px' }}>
-                        <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: session.role === 'Admin' ? '#EEF2FF' : '#F0FDF4', color: session.role === 'Admin' ? '#4F46E5' : '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '16px', overflow: 'hidden' }}>
+                        <div style={{ width: '42px', height: '42px', borderRadius: '50%', backgroundColor: session.role === 'Admin' ? 'var(--badge-purple-bg, #EEF2FF)' : 'var(--badge-green-bg, #F0FDF4)', color: session.role === 'Admin' ? 'var(--badge-purple-text, #4F46E5)' : 'var(--badge-green-text, #16A34A)', border: `1px solid ${session.role === 'Admin' ? 'var(--badge-purple-border, transparent)' : 'var(--badge-green-border, transparent)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '16px', overflow: 'hidden' }}>
                             {session.profile_photo ? (
                                 <img src={session.profile_photo} alt={session.full_name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             ) : (
@@ -47,7 +47,7 @@ export default function ForceLogoutModal({ isOpen, onClose, session, onConfirm, 
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span style={{ fontWeight: '700', fontSize: '14px', color: 'var(--text-primary)' }}>{session.full_name}</span>
-                                <span style={{ fontSize: '10px', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', backgroundColor: session.role === 'Admin' ? 'rgba(79, 70, 229, 0.1)' : 'rgba(22, 163, 74, 0.1)', color: session.role === 'Admin' ? '#4F46E5' : '#16A34A' }}>
+                                <span style={{ fontSize: '10px', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', backgroundColor: session.role === 'Admin' ? 'var(--badge-purple-bg, rgba(79, 70, 229, 0.1))' : 'var(--badge-green-bg, rgba(22, 163, 74, 0.1))', color: session.role === 'Admin' ? 'var(--badge-purple-text, #4F46E5)' : 'var(--badge-green-text, #16A34A)', border: `1px solid ${session.role === 'Admin' ? 'var(--badge-purple-border, transparent)' : 'var(--badge-green-border, transparent)'}` }}>
                                     {session.role}
                                 </span>
                             </div>

@@ -11,28 +11,28 @@ function getNotifIcon(n) {
 
     // Security first: a failed PIN "for Refund ..." must not look like a refund or a success.
     if (subType === 'Security Alert' || subType === 'security_alert' || title.startsWith('Security Alert') || title === 'Failed PIN Attempt') {
-        return { bg: 'rgba(239, 68, 68, 0.12)', color: '#DC2626', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' };
+        return { bg: 'var(--badge-red-bg, rgba(239, 68, 68, 0.12))', color: 'var(--badge-red-text, #DC2626)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' };
     }
 
     if (subType === 'Refund' || subType === 'Return' || title.includes('Refund') || title.includes('Return')) {
-        return { bg: 'rgba(245, 158, 11, 0.15)', color: '#F59E0B', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>' };
+        return { bg: 'var(--badge-amber-bg, rgba(245, 158, 11, 0.15))', color: 'var(--badge-amber-text, #F59E0B)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>' };
     }
     if (subType === 'Void' || subType === 'Damaged' || title.includes('Void') || title.includes('Damaged')) {
-        return { bg: 'rgba(239, 68, 68, 0.15)', color: '#EF4444', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>' };
+        return { bg: 'var(--badge-red-bg, rgba(239, 68, 68, 0.15))', color: 'var(--badge-red-text, #EF4444)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>' };
     }
     if (subType === 'Restocked' || title.includes('Restocked')) {
-        return { bg: 'rgba(59, 130, 246, 0.15)', color: '#3B82F6', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>' };
+        return { bg: 'var(--badge-blue-bg, rgba(59, 130, 246, 0.15))', color: 'var(--badge-blue-text, #3B82F6)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>' };
     }
     if (n.type === 'inventory' || subType === 'Low Stock' || subType === 'Out of Stock' || title.includes('Stock')) {
-        return { bg: 'rgba(245, 158, 11, 0.15)', color: '#F59E0B', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>' };
+        return { bg: 'var(--badge-amber-bg, rgba(245, 158, 11, 0.15))', color: 'var(--badge-amber-text, #F59E0B)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>' };
     }
     if (subType === 'Paid' || subType === 'Deposit' || title.includes('Reservation') || title.includes('Deposit')) {
-        return { bg: 'rgba(99, 102, 241, 0.15)', color: '#6366F1', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>' };
+        return { bg: 'var(--badge-purple-bg, rgba(99, 102, 241, 0.15))', color: 'var(--badge-purple-text, #6366F1)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>' };
     }
     if (n.type === 'transaction' || subType === 'Completed' || title.includes('Completed')) {
-        return { bg: 'rgba(16, 185, 129, 0.15)', color: '#10B981', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' };
+        return { bg: 'var(--badge-green-bg, rgba(16, 185, 129, 0.15))', color: 'var(--badge-green-text, #10B981)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' };
     }
-    return { bg: 'rgba(239, 68, 68, 0.15)', color: '#EF4444', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>' };
+    return { bg: 'var(--badge-red-bg, rgba(239, 68, 68, 0.15))', color: 'var(--badge-red-text, #EF4444)', svg: '<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>' };
 }
 
 function timeAgo(timestamp) {
@@ -354,8 +354,8 @@ export default function NotificationsDropdown() {
 
                         {/* ── All / Unread tabs ── */}
                         <div className="notif-tabs" role="tablist">
-                            <button type="button" role="tab" aria-selected={!filter.unreadOnly} className={!filter.unreadOnly ? 'active' : ''} onClick={() => filter.setUnreadOnly(false)}>All</button>
-                            <button type="button" role="tab" aria-selected={filter.unreadOnly} className={filter.unreadOnly ? 'active' : ''} onClick={() => filter.setUnreadOnly(true)}>
+                            <button type="button" role="tab" aria-selected={!filter.unreadOnly} className={`notif-tab${!filter.unreadOnly ? ' active' : ''}`} onClick={() => filter.setUnreadOnly(false)}>All</button>
+                            <button type="button" role="tab" aria-selected={filter.unreadOnly} className={`notif-tab${filter.unreadOnly ? ' active' : ''}`} onClick={() => filter.setUnreadOnly(true)}>
                                 Unread{unreadCount > 0 && <span className="notif-tab-count">{unreadCount > 99 ? '99+' : unreadCount}</span>}
                             </button>
                         </div>

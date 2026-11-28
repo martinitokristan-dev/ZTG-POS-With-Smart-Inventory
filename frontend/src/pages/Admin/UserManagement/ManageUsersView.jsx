@@ -136,7 +136,6 @@ export default function ManageUsersView({
                                                 transition: 'background-color 0.15s ease',
                                                 minHeight: '48px',
                                             }}
-                                            className="hover:bg-slate-50"
                                         >
                                             {/* Staff Member (Clean Text, NO initial circle avatar) */}
                                             <td style={{ padding: '12px 16px' }}>
@@ -161,7 +160,7 @@ export default function ManageUsersView({
                                             {/* Assigned Role */}
                                             <td style={{ padding: '12px 16px', fontSize: '13px' }}>
                                                 {!u.role || u.role.trim() === '' ? (
-                                                    <span style={{ display: 'inline-block', fontSize: '11.5px', fontWeight: '600', padding: '3px 8px', borderRadius: '6px', backgroundColor: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' }}>
+                                                    <span style={{ display: 'inline-block', fontSize: '11.5px', fontWeight: '600', padding: '3px 8px', borderRadius: '6px', backgroundColor: 'var(--badge-amber-bg, #FEF3C7)', color: 'var(--badge-amber-text, #B45309)', border: '1px solid var(--badge-amber-border, #FDE68A)' }}>
                                                         Unassigned
                                                     </span>
                                                 ) : (
@@ -179,9 +178,9 @@ export default function ManageUsersView({
                                                             fontWeight: '600',
                                                             padding: '3px 8px',
                                                             borderRadius: '6px',
-                                                            backgroundColor: '#FEF3C7',
-                                                            color: '#B45309',
-                                                            border: '1px solid #FDE68A',
+                                                            backgroundColor: 'var(--badge-amber-bg, #FEF3C7)',
+                                                            color: 'var(--badge-amber-text, #B45309)',
+                                                            border: '1px solid var(--badge-amber-border, #FDE68A)',
                                                         }}
                                                     >
                                                         Unverified
@@ -194,9 +193,9 @@ export default function ManageUsersView({
                                                             fontWeight: '600',
                                                             padding: '3px 8px',
                                                             borderRadius: '6px',
-                                                            backgroundColor: u.status === 'Active' ? '#DCFCE7' : '#FEE2E2',
-                                                            color: u.status === 'Active' ? '#166534' : '#DC2626',
-                                                            border: `1px solid ${u.status === 'Active' ? '#86EFAC' : '#FCA5A5'}`,
+                                                            backgroundColor: u.status === 'Active' ? 'var(--badge-green-bg, #DCFCE7)' : 'var(--badge-red-bg, #FEE2E2)',
+                                                            color: u.status === 'Active' ? 'var(--badge-green-text, #166534)' : 'var(--badge-red-text, #DC2626)',
+                                                            border: `1px solid ${u.status === 'Active' ? 'var(--badge-green-border, #86EFAC)' : 'var(--badge-red-border, #FCA5A5)'}`,
                                                         }}
                                                     >
                                                         {u.status || 'Active'}

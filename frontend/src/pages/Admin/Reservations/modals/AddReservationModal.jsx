@@ -76,7 +76,7 @@ export default function AddReservationModal({
 
                         {/* LEFT COLUMN */}
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                            <div style={{ background: 'var(--primary-light)', color: 'var(--primary)', padding: '12px 16px', borderRadius: '6px', fontSize: '11px', fontWeight: 500, border: '1px solid rgba(59,130,246,0.2)' }}>
+                            <div style={{ background: 'var(--detail-panel-bg, var(--primary-light))', color: 'var(--accent-blue-text, var(--primary))', padding: '12px 16px', borderRadius: '6px', fontSize: '11px', fontWeight: 500, border: '1px solid var(--detail-panel-border, rgba(59,130,246,0.2))' }}>
                                 Create an order for custom/non-inventory items or special customer requests.
                             </div>
 
@@ -87,7 +87,7 @@ export default function AddReservationModal({
                             )}
 
                             <div>
-                                <h4 style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', marginBottom: '12px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Customer Information</h4>
+                                <h4 style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', marginBottom: '12px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>Customer Information</h4>
                                 <div className="form-group" style={{ marginBottom: '12px' }}>
                                     <label className="form-label" style={{ fontSize: '12px', fontWeight: 500 }}>Customer Name <span style={{ color: 'var(--danger)' }}>*</span></label>
                                     <input type="text" className="form-control" required placeholder="Enter customer name" value={custName} onChange={(e) => setCustName(e.target.value)} style={{ fontSize: '13px' }} />
@@ -136,7 +136,7 @@ export default function AddReservationModal({
                                     <IOSTimePicker value={pickupTime} onChange={(e) => setPickupTime(e.target.value)} placeholder="Select pickup time" />
                                 </div>
                                 <div className="form-group" style={{ marginBottom: 0 }}>
-                                    <label className="form-label" style={{ fontSize: '12px', fontWeight: 500, color: '#334155' }}>Order Notes (Optional)</label>
+                                    <label className="form-label" style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-secondary, #334155)' }}>Order Notes (Optional)</label>
                                     <textarea className="form-control" placeholder="Special instructions, delivery address, or other notes..." value={notes} onChange={(e) => setNotes(e.target.value)} style={{ fontSize: '13px', minHeight: '80px', resize: 'vertical' }} />
                                 </div>
                             </div>
@@ -265,7 +265,7 @@ export default function AddReservationModal({
                                                                 )}
                                                             </div>
                                                         </td>
-                                                        <td style={{ padding: '10px 16px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{fmt(c.price * c.qty)}</td>
+                                                        <td style={{ padding: '10px 16px', textAlign: 'right', fontWeight: 700, color: 'var(--accent-blue-text, var(--primary))' }}>{fmt(c.price * c.qty)}</td>
                                                         <td style={{ padding: '10px 16px', textAlign: 'center' }}>
                                                             <button type="button" onClick={() => removeFromCart(itemId)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', padding: '4px' }}>
                                                                 <svg viewBox="0 0 24 24" style={{ width: '16px', height: '16px', fill: 'none', stroke: 'currentColor', strokeWidth: 2 }}><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -279,22 +279,22 @@ export default function AddReservationModal({
                                 </div>
 
                                 {/* Totals */}
-                                <div style={{ background: 'var(--primary-light)', borderRadius: '8px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px', border: '1px solid rgba(59,130,246,0.2)' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--primary)', fontSize: '12px' }}>
+                                <div style={{ background: 'var(--detail-panel-bg, var(--primary-light))', borderRadius: '8px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px', border: '1px solid var(--detail-panel-border, rgba(59,130,246,0.2))' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--detail-label-text, var(--primary))', fontSize: '12px' }}>
                                         <span>Subtotal</span><span>{fmt(subtotal)}</span>
                                     </div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--primary)', fontSize: '12px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--detail-label-text, var(--primary))', fontSize: '12px' }}>
                                         <span>Tax (12%)</span><span>{fmt(tax)}</span>
                                     </div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', paddingTop: '8px', borderTop: '1px solid rgba(59,130,246,0.2)' }}>
-                                        <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--primary)' }}>Total Amount</span>
-                                        <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--primary)' }}>{fmt(total)}</span>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', paddingTop: '8px', borderTop: '1px solid var(--detail-panel-border, rgba(59,130,246,0.2))' }}>
+                                        <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--detail-label-text, var(--primary))' }}>Total Amount</span>
+                                        <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--accent-blue-text, var(--primary))' }}>{fmt(total)}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div>
-                                <h4 style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', marginBottom: '12px', letterSpacing: '0.5px', textTransform: 'uppercase', marginTop: '8px' }}>Payment Details</h4>
+                                <h4 style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', marginBottom: '12px', letterSpacing: '0.5px', textTransform: 'uppercase', marginTop: '8px' }}>Payment Details</h4>
                                 <div className="form-group" style={{ marginBottom: '12px' }}>
                                     <label className="form-label" style={{ fontSize: '12px', fontWeight: 500 }}>Payment Type</label>
                                     <IOSSelect
@@ -358,8 +358,8 @@ export default function AddReservationModal({
                                             fontSize: '13px', 
                                             fontWeight: 600,
                                             border: siNumberingMode === 'auto' && depositCrNo ? '1.5px solid #10B981' : '1px solid var(--border)',
-                                            backgroundColor: siNumberingMode === 'auto' ? '#F0FDF4' : '#FFFFFF',
-                                            color: siNumberingMode === 'auto' ? '#047857' : 'var(--text-primary)',
+                                            backgroundColor: siNumberingMode === 'auto' ? 'var(--success-light, #F0FDF4)' : 'var(--bg-card, #FFFFFF)',
+                                            color: siNumberingMode === 'auto' ? 'var(--success-hover, #047857)' : 'var(--text-primary)',
                                             cursor: siNumberingMode === 'auto' ? 'not-allowed' : 'text'
                                         }} 
                                     />

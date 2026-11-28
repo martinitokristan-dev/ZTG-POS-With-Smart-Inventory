@@ -86,15 +86,15 @@ export default function EmployeeModal({
                                 display: 'flex',
                                 gap: '10px',
                                 alignItems: 'flex-start',
-                                backgroundColor: '#FEF2F2',
-                                border: '1px solid #FECACA',
+                                backgroundColor: 'var(--danger-light, #FEF2F2)',
+                                border: '1px solid rgba(239, 68, 68, 0.35)',
                                 borderRadius: '10px',
                                 padding: '12px 14px',
                             }}>
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--danger-hover, #DC2626)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
                                     <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                                 </svg>
-                                <p style={{ margin: 0, fontSize: '12px', color: '#DC2626', fontWeight: '500' }}>{generalError}</p>
+                                <p style={{ margin: 0, fontSize: '12px', color: 'var(--danger-hover, #DC2626)', fontWeight: '500' }}>{generalError}</p>
                             </div>
                         )}
 
@@ -104,21 +104,21 @@ export default function EmployeeModal({
                                 display: 'flex',
                                 gap: '10px',
                                 alignItems: 'flex-start',
-                                backgroundColor: '#EFF6FF',
-                                border: '1px solid #BFDBFE',
+                                backgroundColor: 'var(--detail-panel-bg, #EFF6FF)',
+                                border: '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.3))',
                                 borderRadius: '10px',
                                 padding: '12px 14px',
                             }}>
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--accent-blue-text, #2563EB)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
                                     <circle cx="12" cy="12" r="10" />
                                     <line x1="12" y1="8" x2="12" y2="12" />
                                     <line x1="12" y1="16" x2="12.01" y2="16" />
                                 </svg>
                                 <div>
-                                    <p style={{ margin: '0 0 4px 0', fontSize: '12.5px', fontWeight: '700', color: '#1D4ED8' }}>
+                                    <p style={{ margin: '0 0 4px 0', fontSize: '12.5px', fontWeight: '700', color: 'var(--accent-blue-text, #1D4ED8)' }}>
                                         Staff Invitation & Activation
                                     </p>
-                                    <p style={{ margin: 0, fontSize: '12px', color: '#3B82F6', lineHeight: '1.5' }}>
+                                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--detail-label-text, #3B82F6)', lineHeight: '1.5' }}>
                                         An activation link will be sent to the staff member’s email so they can securely set their password and activate their account.
                                     </p>
                                 </div>
@@ -133,7 +133,7 @@ export default function EmployeeModal({
                                 className="form-control"
                                 required
                                 placeholder="Enter staff's full name (e.g. Jane Doe)"
-                                style={fullNameError ? { borderColor: '#EF4444', backgroundColor: '#FEF2F2' } : {}}
+                                style={fullNameError ? { borderColor: '#EF4444', backgroundColor: 'var(--badge-red-bg, #FEF2F2)' } : {}}
                                 value={employeeForm.full_name || employeeForm.name || ''}
                                 onChange={(e) => {
                                     clearFieldError('full_name');
@@ -141,7 +141,7 @@ export default function EmployeeModal({
                                 }}
                             />
                             {fullNameError && (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: '#DC2626', fontSize: '11.5px', fontWeight: '500' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: 'var(--accent-red-text, #DC2626)', fontSize: '11.5px', fontWeight: '500' }}>
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                         <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                                     </svg>
@@ -157,7 +157,7 @@ export default function EmployeeModal({
                                 type="tel"
                                 className="form-control"
                                 placeholder="09XXXXXXXXX"
-                                style={phoneError ? { borderColor: '#EF4444', backgroundColor: '#FEF2F2' } : {}}
+                                style={phoneError ? { borderColor: '#EF4444', backgroundColor: 'var(--badge-red-bg, #FEF2F2)' } : {}}
                                 value={employeeForm.phone_number || ''}
                                 maxLength={11}
                                 inputMode="numeric"
@@ -176,7 +176,7 @@ export default function EmployeeModal({
                                 }}
                             />
                             {phoneError && (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: '#DC2626', fontSize: '11.5px', fontWeight: '500' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: 'var(--accent-red-text, #DC2626)', fontSize: '11.5px', fontWeight: '500' }}>
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                         <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                                     </svg>
@@ -193,7 +193,7 @@ export default function EmployeeModal({
                                 className="form-control"
                                 required
                                 placeholder="e.g. staff@ztgparts.com"
-                                style={emailError ? { borderColor: '#EF4444', backgroundColor: '#FEF2F2' } : {}}
+                                style={emailError ? { borderColor: '#EF4444', backgroundColor: 'var(--badge-red-bg, #FEF2F2)' } : {}}
                                 value={employeeForm.email || ''}
                                 onChange={(e) => {
                                     clearFieldError('email');
@@ -201,7 +201,7 @@ export default function EmployeeModal({
                                 }}
                             />
                             {emailError ? (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: '#DC2626', fontSize: '11.5px', fontWeight: '500' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: 'var(--accent-red-text, #DC2626)', fontSize: '11.5px', fontWeight: '500' }}>
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                         <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                                     </svg>
@@ -224,7 +224,7 @@ export default function EmployeeModal({
                                 className="form-control"
                                 required
                                 placeholder="Enter login username (e.g. cashier1)"
-                                style={usernameError ? { borderColor: '#EF4444', backgroundColor: '#FEF2F2' } : {}}
+                                style={usernameError ? { borderColor: '#EF4444', backgroundColor: 'var(--badge-red-bg, #FEF2F2)' } : {}}
                                 value={employeeForm.username || ''}
                                 onChange={(e) => {
                                     clearFieldError('username');
@@ -232,7 +232,7 @@ export default function EmployeeModal({
                                 }}
                             />
                             {usernameError && (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: '#DC2626', fontSize: '11.5px', fontWeight: '500' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '5px', color: 'var(--accent-red-text, #DC2626)', fontSize: '11.5px', fontWeight: '500' }}>
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                         <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                                     </svg>
@@ -252,7 +252,7 @@ export default function EmployeeModal({
                                         type={showPassword ? "text" : "password"}
                                         className="form-control"
                                         placeholder="••••••••"
-                                        style={{ paddingRight: '40px', ...(passwordError ? { borderColor: '#EF4444', backgroundColor: '#FEF2F2' } : {}) }}
+                                        style={{ paddingRight: '40px', ...(passwordError ? { borderColor: '#EF4444', backgroundColor: 'var(--badge-red-bg, #FEF2F2)' } : {}) }}
                                         value={employeeForm.password || ''}
                                         onChange={(e) => {
                                             clearFieldError('password');

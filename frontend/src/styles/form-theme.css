@@ -14,10 +14,10 @@
 [data-theme="dark"], html.dark-theme, body.dark-theme {
   --floating-label-color: #60A5FA;
   --floating-label-focus-color: #93C5FD;
-  --floating-notch-bg: #151F38;
-  --floating-border: #334155;
+  --floating-notch-bg: #1C1C1E;
+  --floating-border: #38383D;
   --floating-border-focus: #60A5FA;
-  --floating-helper-text: #94A3B8;
+  --floating-helper-text: #A1A1A6;
 }
 
 /* Modals & Cards notch background dynamically matches container */
@@ -32,7 +32,7 @@
 [data-theme="dark"] .modal-content,
 [data-theme="dark"] .modal-body,
 [data-theme="dark"] .modal-card {
-  --floating-notch-bg: #151F38;
+  --floating-notch-bg: #1C1C1E;
 }
 
 /* Form Section Headers (e.g., BASIC INFORMATION, PRICING & STOCK ALERTS) */
@@ -54,8 +54,8 @@
 [data-theme="dark"] .section-header,
 [data-theme="dark"] .form-section-header,
 [data-theme="dark"] .modal-section-title {
-  color: var(--text-secondary, #94A3B8) !important;
-  border-bottom-color: var(--border, #263354) !important;
+  color: var(--text-secondary, #A1A1A6) !important;
+  border-bottom-color: var(--border, #2E2E32) !important;
 }
 
 /* Standard .form-group transformation into Outlined Floating Field */
@@ -313,13 +313,13 @@ textarea::placeholder {
 }
 
 [data-theme="dark"] .input-action-btn {
-  background-color: var(--bg-card, #151F38);
-  border-color: var(--floating-border, #334155);
-  color: var(--text-secondary, #94A3B8);
+  background-color: var(--bg-card, #1C1C1E);
+  border-color: var(--floating-border, #38383D);
+  color: var(--text-secondary, #A1A1A6);
 }
 
 [data-theme="dark"] .input-action-btn:hover {
-  background-color: rgba(59, 130, 246, 0.15);
+  background-color: rgba(59, 130, 246, 0.16);
   color: #60A5FA;
   border-color: #60A5FA;
 }

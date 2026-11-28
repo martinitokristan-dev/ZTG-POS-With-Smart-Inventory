@@ -143,7 +143,6 @@ export default function RolesPermissionsView({
                                                 transition: 'background-color 0.15s ease',
                                                 minHeight: '48px',
                                             }}
-                                            className="hover:bg-slate-50"
                                         >
                                             {/* Role Name */}
                                             <td style={{ padding: '12px 16px' }}>
@@ -158,8 +157,8 @@ export default function RolesPermissionsView({
                                                                 fontWeight: '700',
                                                                 padding: '2px 6px',
                                                                 borderRadius: '4px',
-                                                                backgroundColor: '#F1F5F9',
-                                                                color: '#64748B',
+                                                                backgroundColor: 'var(--bg-secondary, #F1F5F9)',
+                                                                color: 'var(--text-secondary, #64748B)',
                                                                 letterSpacing: '0.04em',
                                                             }}
                                                         >
@@ -239,7 +238,7 @@ export default function RolesPermissionsView({
                                                             className="action-trigger-btn"
                                                             data-tooltip={`Assigned Staff (${role.users_count || 0})`}
                                                             aria-label="Assigned Staff"
-                                                            style={{ color: '#2563EB' }}
+                                                            style={{ color: 'var(--accent-blue-text, #2563EB)' }}
                                                         >
                                                             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -273,7 +272,7 @@ export default function RolesPermissionsView({
                                                                 className="action-trigger-btn"
                                                                 data-tooltip="Delete Role"
                                                                 aria-label="Delete Role"
-                                                                style={{ color: '#DC2626' }}
+                                                                style={{ color: 'var(--accent-red-text, #DC2626)' }}
                                                             >
                                                                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                                                     <polyline points="3 6 5 6 21 6"></polyline>
@@ -335,7 +334,7 @@ export default function RolesPermissionsView({
                                                                         onViewUsers(role);
                                                                     }}
                                                                     className="actions-dropdown-item"
-                                                                    style={{ color: '#2563EB' }}
+                                                                    style={{ color: 'var(--accent-blue-text, #2563EB)' }}
                                                                 >
                                                                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
                                                                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />

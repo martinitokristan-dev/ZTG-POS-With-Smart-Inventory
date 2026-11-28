@@ -74,8 +74,8 @@ export default function RoleViewModal({
                                         fontWeight: '700',
                                         padding: '2.5px 7px',
                                         borderRadius: '4px',
-                                        backgroundColor: '#F1F5F9',
-                                        color: '#64748B',
+                                        backgroundColor: 'var(--bg-secondary, #F1F5F9)',
+                                        color: 'var(--text-secondary, #64748B)',
                                         letterSpacing: '0.04em',
                                     }}
                                 >
@@ -174,7 +174,7 @@ export default function RoleViewModal({
                                             {modLabel}
                                         </div>
                                         {hasAccess && actions.length > 0 ? (
-                                            <div style={{ fontSize: '11.5px', color: '#2563EB', marginTop: '3px', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                            <div style={{ fontSize: '11.5px', color: 'var(--accent-blue-text, #2563EB)', marginTop: '3px', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                                 {actions.join(' • ')}
                                             </div>
                                         ) : (
@@ -196,7 +196,7 @@ export default function RoleViewModal({
                                             fontWeight: '600',
                                             padding: '3px 8px',
                                             borderRadius: '6px',
-                                            backgroundColor: hasAccess ? '#F1F5F9' : 'transparent',
+                                            backgroundColor: hasAccess ? 'var(--bg-secondary, #F1F5F9)' : 'transparent',
                                             color: hasAccess ? 'var(--text-primary)' : 'var(--text-muted)',
                                             border: hasAccess ? '1px solid var(--border)' : 'none',
                                             whiteSpace: 'nowrap',
@@ -237,9 +237,9 @@ export default function RoleViewModal({
                                     fontSize: '13px',
                                     fontWeight: '600',
                                     borderRadius: '8px',
-                                    border: '1px solid #DBEAFE',
-                                    backgroundColor: '#EFF6FF',
-                                    color: '#2563EB',
+                                    border: '1px solid rgba(59, 130, 246, 0.3)',
+                                    backgroundColor: 'var(--primary-light, #EFF6FF)',
+                                    color: 'var(--primary-hover, #2563EB)',
                                     cursor: 'pointer',
                                     transition: 'all 0.15s ease',
                                 }}

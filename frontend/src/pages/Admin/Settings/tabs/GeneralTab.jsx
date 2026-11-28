@@ -176,9 +176,9 @@ export default function GeneralTab({
                                                 fontSize: '11px', 
                                                 fontWeight: '600', 
                                                 padding: '6px 12px', 
-                                                color: '#EF4444', 
-                                                border: '1px solid #FCA5A5', 
-                                                backgroundColor: '#FEF2F2',
+                                                color: 'var(--danger, #EF4444)', 
+                                                border: '1px solid rgba(239, 68, 68, 0.35)', 
+                                                backgroundColor: 'var(--danger-light, #FEF2F2)',
                                                 whiteSpace: 'nowrap'
                                             }}
                                             onClick={removeHandler}
@@ -302,7 +302,6 @@ export default function GeneralTab({
                             <label className="form-label" htmlFor="businessTin">
                                 BIR TIN Number
                                 <span style={{ color: '#EF4444', marginLeft: '4px' }}>*</span>
-                                <span style={{ fontSize: '11px', fontWeight: '400', color: 'var(--text-muted)', marginLeft: '8px' }}>Frozen on each transaction</span>
                             </label>
                             <input
                                 type="text"
@@ -322,6 +321,9 @@ export default function GeneralTab({
                                 }}
                                 disabled={!isEditing}
                             />
+                            <span className="form-helper-text" style={{ display: 'block', fontSize: '11px', fontWeight: '400', color: 'var(--text-muted)', marginTop: '4px', paddingLeft: '2px' }}>
+                                Frozen on each transaction
+                            </span>
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 20px' }}>
                             <div className="form-group" style={{ marginBottom: 0 }}>
@@ -374,7 +376,7 @@ export default function GeneralTab({
                             value={settings.dead_stock_period || '30'}
                             onChange={(e) => handleSettingInputChange('dead_stock_period', e.target.value)}
                             disabled={!isEditing}
-                            style={{ background: 'var(--card-bg)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: '6px', padding: '10px 12px', fontSize: '13px', width: '100%', outline: 'none', opacity: isEditing ? 1 : 0.7 }}
+                            style={{ background: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: '6px', padding: '10px 12px', fontSize: '13px', width: '100%', outline: 'none', opacity: isEditing ? 1 : 0.7 }}
                         >
                             <option value="15">15 Days</option>
                             <option value="30">30 Days (Default)</option>
@@ -424,7 +426,7 @@ export default function GeneralTab({
                             value={settings.reservation_deposit_policy || 'forfeit'}
                             onChange={(e) => handleSettingInputChange('reservation_deposit_policy', e.target.value)}
                             disabled={!isEditing}
-                            style={{ background: 'var(--card-bg)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: '6px', padding: '10px 12px', fontSize: '13px', width: '100%', outline: 'none', opacity: isEditing ? 1 : 0.7 }}
+                            style={{ background: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: '6px', padding: '10px 12px', fontSize: '13px', width: '100%', outline: 'none', opacity: isEditing ? 1 : 0.7 }}
                         >
                             <option value="forfeit">Forfeited (keep as revenue)</option>
                             <option value="refund">Refunded (auto-void transaction)</option>
@@ -452,6 +454,7 @@ export default function GeneralTab({
                         </span>
                         <button
                             type="button"
+                            className="theme-toggle-btn"
                             onClick={() => {
                                 const nextMode = isDark ? 'light' : 'dark';
                                 setTheme(nextMode);
@@ -462,7 +465,7 @@ export default function GeneralTab({
                                 width: '48px',
                                 height: '26px',
                                 borderRadius: '13px',
-                                backgroundColor: isDark ? '#3B82F6' : '#CBD5E1',
+                                backgroundColor: isDark ? '#2F66C9' : '#CBD5E1',
                                 border: 'none',
                                 cursor: 'pointer',
                                 transition: 'background-color 0.2s ease',
@@ -470,7 +473,7 @@ export default function GeneralTab({
                             }}
                             aria-label="Toggle Dark Mode"
                         >
-                            <div style={{
+                            <div className="theme-toggle-knob" style={{
                                 width: '20px',
                                 height: '20px',
                                 borderRadius: '50%',
@@ -524,7 +527,7 @@ export default function GeneralTab({
                         }}
                     >
                         {/* Mini Dashboard Illustration Mockup */}
-                        <div style={{ height: '94px', borderRadius: '10px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', overflow: 'hidden', display: 'flex', marginBottom: '14px', position: 'relative' }}>
+                        <div className="theme-preview-light" style={{ height: '94px', borderRadius: '10px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', overflow: 'hidden', display: 'flex', marginBottom: '14px', position: 'relative' }}>
                             {/* Mini Sidebar */}
                             <div style={{ width: '28px', backgroundColor: '#1E293B', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '8px', gap: '6px' }}>
                                 <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#3B82F6' }}></div>
@@ -558,7 +561,7 @@ export default function GeneralTab({
                             <div>
                                 <div style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                     <span>Default</span>
-                                    <span style={{ fontSize: '11px', fontWeight: '600', color: '#64748B', backgroundColor: 'var(--bg-secondary)', padding: '2px 8px', borderRadius: '12px' }}>Light</span>
+                                    <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-secondary, #64748B)', backgroundColor: 'var(--bg-secondary)', padding: '2px 8px', borderRadius: '12px' }}>Light</span>
                                 </div>
                                 <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '3px' }}>Default bright slate theme for daylight</div>
                             </div>
@@ -579,40 +582,40 @@ export default function GeneralTab({
                             if (handleSettingInputChange) handleSettingInputChange('theme', 'dark');
                         }}
                         style={{
-                            border: theme === 'dark' ? '2px solid #3B82F6' : '1px solid var(--border)',
+                            border: theme === 'dark' ? '2px solid #4B83E8' : '1px solid var(--border)',
                             borderRadius: '16px',
                             padding: '18px',
                             backgroundColor: 'var(--bg-card)',
                             cursor: 'pointer',
                             transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                             position: 'relative',
-                            boxShadow: theme === 'dark' ? '0 12px 24px -8px rgba(59, 130, 246, 0.35), 0 0 0 1px #3B82F6' : '0 2px 8px rgba(0,0,0,0.2)'
+                            boxShadow: theme === 'dark' ? '0 4px 14px -4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(75, 131, 232, 0.5)' : '0 2px 8px rgba(0,0,0,0.2)'
                         }}
                     >
-                        {/* Mini Dark Dashboard Illustration Mockup */}
-                        <div style={{ height: '94px', borderRadius: '10px', backgroundColor: '#0B1329', border: '1px solid #263354', overflow: 'hidden', display: 'flex', marginBottom: '14px', position: 'relative' }}>
+                        {/* Mini Dark Dashboard Illustration Mockup (Apple HIG Graphite) */}
+                        <div style={{ height: '94px', borderRadius: '10px', backgroundColor: '#111113', border: '1px solid #2E2E32', overflow: 'hidden', display: 'flex', marginBottom: '14px', position: 'relative' }}>
                             {/* Mini Sidebar */}
-                            <div style={{ width: '28px', backgroundColor: '#0B1329', borderRight: '1px solid #263354', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '8px', gap: '6px' }}>
+                            <div style={{ width: '28px', backgroundColor: '#141416', borderRight: '1px solid #2E2E32', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '8px', gap: '6px' }}>
                                 <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#3B82F6' }}></div>
                                 <div style={{ width: '14px', height: '3px', backgroundColor: '#3B82F6', borderRadius: '2px' }}></div>
-                                <div style={{ width: '14px', height: '3px', backgroundColor: '#334155', borderRadius: '2px' }}></div>
-                                <div style={{ width: '14px', height: '3px', backgroundColor: '#334155', borderRadius: '2px' }}></div>
+                                <div style={{ width: '14px', height: '3px', backgroundColor: '#424247', borderRadius: '2px' }}></div>
+                                <div style={{ width: '14px', height: '3px', backgroundColor: '#424247', borderRadius: '2px' }}></div>
                             </div>
                             {/* Mini Main Workspace */}
-                            <div style={{ flex: 1, padding: '8px', display: 'flex', flexDirection: 'column', gap: '6px', backgroundColor: '#0B1329' }}>
+                            <div style={{ flex: 1, padding: '8px', display: 'flex', flexDirection: 'column', gap: '6px', backgroundColor: '#111113' }}>
                                 {/* Top Navbar */}
-                                <div style={{ height: '14px', backgroundColor: '#151F38', borderRadius: '4px', border: '1px solid #263354', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 8px' }}>
-                                    <div style={{ height: '3px', width: '36px', backgroundColor: '#64748B', borderRadius: '2px' }}></div>
+                                <div style={{ height: '14px', backgroundColor: '#1C1C1E', borderRadius: '4px', border: '1px solid #2E2E32', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 8px' }}>
+                                    <div style={{ height: '3px', width: '36px', backgroundColor: '#8E8E93', borderRadius: '2px' }}></div>
                                     <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#60A5FA' }}></div>
                                 </div>
                                 {/* Mini Stat Cards */}
                                 <div style={{ display: 'flex', gap: '6px', flex: 1 }}>
-                                    <div style={{ flex: 1, backgroundColor: '#151F38', borderRadius: '6px', border: '1px solid #263354', padding: '6px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                                        <div style={{ height: '3px', width: '22px', backgroundColor: '#475569', borderRadius: '2px' }}></div>
+                                    <div style={{ flex: 1, backgroundColor: '#1C1C1E', borderRadius: '6px', border: '1px solid #2E2E32', padding: '6px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                                        <div style={{ height: '3px', width: '22px', backgroundColor: '#636366', borderRadius: '2px' }}></div>
                                         <div style={{ height: '8px', width: '30px', backgroundColor: '#60A5FA', borderRadius: '2px' }}></div>
                                     </div>
-                                    <div style={{ flex: 1, backgroundColor: '#151F38', borderRadius: '6px', border: '1px solid #263354', padding: '6px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                                        <div style={{ height: '3px', width: '22px', backgroundColor: '#475569', borderRadius: '2px' }}></div>
+                                    <div style={{ flex: 1, backgroundColor: '#1C1C1E', borderRadius: '6px', border: '1px solid #2E2E32', padding: '6px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                                        <div style={{ height: '3px', width: '22px', backgroundColor: '#636366', borderRadius: '2px' }}></div>
                                         <div style={{ height: '8px', width: '26px', backgroundColor: '#34D399', borderRadius: '2px' }}></div>
                                     </div>
                                 </div>
@@ -624,12 +627,12 @@ export default function GeneralTab({
                             <div>
                                 <div style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                     <span>Dark Mode</span>
-                                    <span style={{ fontSize: '11px', fontWeight: '600', color: '#60A5FA', backgroundColor: 'rgba(59, 130, 246, 0.18)', padding: '2px 8px', borderRadius: '12px' }}>Dark</span>
+                                    <span style={{ fontSize: '11px', fontWeight: '600', color: '#60A5FA', backgroundColor: 'rgba(59, 130, 246, 0.16)', padding: '2px 8px', borderRadius: '12px' }}>Dark</span>
                                 </div>
-                                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '3px' }}>Sleek dark slate theme for low light</div>
+                                <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '3px' }}>Modern neutral graphite theme for low light</div>
                             </div>
                             {theme === 'dark' && (
-                                <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(59, 130, 246, 0.4)' }}>
+                                <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#2B5FC2', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.35)' }}>
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                                         <polyline points="20 6 9 17 4 12"></polyline>
                                     </svg>

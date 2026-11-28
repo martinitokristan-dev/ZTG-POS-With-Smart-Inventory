@@ -26,17 +26,17 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
 
     const getPaymentTheme = (name) => {
         const lower = (name || '').toLowerCase();
-        if (lower.includes('cash')) return { color: '#10B981', bg: '#ECFDF5', border: '#A7F3D0' };
-        if (lower.includes('gcash')) return { color: '#2563EB', bg: '#EFF6FF', border: '#DBEAFE' };
-        if (lower.includes('bank') || lower.includes('transfer')) return { color: '#8B5CF6', bg: '#FAF5FF', border: '#E9D5FF' };
-        if (lower.includes('cheque') || lower.includes('check')) return { color: '#F59E0B', bg: '#FFFBEB', border: '#FDE68A' };
-        return { color: '#64748B', bg: '#F8FAFC', border: '#E2E8F0' };
+        if (lower.includes('cash')) return { color: '#10B981', textColor: 'var(--badge-green-text, #10B981)', bg: 'var(--badge-green-bg, rgba(16, 185, 129, 0.08))', border: 'var(--badge-green-border, transparent)' };
+        if (lower.includes('gcash')) return { color: '#2563EB', textColor: 'var(--badge-blue-text, #2563EB)', bg: 'var(--badge-blue-bg, rgba(37, 99, 235, 0.08))', border: 'var(--badge-blue-border, transparent)' };
+        if (lower.includes('bank') || lower.includes('transfer')) return { color: '#8B5CF6', textColor: 'var(--badge-purple-text, #8B5CF6)', bg: 'var(--badge-purple-bg, rgba(139, 92, 246, 0.08))', border: 'var(--badge-purple-border, transparent)' };
+        if (lower.includes('cheque') || lower.includes('check')) return { color: '#F59E0B', textColor: 'var(--badge-amber-text, #F59E0B)', bg: 'var(--badge-amber-bg, rgba(245, 158, 11, 0.08))', border: 'var(--badge-amber-border, transparent)' };
+        return { color: '#64748B', textColor: 'var(--badge-neutral-text, #64748B)', bg: 'var(--badge-neutral-bg, rgba(100, 116, 139, 0.08))', border: 'var(--badge-neutral-border, transparent)' };
     };
 
     if (methods.length === 0) {
         return (
             <div className="section-card" style={{ padding: '56px 24px', textAlign: 'center', backgroundColor: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border)' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: '#F1F5F9', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748B' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: 'var(--bg-secondary, #F1F5F9)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary, #64748B)' }}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
                         <line x1="1" y1="10" x2="23" y2="10"></line>
@@ -61,7 +61,7 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
         const offset = CIRCUMFERENCE - (cumulativePct / 100) * CIRCUMFERENCE;
         const dash = (pct / 100) * CIRCUMFERENCE;
         const theme = getPaymentTheme(m.name);
-        const seg = { ...m, percentage: pct, dashOffset: offset, dashArray: dash, index: i, color: theme.color };
+        const seg = { ...m, percentage: pct, dashOffset: offset, dashArray: dash, index: i, color: theme.color, textColor: theme.textColor, badgeBg: theme.bg, badgeBorder: theme.border };
         cumulativePct += pct;
         return seg;
     });
@@ -121,7 +121,7 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                 Total sales revenue distribution by payment channel
                             </p>
                         </div>
-                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#ECFDF5', color: '#059669' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'var(--badge-green-bg, var(--success-light, #ECFDF5))', color: 'var(--badge-green-text, var(--success-hover, #059669))', border: '1px solid var(--badge-green-border, transparent)' }}>
                             {methods.length} Channels
                         </span>
                     </div>
@@ -219,8 +219,9 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                             <span style={{
                                                 fontSize: '11px',
                                                 fontWeight: 700,
-                                                color: m.color,
-                                                backgroundColor: `${m.color}15`,
+                                                color: m.textColor,
+                                                backgroundColor: m.badgeBg,
+                                                border: `1px solid ${m.badgeBorder}`,
                                                 padding: '2px 8px',
                                                 borderRadius: '6px',
                                                 minWidth: '48px',
@@ -248,7 +249,7 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                 Completed transaction count across payment channels
                             </p>
                         </div>
-                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#EFF6FF', color: '#2563EB' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'var(--badge-blue-bg, var(--primary-light, #EFF6FF))', color: 'var(--badge-blue-text, var(--primary-hover, #2563EB))', border: '1px solid var(--badge-blue-border, transparent)' }}>
                             {totalTransactions} Total Transactions
                         </span>
                     </div>
@@ -266,6 +267,10 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                     <linearGradient id="paymentAreaGradient" x1="0" y1="0" x2="0" y2="1">
                                         <stop offset="0%" stopColor="#10B981" stopOpacity="0.25" />
                                         <stop offset="100%" stopColor="#10B981" stopOpacity="0.00" />
+                                    </linearGradient>
+                                    <linearGradient id="paymentBarGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stopColor="#10B981" stopOpacity="0.45" />
+                                        <stop offset="100%" stopColor="#10B981" stopOpacity="0.12" />
                                     </linearGradient>
                                 </defs>
 
@@ -288,7 +293,7 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                                 x={startX - 6}
                                                 y={yPos + 3}
                                                 textAnchor="end"
-                                                fill="#64748B"
+                                                fill="var(--text-secondary, #64748B)"
                                                 fontSize="10"
                                                 fontWeight="600"
                                                 fontFamily="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
@@ -299,11 +304,29 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                     );
                                 })}
 
+                                {/* Single-Channel Bar Fallback (when only 1 payment method is present) */}
+                                {linePoints.length === 1 && (() => {
+                                    const pt = linePoints[0];
+                                    const barHeight = Math.max(4, (height - paddingY) - pt.y);
+                                    return (
+                                        <rect
+                                            x={pt.x - 28}
+                                            y={pt.y}
+                                            width={56}
+                                            height={barHeight}
+                                            rx="6"
+                                            fill="url(#paymentBarGradient)"
+                                            stroke="#10B981"
+                                            strokeWidth="1.75"
+                                        />
+                                    );
+                                })()}
+
                                 {/* Area Gradient Fill */}
-                                {areaPath && <path d={areaPath} fill="url(#paymentAreaGradient)" />}
+                                {linePoints.length > 1 && areaPath && <path d={areaPath} fill="url(#paymentAreaGradient)" />}
 
                                 {/* Smooth Curve Line */}
-                                {linePath && (
+                                {linePoints.length > 1 && linePath && (
                                     <path
                                         d={linePath}
                                         fill="none"
@@ -335,10 +358,10 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                             <circle
                                                 cx={pt.x}
                                                 cy={pt.y}
-                                                r={hoveredLineIdx === i ? 6 : 0}
+                                                r={hoveredLineIdx === i ? 6 : (linePoints.length === 1 ? 4.5 : 3.5)}
                                                 fill={theme.color}
-                                                stroke="#FFFFFF"
-                                                strokeWidth="3"
+                                                stroke="var(--bg-card, #FFFFFF)"
+                                                strokeWidth="2.5"
                                                 style={{ transition: 'r 0.1s ease' }}
                                             />
                                             {/* Column Hover Hit Area */}
@@ -368,10 +391,11 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                         position: 'absolute',
                                         left: `${pctX}%`,
                                         top: Math.max(10, linePoints[hoveredLineIdx].y - 58),
-                                        backgroundColor: '#0F172A',
+                                        backgroundColor: 'var(--tooltip-bg, #0F172A)',
                                         color: '#FFFFFF',
                                         padding: '8px 12px',
                                         borderRadius: 8,
+                                        border: '1px solid rgba(255, 255, 255, 0.1)',
                                         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.15), 0 2px 4px -1px rgba(0,0,0,0.1)',
                                         zIndex: 10,
                                         pointerEvents: 'none',
@@ -396,8 +420,10 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                             {linePoints.map((p, idx) => {
                                 const pctX = (p.x / width) * 100;
                                 let transformStr = 'translateX(-50%)';
-                                if (idx === 0) transformStr = 'translateX(0)';
-                                if (idx === linePoints.length - 1) transformStr = 'translateX(-100%)';
+                                if (linePoints.length > 1) {
+                                    if (idx === 0) transformStr = 'translateX(0)';
+                                    if (idx === linePoints.length - 1) transformStr = 'translateX(-100%)';
+                                }
                                 const isHovered = hoveredLineIdx === idx;
                                 const theme = getPaymentTheme(p.m.name);
 
@@ -409,7 +435,7 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                             left: `${pctX}%`,
                                             transform: transformStr,
                                             fontSize: 10,
-                                            color: isHovered ? theme.color : '#94A3B8',
+                                            color: isHovered ? theme.textColor : 'var(--text-secondary, #94A3B8)',
                                             fontWeight: isHovered ? 700 : 500,
                                             fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
                                             whiteSpace: 'nowrap',
@@ -437,7 +463,7 @@ export default function PaymentMethodsCharts({ methods = [], totalRev = 0, fmt }
                                 <span style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.04em' }}>
                                     Avg. Transaction Amount
                                 </span>
-                                <span style={{ fontSize: '10px', fontWeight: 700, padding: '1px 6px', borderRadius: '4px', backgroundColor: theme.bg, color: theme.color }}>
+                                <span style={{ fontSize: '10px', fontWeight: 700, padding: '1px 6px', borderRadius: '4px', backgroundColor: theme.bg, color: theme.textColor, border: `1px solid ${theme.border}` }}>
                                     {m.name}
                                 </span>
                             </div>

@@ -19,37 +19,37 @@ export default function NotificationDetailModal({ notification, onClose }) {
 
         // Return icon (simple rectangle/square for refund)
         if (subType === 'Refund' || subType === 'Return' || title.includes('Refund') || title.includes('Return')) {
-            return { bg: '#FEF3C7', color: '#F59E0B', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><rect x="4" y="6" width="16" height="12" rx="1"></rect></svg>' };
+            return { bg: 'var(--badge-amber-bg, #FEF3C7)', color: 'var(--badge-amber-text, #F59E0B)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><rect x="4" y="6" width="16" height="12" rx="1"></rect></svg>' };
         }
         // X icon for void/damaged
         if (subType === 'Void' || subType === 'Damaged' || title.includes('Void') || title.includes('Damaged')) {
-            return { bg: '#FEE2E2', color: '#EF4444', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>' };
+            return { bg: 'var(--badge-red-bg, #FEE2E2)', color: 'var(--badge-red-text, #EF4444)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>' };
         }
         // Box icon for restocked
         if (subType === 'Restocked' || title.includes('Restocked')) {
-            return { bg: '#DBEAFE', color: '#3B82F6', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M3 13h18"></path></svg>' };
+            return { bg: 'var(--badge-blue-bg, #DBEAFE)', color: 'var(--badge-blue-text, #3B82F6)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M3 13h18"></path></svg>' };
         }
         // Warning triangle for low stock
         if (n.type === 'inventory' || n.type === 'low_stock' || subType === 'Low Stock' || subType === 'Out of Stock' || title.includes('Stock')) {
-            return { bg: '#FEF3C7', color: '#F59E0B', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M12 9v4m0 4h.01M4.93 19h14.14a1 1 0 00.86-1.5l-7.07-12a1 1 0 00-1.72 0l-7.07 12a1 1 0 00.86 1.5z"></path></svg>' };
+            return { bg: 'var(--badge-amber-bg, #FEF3C7)', color: 'var(--badge-amber-text, #F59E0B)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M12 9v4m0 4h.01M4.93 19h14.14a1 1 0 00.86-1.5l-7.07-12a1 1 0 00-1.72 0l-7.07 12a1 1 0 00.86 1.5z"></path></svg>' };
         }
         // Calendar for reservations
         if (subType === 'Paid' || subType === 'Deposit' || title.includes('Reservation') || title.includes('Deposit')) {
-            return { bg: '#E0E7FF', color: '#6366F1', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><rect x="3" y="6" width="18" height="15" rx="2"></rect><line x1="3" y1="11" x2="21" y2="11"></line></svg>' };
+            return { bg: 'var(--badge-purple-bg, #E0E7FF)', color: 'var(--badge-purple-text, #6366F1)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><rect x="3" y="6" width="18" height="15" rx="2"></rect><line x1="3" y1="11" x2="21" y2="11"></line></svg>' };
         }
         // Checkmark for completed
         if (n.type === 'transaction' || subType === 'Completed' || title.includes('Completed')) {
-            return { bg: '#D1FAE5', color: '#10B981', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>' };
+            return { bg: 'var(--badge-green-bg, #D1FAE5)', color: 'var(--badge-green-text, #10B981)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>' };
         }
         // Document for imports
         if (subType === 'Imported' || subType === 'Import Undone' || title.includes('Import')) {
-            return { bg: '#EDE9FE', color: '#8B5CF6', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>' };
+            return { bg: 'var(--badge-purple-bg, #EDE9FE)', color: 'var(--badge-purple-text, #8B5CF6)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>' };
         }
         // Alert for system/security
         if (n.type === 'system' || subType === 'Security Alert') {
-            return { bg: '#FEE2E2', color: '#EF4444', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M12 9v4m0 4h.01M12 3l9 4v6c0 5-4 7-9 9-5-2-9-4-9-9V7l9-4z"></path></svg>' };
+            return { bg: 'var(--badge-red-bg, #FEE2E2)', color: 'var(--badge-red-text, #EF4444)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><path d="M12 9v4m0 4h.01M12 3l9 4v6c0 5-4 7-9 9-5-2-9-4-9-9V7l9-4z"></path></svg>' };
         }
-        return { bg: '#F1F5F9', color: '#64748B', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>' };
+        return { bg: 'var(--badge-neutral-bg, #F1F5F9)', color: 'var(--badge-neutral-text, #64748B)', svg: '<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>' };
     };
 
     // Format timestamp - compact like "Refund · Aug 26, 2026, 10:21 PM"
@@ -250,7 +250,8 @@ export default function NotificationDetailModal({ notification, onClose }) {
             <div 
                 className="notification-detail-card"
                 style={{
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card, #FFFFFF)',
+                    border: '1px solid var(--notif-card-border, transparent)',
                     borderRadius: '24px',
                     boxShadow: '0 25px 70px rgba(0, 0, 0, 0.25), 0 10px 25px rgba(0, 0, 0, 0.15)',
                     width: '100%',
@@ -291,7 +292,7 @@ export default function NotificationDetailModal({ notification, onClose }) {
                             margin: 0,
                             fontSize: '19px',
                             fontWeight: 600,
-                            color: '#1F2937',
+                            color: 'var(--text-primary, #1F2937)',
                             lineHeight: 1.4,
                             marginBottom: '6px'
                         }}>
@@ -299,10 +300,10 @@ export default function NotificationDetailModal({ notification, onClose }) {
                         </h2>
                         <div style={{
                             fontSize: '14px',
-                            color: '#6B7280',
+                            color: 'var(--text-secondary, #6B7280)',
                             lineHeight: 1.5
                         }}>
-                            {badge && <span style={{ color: '#9CA3AF' }}>{badge} · </span>}
+                            {badge && <span style={{ color: 'var(--text-muted, #9CA3AF)' }}>{badge} · </span>}
                             {dateStr}
                         </div>
                     </div>
@@ -316,7 +317,7 @@ export default function NotificationDetailModal({ notification, onClose }) {
                             padding: '6px',
                             cursor: 'pointer',
                             borderRadius: '8px',
-                            color: '#9CA3AF',
+                            color: 'var(--text-muted, #9CA3AF)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -325,7 +326,7 @@ export default function NotificationDetailModal({ notification, onClose }) {
                             height: '32px',
                             transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.background = '#F3F4F6'}
+                        onMouseEnter={(e) => e.currentTarget.style.background = 'var(--bg-secondary, #F3F4F6)'}
                         onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                         aria-label="Close"
                     >
@@ -347,19 +348,19 @@ export default function NotificationDetailModal({ notification, onClose }) {
                     }}>
                         {/* Left column */}
                         <div>
-                            <div style={{ fontSize: '14px', color: '#6B7280', marginBottom: '8px' }}>
+                            <div style={{ fontSize: '14px', color: 'var(--text-secondary, #6B7280)', marginBottom: '8px' }}>
                                 {displayInfo.leftLabel}
                             </div>
-                            <div style={{ fontSize: '17px', fontWeight: 600, color: '#1F2937', lineHeight: 1.3 }}>
+                            <div style={{ fontSize: '17px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', lineHeight: 1.3 }}>
                                 {displayInfo.leftValue}
                             </div>
                         </div>
                         {/* Right column */}
                         <div style={{ textAlign: 'right' }}>
-                            <div style={{ fontSize: '14px', color: '#6B7280', marginBottom: '8px' }}>
+                            <div style={{ fontSize: '14px', color: 'var(--text-secondary, #6B7280)', marginBottom: '8px' }}>
                                 {displayInfo.rightLabel}
                             </div>
-                            <div style={{ fontSize: '17px', fontWeight: 600, color: '#1F2937', lineHeight: 1.3 }}>
+                            <div style={{ fontSize: '17px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', lineHeight: 1.3 }}>
                                 {displayInfo.rightValue}
                             </div>
                         </div>
@@ -375,9 +376,9 @@ export default function NotificationDetailModal({ notification, onClose }) {
                             onClick={onClose}
                             style={{
                                 padding: '14px',
-                                background: '#FFFFFF',
-                                color: '#374151',
-                                border: '1.5px solid #E5E7EB',
+                                background: 'var(--bg-elevated, #FFFFFF)',
+                                color: 'var(--text-primary, #374151)',
+                                border: '1.5px solid var(--border, #E5E7EB)',
                                 borderRadius: '10px',
                                 fontSize: '15px',
                                 fontWeight: 500,
@@ -385,12 +386,12 @@ export default function NotificationDetailModal({ notification, onClose }) {
                                 transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
                             }}
                             onMouseEnter={(e) => {
-                                e.currentTarget.style.background = '#F9FAFB';
-                                e.currentTarget.style.borderColor = '#D1D5DB';
+                                e.currentTarget.style.background = 'var(--bg-secondary, #F9FAFB)';
+                                e.currentTarget.style.borderColor = 'var(--border-hover, #D1D5DB)';
                             }}
                             onMouseLeave={(e) => {
-                                e.currentTarget.style.background = '#FFFFFF';
-                                e.currentTarget.style.borderColor = '#E5E7EB';
+                                e.currentTarget.style.background = 'var(--bg-elevated, #FFFFFF)';
+                                e.currentTarget.style.borderColor = 'var(--border, #E5E7EB)';
                             }}
                         >
                             Dismiss
@@ -399,7 +400,7 @@ export default function NotificationDetailModal({ notification, onClose }) {
                             onClick={handleViewDetails}
                             style={{
                                 padding: '14px',
-                                background: '#000000',
+                                background: 'var(--notif-cta-bg, #000000)',
                                 color: '#FFFFFF',
                                 border: 'none',
                                 borderRadius: '10px',
@@ -408,8 +409,8 @@ export default function NotificationDetailModal({ notification, onClose }) {
                                 cursor: 'pointer',
                                 transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
                             }}
-                            onMouseEnter={(e) => e.currentTarget.style.background = '#1F2937'}
-                            onMouseLeave={(e) => e.currentTarget.style.background = '#000000'}
+                            onMouseEnter={(e) => e.currentTarget.style.background = 'var(--notif-cta-hover, #1F2937)'}
+                            onMouseLeave={(e) => e.currentTarget.style.background = 'var(--notif-cta-bg, #000000)'}
                         >
                             {displayInfo.actionLabel}
                         </button>}

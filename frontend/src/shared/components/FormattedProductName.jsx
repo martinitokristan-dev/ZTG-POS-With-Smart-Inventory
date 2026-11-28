@@ -76,7 +76,7 @@ export default function FormattedProductName({ name, variantOption, brand, block
                 left: `${tooltipState.x}px`,
                 top: `${tooltipState.y}px`,
                 transform: tooltipState.isAbove ? 'translate(-50%, -100%)' : 'translate(-50%, 0)',
-                backgroundColor: '#0F172A',
+                backgroundColor: 'var(--tooltip-bg, #0F172A)',
                 color: '#FFFFFF',
                 fontSize: '12px',
                 fontWeight: '600',
@@ -101,7 +101,7 @@ export default function FormattedProductName({ name, variantOption, brand, block
                     marginLeft: '-4px',
                     width: '8px',
                     height: '8px',
-                    backgroundColor: '#0F172A',
+                    backgroundColor: 'var(--tooltip-bg, #0F172A)',
                     transform: 'rotate(45deg)',
                     borderRight: tooltipState.isAbove ? '1px solid rgba(255, 255, 255, 0.12)' : 'none',
                     borderBottom: tooltipState.isAbove ? '1px solid rgba(255, 255, 255, 0.12)' : 'none',
@@ -126,7 +126,7 @@ export default function FormattedProductName({ name, variantOption, brand, block
                         <span style={{ display: 'block', fontWeight: '600', color: 'var(--table-text-primary, #0f172a)', ...ellipsisStyle }}>
                             {displayName}
                         </span>
-                        <span style={{ display: 'block', color: '#3B82F6', fontWeight: '500', fontSize: '11px', marginTop: '2px', ...ellipsisStyle }}>
+                        <span style={{ display: 'block', color: 'var(--accent-blue-text, #3B82F6)', fontWeight: '500', fontSize: '11px', marginTop: '2px', ...ellipsisStyle }}>
                             ({cleanVar})
                         </span>
                     </span>
@@ -145,7 +145,7 @@ export default function FormattedProductName({ name, variantOption, brand, block
                     <span style={{ color: 'var(--table-text-primary, #0f172a)' }}>
                         {displayName}
                     </span>{' '}
-                    <span style={{ color: '#3B82F6', fontWeight: '500' }}>({cleanVar})</span>
+                    <span style={{ color: 'var(--accent-blue-text, #3B82F6)', fontWeight: '500' }}>({cleanVar})</span>
                 </span>
                 {floatingTooltip}
             </>

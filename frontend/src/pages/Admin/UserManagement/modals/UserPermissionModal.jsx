@@ -128,11 +128,12 @@ export default function UserPermissionModal({
                                 width: '38px',
                                 height: '38px',
                                 borderRadius: '8px',
-                                backgroundColor: '#EFF6FF',
+                                backgroundColor: 'var(--badge-blue-bg, #EFF6FF)',
+                                border: '1px solid var(--badge-blue-border, transparent)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                color: '#2563EB',
+                                color: 'var(--badge-blue-text, #2563EB)',
                             }}
                         >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -151,8 +152,8 @@ export default function UserPermissionModal({
                                         fontWeight: '700',
                                         padding: '2px 8px',
                                         borderRadius: '6px',
-                                        backgroundColor: '#EDE9FE',
-                                        color: '#6D28D9',
+                                        backgroundColor: 'var(--purple-light, #EDE9FE)',
+                                        color: 'var(--purple-text, #6D28D9)',
                                     }}
                                 >
                                     Role: {baseRole}
@@ -164,8 +165,8 @@ export default function UserPermissionModal({
                                             fontWeight: '700',
                                             padding: '2px 8px',
                                             borderRadius: '6px',
-                                            backgroundColor: '#FEF3C7',
-                                            color: '#92400E',
+                                            backgroundColor: 'var(--warning-light, #FEF3C7)',
+                                            color: 'var(--warning-hover, #92400E)',
                                         }}
                                     >
                                         Custom Overrides Active
@@ -205,14 +206,14 @@ export default function UserPermissionModal({
 
                         {/* Admin Banner */}
                         {isAdminUser && (
-                            <div style={{ padding: '12px 16px', borderRadius: '8px', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', color: '#1E40AF', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ padding: '12px 16px', borderRadius: '8px', backgroundColor: 'var(--detail-panel-bg, #EFF6FF)', border: '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.3))', color: 'var(--accent-blue-text, #1E40AF)', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                                 <span>Administrator accounts possess permanent full access across all system modules and actions. Permissions are locked and cannot be disabled or revoked.</span>
                             </div>
                         )}
 
                         {overrideError && (
-                            <div style={{ padding: '10px 14px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', color: '#B91C1C', fontSize: '13px' }}>
+                            <div style={{ padding: '10px 14px', borderRadius: '8px', backgroundColor: 'var(--danger-light, #FEF2F2)', border: '1px solid rgba(239, 68, 68, 0.35)', color: 'var(--danger-hover, #B91C1C)', fontSize: '13px' }}>
                                 {overrideError}
                             </div>
                         )}
@@ -251,9 +252,9 @@ export default function UserPermissionModal({
                                                     fontSize: '11.5px',
                                                     fontWeight: '600',
                                                     borderRadius: '6px',
-                                                    border: '1px solid #FCA5A5',
-                                                    backgroundColor: '#FEF2F2',
-                                                    color: '#DC2626',
+                                                    border: '1px solid rgba(239, 68, 68, 0.35)',
+                                                    backgroundColor: 'var(--danger-light, #FEF2F2)',
+                                                    color: 'var(--danger-hover, #DC2626)',
                                                     cursor: 'pointer',
                                                     whiteSpace: 'nowrap',
                                                 }}

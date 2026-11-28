@@ -93,10 +93,10 @@ export default function CartSidebar({
                 {posError && (
                     <div style={{ 
                         padding: '10px 14px', 
-                        background: '#FEF2F2', 
-                        border: '1px solid #FCA5A5', 
+                        background: 'var(--danger-light, #FEF2F2)', 
+                        border: '1px solid rgba(239, 68, 68, 0.35)', 
                         borderRadius: '8px', 
-                        color: '#991B1B', 
+                        color: 'var(--danger, #991B1B)', 
                         fontSize: '12px', 
                         fontWeight: '600', 
                         display: 'flex', 
@@ -108,7 +108,7 @@ export default function CartSidebar({
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                             <span>{posError}</span>
                         </div>
-                        <button onClick={() => setPosError && setPosError(null)} style={{ background: 'none', border: 'none', color: '#991B1B', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}>✕</button>
+                        <button onClick={() => setPosError && setPosError(null)} style={{ background: 'none', border: 'none', color: 'var(--danger, #991B1B)', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}>✕</button>
                     </div>
                 )}
 
@@ -465,17 +465,17 @@ export default function CartSidebar({
                     <div style={{ 
                         marginTop: '12px', 
                         padding: '10px 14px', 
-                        background: '#FEF2F2', 
-                        border: '1.5px solid #FCA5A5', 
+                        background: 'var(--danger-light, #FEF2F2)', 
+                        border: '1.5px solid rgba(239, 68, 68, 0.35)', 
                         borderRadius: '8px', 
-                        color: '#9B1C1C', 
+                        color: 'var(--danger-hover, #9B1C1C)', 
                         fontSize: '12px', 
                         fontWeight: '600', 
                         display: 'flex', 
                         alignItems: 'center', 
                         gap: '8px'
                     }}>
-                        <svg viewBox="0 0 24 24" style={{ width: '16px', height: '16px', fill: 'none', stroke: '#9B1C1C', strokeWidth: '2.5', flexShrink: 0 }}>
+                        <svg viewBox="0 0 24 24" style={{ width: '16px', height: '16px', fill: 'none', stroke: 'currentColor', strokeWidth: '2.5', flexShrink: 0 }}>
                             <circle cx="12" cy="12" r="10"></circle>
                             <line x1="12" y1="8" x2="12" y2="12"></line>
                             <line x1="12" y1="16" x2="12.01" y2="16"></line>

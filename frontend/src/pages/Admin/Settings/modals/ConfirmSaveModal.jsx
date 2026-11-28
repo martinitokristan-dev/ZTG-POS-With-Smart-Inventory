@@ -55,7 +55,7 @@ export default function ConfirmSaveModal({ isOpen, onConfirm, onCancel }) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
                     <div style={{
                         width: '40px', height: '40px', borderRadius: '10px',
-                        background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        background: 'var(--warning-light, #FEF3C7)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                         flexShrink: 0
                     }}>
                         <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
@@ -84,7 +84,7 @@ export default function ConfirmSaveModal({ isOpen, onConfirm, onCancel }) {
                         display: 'block', fontSize: '12.5px', fontWeight: '600',
                         color: 'var(--text-primary, #1E293B)', marginBottom: '8px'
                     }}>
-                        Type <span style={{ fontFamily: 'monospace', background: '#F1F5F9', padding: '1px 5px', borderRadius: '4px' }}>CONFIRM</span> to proceed:
+                        Type <span style={{ fontFamily: 'monospace', background: 'var(--bg-secondary, #F1F5F9)', color: 'var(--text-primary, #1E293B)', padding: '1px 5px', borderRadius: '4px' }}>CONFIRM</span> to proceed:
                     </label>
                     <input
                         ref={inputRef}

@@ -163,11 +163,12 @@ export default function RoleModal({
                                 width: '36px',
                                 height: '36px',
                                 borderRadius: '8px',
-                                backgroundColor: '#EFF6FF',
+                                backgroundColor: 'var(--badge-blue-bg, #EFF6FF)',
+                                border: '1px solid var(--badge-blue-border, transparent)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                color: '#2563EB',
+                                color: 'var(--badge-blue-text, #2563EB)',
                             }}
                         >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -212,7 +213,7 @@ export default function RoleModal({
                         
                         {/* Admin Notice Banner */}
                         {isAdminRole && (
-                            <div style={{ padding: '12px 16px', borderRadius: '8px', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', color: '#1E40AF', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <div style={{ padding: '12px 16px', borderRadius: '8px', backgroundColor: 'var(--detail-panel-bg, #EFF6FF)', border: '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.3))', color: 'var(--accent-blue-text, #1E40AF)', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                                 <span>The <strong>Administrator</strong> system role has permanent full access across all modules and actions. Permissions are locked and cannot be disabled or unchecked.</span>
                             </div>
@@ -220,7 +221,7 @@ export default function RoleModal({
 
                         {/* Error Alert */}
                         {formErrors.general && (
-                            <div style={{ padding: '10px 14px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', color: '#B91C1C', fontSize: '13px' }}>
+                            <div style={{ padding: '10px 14px', borderRadius: '8px', backgroundColor: 'var(--danger-light, #FEF2F2)', border: '1px solid rgba(239, 68, 68, 0.35)', color: 'var(--danger-hover, #B91C1C)', fontSize: '13px' }}>
                                 {formErrors.general}
                             </div>
                         )}
@@ -307,7 +308,7 @@ export default function RoleModal({
                                             borderRadius: '6px',
                                             border: '1px solid var(--border)',
                                             backgroundColor: 'var(--bg-card)',
-                                            color: '#2563EB',
+                                            color: 'var(--accent-blue-text, #2563EB)',
                                             cursor: 'pointer',
                                         }}
                                     >

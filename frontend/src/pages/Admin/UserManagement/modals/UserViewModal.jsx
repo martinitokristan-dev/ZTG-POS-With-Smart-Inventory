@@ -157,7 +157,7 @@ export default function UserViewModal({
                             <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                                 Assigned Role
                             </div>
-                            <div style={{ fontSize: '13.5px', fontWeight: '600', color: '#2563EB', marginTop: '3px' }}>
+                            <div style={{ fontSize: '13.5px', fontWeight: '600', color: 'var(--accent-blue-text, #2563EB)', marginTop: '3px' }}>
                                 {user.role}
                             </div>
                         </div>
@@ -166,7 +166,7 @@ export default function UserViewModal({
                             <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                                 Account Status
                             </div>
-                            <div style={{ fontSize: '13.5px', fontWeight: '600', marginTop: '3px', color: user.status === 'Active' ? '#16A34A' : (!user.email_verified_at ? '#D97706' : '#DC2626') }}>
+                            <div style={{ fontSize: '13.5px', fontWeight: '600', marginTop: '3px', color: user.status === 'Active' ? 'var(--accent-green-text, #16A34A)' : (!user.email_verified_at ? 'var(--accent-amber-text, #D97706)' : 'var(--accent-red-text, #DC2626)') }}>
                                 {!user.email_verified_at ? 'Unverified' : (user.status || 'Active')}
                             </div>
                         </div>
@@ -245,7 +245,7 @@ export default function UserViewModal({
                                             {modLabel}
                                         </div>
                                         {hasAccess && actions.length > 0 ? (
-                                            <div style={{ fontSize: '11.5px', color: '#2563EB', marginTop: '3px', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                            <div style={{ fontSize: '11.5px', color: 'var(--accent-blue-text, #2563EB)', marginTop: '3px', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                                 {actions.join(' • ')}
                                             </div>
                                         ) : (
@@ -267,7 +267,7 @@ export default function UserViewModal({
                                             fontWeight: '600',
                                             padding: '3px 8px',
                                             borderRadius: '6px',
-                                            backgroundColor: hasAccess ? '#F1F5F9' : 'transparent',
+                                            backgroundColor: hasAccess ? 'var(--bg-secondary, #F1F5F9)' : 'transparent',
                                             color: hasAccess ? 'var(--text-primary)' : 'var(--text-muted)',
                                             border: hasAccess ? '1px solid var(--border)' : 'none',
                                             whiteSpace: 'nowrap',
@@ -305,9 +305,9 @@ export default function UserViewModal({
                                 fontSize: '13px',
                                 fontWeight: '600',
                                 borderRadius: '8px',
-                                border: '1px solid #DBEAFE',
-                                backgroundColor: '#EFF6FF',
-                                color: '#2563EB',
+                                border: '1px solid rgba(59, 130, 246, 0.3)',
+                                backgroundColor: 'var(--primary-light, #EFF6FF)',
+                                color: 'var(--primary-hover, #2563EB)',
                                 cursor: 'pointer',
                                 transition: 'all 0.15s ease',
                             }}

@@ -127,7 +127,6 @@ export default function CheckersView({
                                                 transition: 'background-color 0.15s ease',
                                                 minHeight: '48px',
                                             }}
-                                            className="hover:bg-slate-50"
                                         >
                                             {/* Name */}
                                             <td style={{ padding: '12px 16px', fontWeight: '600', color: 'var(--text-primary)' }}>
@@ -143,8 +142,9 @@ export default function CheckersView({
                                                         fontWeight: '600',
                                                         padding: '3px 8px',
                                                         borderRadius: '6px',
-                                                        backgroundColor: checker.status === 'Active' || !checker.status ? '#DCFCE7' : '#F1F5F9',
-                                                        color: checker.status === 'Active' || !checker.status ? '#166534' : '#64748B',
+                                                        backgroundColor: checker.status === 'Active' || !checker.status ? 'var(--badge-green-bg, #DCFCE7)' : 'var(--badge-neutral-bg, #F1F5F9)',
+                                                        color: checker.status === 'Active' || !checker.status ? 'var(--badge-green-text, #166534)' : 'var(--badge-neutral-text, #64748B)',
+                                                        border: `1px solid ${checker.status === 'Active' || !checker.status ? 'var(--badge-green-border, transparent)' : 'var(--badge-neutral-border, transparent)'}`,
                                                     }}
                                                 >
                                                     {checker.status || 'Active'}

@@ -69,20 +69,20 @@ export default function ProfileTab({
                         display: 'flex',
                         alignItems: 'flex-start',
                         gap: '10px',
-                        background: '#FEF2F2',
-                        border: '1px solid #FECACA',
+                        background: 'var(--danger-light, #FEF2F2)',
+                        border: '1px solid rgba(239, 68, 68, 0.3)',
                         borderRadius: '10px',
                         padding: '14px 18px',
                         marginBottom: '8px',
                     }}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2" style={{ width: '18px', height: '18px', flexShrink: 0, marginTop: '1px' }}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--danger, #DC2626)" strokeWidth="2" style={{ width: '18px', height: '18px', flexShrink: 0, marginTop: '1px' }}>
                             <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                         </svg>
                         <div>
-                            <div style={{ fontSize: '13px', fontWeight: '700', color: '#DC2626', marginBottom: '4px' }}>
+                            <div style={{ fontSize: '13px', fontWeight: '700', color: 'var(--danger, #DC2626)', marginBottom: '4px' }}>
                                 Profile Incomplete
                             </div>
-                            <div style={{ fontSize: '12px', color: '#B91C1C', lineHeight: 1.5 }}>
+                            <div style={{ fontSize: '12px', color: 'var(--danger-hover, #B91C1C)', lineHeight: 1.5 }}>
                                 Please fill in the following required fields: <strong>{missing.join(', ')}</strong>
                             </div>
                         </div>
@@ -164,7 +164,7 @@ export default function ProfileTab({
                                                 type="button"
                                                 onClick={handleAvatarRemoveCancel}
                                                 disabled={avatarRemoving}
-                                                style={{ flex: 1, padding: '6px 0', background: '#F1F5F9', color: '#475569', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+                                                style={{ flex: 1, padding: '6px 0', background: 'var(--bg-secondary, #F1F5F9)', color: 'var(--text-secondary, #475569)', border: '1px solid var(--border, transparent)', borderRadius: '6px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
                                             >
                                                 Cancel
                                             </button>
@@ -185,7 +185,7 @@ export default function ProfileTab({
                                 <p className="profile-section-desc" style={{ margin: 0 }}>Your name is shown on the dashboard greeting and transaction receipts.</p>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                <span className="profile-account-badge">{profileData.role || 'Cashier'}</span>
+                                <span className="profile-account-badge" style={{ background: 'var(--badge-blue-bg, #EFF6FF)', color: 'var(--badge-blue-text, #2563EB)', border: '1px solid var(--badge-blue-border, #BFDBFE)' }}>{profileData.role || 'Cashier'}</span>
                                 {!isEditing ? (
                                     <button type="button" className="btn btn-primary btn-sm" style={{ padding: '6px 14px' }} onClick={onStartEdit}>
                                         Edit Profile

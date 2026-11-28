@@ -164,8 +164,8 @@ export default function CheckoutModal({
     const tenderedVal = parseFloat(amountTendered || 0);
     const changeDue = Math.max(0, tenderedVal - cartTotals.total);
     const isChangeSufficient = ['Cash', 'GCash', 'Bank Transfer', 'Cheque'].includes(paymentMethod) ? (tenderedVal >= cartTotals.total) : true;
-    const changeDueColor = isChangeSufficient ? '#10B981' : '#EF4444';
-    const changeDueBg = isChangeSufficient ? '#ECFDF5' : '#FEF2F2';
+    const changeDueColor = isChangeSufficient ? 'var(--success, #10B981)' : 'var(--danger, #EF4444)';
+    const changeDueBg = isChangeSufficient ? 'var(--success-light, #ECFDF5)' : 'var(--danger-light, #FEF2F2)';
 
     const handleCheckout = async () => {
         setError(null);
@@ -582,9 +582,9 @@ export default function CheckoutModal({
 
     return (
         <div className="modal-overlay" style={{ display: 'flex', position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, alignItems: 'center', justifyContent: 'center' }}>
-            <div className="modal-card" style={{ maxWidth: '1200px', width: '95%', display: 'flex', flexDirection: 'column', borderRadius: '16px', overflow: 'hidden', background: '#FFFFFF', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}>
+            <div className="modal-card" style={{ maxWidth: '1200px', width: '95%', display: 'flex', flexDirection: 'column', borderRadius: '16px', overflow: 'hidden', background: 'var(--bg-card, #FFFFFF)', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}>
                 {/* Header */}
-                <div className="modal-header" style={{ padding: '18px 24px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#FAFAFA' }}>
+                <div className="modal-header" style={{ padding: '18px 24px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-secondary, #FAFAFA)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <svg viewBox="0 0 24 24" style={{ width: '24px', height: '24px', fill: 'none', stroke: 'var(--primary)', strokeWidth: '2', strokeLinecap: 'round', strokeLinejoin: 'round' }}>
                             <circle cx="9" cy="21" r="1"></circle>
@@ -602,10 +602,10 @@ export default function CheckoutModal({
                     <div style={{ 
                         margin: '12px 24px 0', 
                         padding: '10px 14px', 
-                        background: '#FEF2F2', 
-                        border: '1px solid #FCA5A5', 
+                        background: 'var(--danger-light, #FEF2F2)', 
+                        border: '1px solid rgba(239, 68, 68, 0.35)', 
                         borderRadius: '8px', 
-                        color: '#991B1B', 
+                        color: 'var(--danger-hover, #991B1B)', 
                         fontSize: '13px', 
                         fontWeight: '600', 
                         display: 'flex', 
@@ -616,7 +616,7 @@ export default function CheckoutModal({
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                             <span>{error}</span>
                         </div>
-                        <button type="button" onClick={() => setError(null)} style={{ background: 'none', border: 'none', color: '#991B1B', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}>✕</button>
+                        <button type="button" onClick={() => setError(null)} style={{ background: 'none', border: 'none', color: 'var(--danger-hover, #991B1B)', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px' }}>✕</button>
                     </div>
                 )}
                 
@@ -625,7 +625,7 @@ export default function CheckoutModal({
                     {/* Body */}
                     <div className="modal-body" style={{ padding: 0, display: 'grid', gridTemplateColumns: '1.2fr 1fr', minHeight: 0, overflow: 'hidden', height: '76vh' }}>
                     {/* Left Pane: Order Review */}
-                    <div style={{ padding: '24px', borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', overflowY: 'auto', background: '#F8FAFC' }}>
+                    <div style={{ padding: '24px', borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', overflowY: 'auto', background: 'var(--bg-canvas, #F8FAFC)' }}>
                         <h4 style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: 0, marginBottom: '12px' }}>Items in Cart</h4>
                         
                         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px', overflowY: 'auto', paddingRight: '4px' }}>
@@ -650,7 +650,7 @@ export default function CheckoutModal({
                                             flexDirection: 'column', 
                                             gap: '10px', 
                                             padding: '12px 14px', 
-                                            background: '#FFFFFF', 
+                                            background: 'var(--bg-card, #FFFFFF)', 
                                             border: poPriceShowError ? '1.5px solid #EF4444' : ((itemDisc > 0 || poPriceInvalid) ? '1.5px solid #3B82F6' : '1px solid var(--border)'), 
                                             borderRadius: '10px',
                                             boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
@@ -665,7 +665,7 @@ export default function CheckoutModal({
                                                     </span>
                                                     {/* Price Tier Badge */}
                                                     {isPo ? (
-                                                        <span className="price-badge" style={{ backgroundColor: '#EFF6FF', color: '#1D4ED8', border: '1px solid #BFDBFE' }}>
+                                                        <span className="price-badge" style={{ backgroundColor: 'var(--primary-light, #EFF6FF)', color: 'var(--primary-hover, #1D4ED8)', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
                                                             <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'currentColor' }}></span>
                                                             P.O. Price
                                                         </span>
@@ -685,8 +685,8 @@ export default function CheckoutModal({
                                             <div style={{ textAlign: 'right', flexShrink: 0 }}>
                                                 {itemDisc > 0 ? (
                                                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                                                        <span style={{ fontSize: '11px', textDecoration: 'line-through', color: '#94A3B8', fontWeight: '500' }}>{fmt(origLineTotal)}</span>
-                                                        <span style={{ fontWeight: '800', fontSize: '14px', color: '#2563EB' }}>{fmt(lineTotal)}</span>
+                                                        <span style={{ fontSize: '11px', textDecoration: 'line-through', color: 'var(--text-muted, #94A3B8)', fontWeight: '500' }}>{fmt(origLineTotal)}</span>
+                                                        <span style={{ fontWeight: '800', fontSize: '14px', color: 'var(--primary-hover, #2563EB)' }}>{fmt(lineTotal)}</span>
                                                     </div>
                                                 ) : (
                                                     <div style={{ fontWeight: '800', fontSize: '14px', color: 'var(--text-primary)' }}>
@@ -701,17 +701,17 @@ export default function CheckoutModal({
                                             <div style={{
                                                 display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap',
                                                 padding: '10px 12px', borderRadius: '8px',
-                                                background: poPriceShowError ? '#FEF2F2' : '#EFF6FF',
-                                                border: poPriceShowError ? '1px solid #FCA5A5' : '1px solid #BFDBFE'
+                                                background: poPriceShowError ? 'var(--badge-red-bg, #FEF2F2)' : 'var(--detail-panel-bg, #EFF6FF)',
+                                                border: poPriceShowError ? '1px solid var(--badge-red-border, rgba(239, 68, 68, 0.35))' : '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.3))'
                                             }}>
                                                 <label htmlFor={`po-price-${item.id}`} style={{ display: 'flex', flexDirection: 'column', gap: '2px', flex: '1 1 160px', minWidth: 0, cursor: 'pointer' }}>
-                                                    <span style={{ fontSize: '13px', fontWeight: '700', color: poPriceShowError ? '#991B1B' : '#1E3A8A' }}>Enter P.O. price</span>
-                                                    <span style={{ fontSize: '11.5px', color: poPriceShowError ? '#B91C1C' : '#475569', fontWeight: '500' }}>
+                                                    <span style={{ fontSize: '13px', fontWeight: '700', color: poPriceShowError ? 'var(--danger-hover, #991B1B)' : 'var(--primary-hover, #1E3A8A)' }}>Enter P.O. price</span>
+                                                    <span style={{ fontSize: '11.5px', color: poPriceShowError ? 'var(--danger, #B91C1C)' : 'var(--text-secondary, #475569)', fontWeight: '500' }}>
                                                         {poPriceShowError ? 'Required: this item has no saved P.O. price.' : 'Price per piece, for this sale only.'}
                                                     </span>
                                                 </label>
                                                 <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
-                                                    <span style={{ position: 'absolute', left: '12px', fontSize: '14px', fontWeight: '700', color: '#475569', pointerEvents: 'none' }}>₱</span>
+                                                    <span style={{ position: 'absolute', left: '12px', fontSize: '14px', fontWeight: '700', color: 'var(--text-secondary, #475569)', pointerEvents: 'none' }}>₱</span>
                                                     <input
                                                         id={`po-price-${item.id}`}
                                                         type="number"
@@ -726,7 +726,7 @@ export default function CheckoutModal({
                                                             width: '150px', height: '40px', fontSize: '15px', fontWeight: '700',
                                                             padding: '0 12px 0 28px', borderRadius: '8px', textAlign: 'right', outline: 'none',
                                                             border: poPriceShowError ? '2px solid #EF4444' : '2px solid #3B82F6',
-                                                            backgroundColor: '#FFFFFF', color: '#0F172A'
+                                                            backgroundColor: 'var(--bg-card, #FFFFFF)', color: 'var(--text-primary, #0F172A)'
                                                         }}
                                                     />
                                                 </div>
@@ -734,7 +734,7 @@ export default function CheckoutModal({
                                         )}
 
                                         {/* Per-Item Discount Input */}
-                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', paddingTop: '8px', borderTop: '1px dashed #E2E8F0', flexWrap: 'wrap' }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', paddingTop: '8px', borderTop: '1px dashed var(--border, #E2E8F0)', flexWrap: 'wrap' }}>
                                             {(() => {
                                                 const itemDiscType = item.item_discount_type || 'peso';
                                                 const effectiveRate = origLineTotal > 0 && itemDisc > 0 ? ((itemDisc / origLineTotal) * 100) : 0;
@@ -744,16 +744,16 @@ export default function CheckoutModal({
                                                 return (
                                                     <>
                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                                                            <span style={{ fontSize: '11px', fontWeight: '700', color: (orderDiscountType !== 'None') ? '#94A3B8' : '#475569', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                                            <span style={{ fontSize: '11px', fontWeight: '700', color: (orderDiscountType !== 'None') ? 'var(--text-muted, #94A3B8)' : 'var(--text-secondary, #475569)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                                                 🏷️ Item Discount:
                                                             </span>
                                                             {orderDiscountType !== 'None' ? (
-                                                                <span style={{ fontSize: '10px', fontWeight: '600', color: '#64748B', backgroundColor: '#F1F5F9', padding: '2px 6px', borderRadius: '4px', border: '1px solid #E2E8F0', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                                                                <span style={{ fontSize: '10px', fontWeight: '600', color: 'var(--text-secondary, #64748B)', backgroundColor: 'var(--bg-secondary, #F1F5F9)', padding: '2px 6px', borderRadius: '4px', border: '1px solid var(--border, #E2E8F0)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                                                                     <span>🔒</span> Disabled (Order Discount Active)
                                                                 </span>
                                                             ) : (
                                                                 itemDisc > 0 && (
-                                                                    <span style={{ fontSize: '10px', fontWeight: '700', color: '#2563EB', backgroundColor: '#EFF6FF', padding: '2px 6px', borderRadius: '4px', border: '1px solid #BFDBFE' }}>
+                                                                    <span style={{ fontSize: '10px', fontWeight: '700', color: 'var(--primary-hover, #2563EB)', backgroundColor: 'var(--primary-light, #EFF6FF)', padding: '2px 6px', borderRadius: '4px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
                                                                         - {fmt(itemDisc)} {rateStr ? `(${rateStr})` : ''} off line
                                                                     </span>
                                                                 )
@@ -782,9 +782,9 @@ export default function CheckoutModal({
                                                                     width: '82px',
                                                                     height: '30px',
                                                                     borderRadius: '6px',
-                                                                    border: (orderDiscountType !== 'None') ? '1px solid #E2E8F0' : (itemDisc > 0 ? '1.5px solid #3B82F6' : '1px solid #CBD5E1'),
-                                                                    backgroundColor: (orderDiscountType !== 'None') ? '#F1F5F9' : (itemDisc > 0 ? '#EFF6FF' : '#FFFFFF'),
-                                                                    color: (orderDiscountType !== 'None') ? '#94A3B8' : '#1E293B',
+                                                                    border: (orderDiscountType !== 'None') ? '1px solid var(--border, #E2E8F0)' : (itemDisc > 0 ? '1.5px solid #3B82F6' : '1px solid var(--border-hover, #CBD5E1)'),
+                                                                    backgroundColor: (orderDiscountType !== 'None') ? 'var(--bg-secondary, #F1F5F9)' : (itemDisc > 0 ? 'var(--primary-light, #EFF6FF)' : 'var(--bg-card, #FFFFFF)'),
+                                                                    color: (orderDiscountType !== 'None') ? 'var(--text-muted, #94A3B8)' : 'var(--text-primary, #1E293B)',
                                                                     fontSize: '11px',
                                                                     fontWeight: '700',
                                                                     padding: '0 22px 0 9px',
@@ -813,7 +813,7 @@ export default function CheckoutModal({
                                                                         left: '8px', 
                                                                         fontSize: '11px', 
                                                                         fontWeight: '700', 
-                                                                        color: (orderDiscountType !== 'None') ? '#CBD5E1' : '#64748B',
+                                                                        color: (orderDiscountType !== 'None') ? 'var(--text-muted, #CBD5E1)' : 'var(--text-secondary, #64748B)',
                                                                         pointerEvents: 'none'
                                                                     }}>
                                                                         ₱
@@ -847,11 +847,11 @@ export default function CheckoutModal({
                                                                         fontSize: '11px', 
                                                                         padding: itemDiscType === 'peso' ? '0 8px 0 20px' : '0 20px 0 8px', 
                                                                         borderRadius: '6px', 
-                                                                        border: (orderDiscountType !== 'None') ? '1px solid #E2E8F0' : (itemDisc > 0 ? '1.5px solid #3B82F6' : '1px solid #CBD5E1'), 
+                                                                        border: (orderDiscountType !== 'None') ? '1px solid var(--border, #E2E8F0)' : (itemDisc > 0 ? '1.5px solid #3B82F6' : '1px solid var(--border-hover, #CBD5E1)'), 
                                                                         textAlign: 'right', 
                                                                         fontWeight: '700', 
-                                                                        color: (orderDiscountType !== 'None') ? '#94A3B8' : '#0F172A', 
-                                                                        backgroundColor: (orderDiscountType !== 'None') ? '#F1F5F9' : (itemDisc > 0 ? '#EFF6FF' : '#FFFFFF'),
+                                                                        color: (orderDiscountType !== 'None') ? 'var(--text-muted, #94A3B8)' : 'var(--text-primary, #0F172A)', 
+                                                                        backgroundColor: (orderDiscountType !== 'None') ? 'var(--bg-secondary, #F1F5F9)' : (itemDisc > 0 ? 'var(--primary-light, #EFF6FF)' : 'var(--bg-card, #FFFFFF)'),
                                                                         boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
                                                                         outline: 'none',
                                                                         cursor: (orderDiscountType !== 'None') ? 'not-allowed' : 'text',
@@ -864,7 +864,7 @@ export default function CheckoutModal({
                                                                         right: '8px', 
                                                                         fontSize: '11px', 
                                                                         fontWeight: '700', 
-                                                                        color: (orderDiscountType !== 'None') ? '#CBD5E1' : '#64748B',
+                                                                        color: (orderDiscountType !== 'None') ? 'var(--text-muted, #CBD5E1)' : 'var(--text-secondary, #64748B)',
                                                                         pointerEvents: 'none'
                                                                     }}>
                                                                         %
@@ -881,9 +881,9 @@ export default function CheckoutModal({
                                                                         height: '30px',
                                                                         padding: '0 8px',
                                                                         borderRadius: '6px',
-                                                                        background: '#FEF2F2', 
-                                                                        border: '1px solid #FECACA', 
-                                                                        color: '#EF4444', 
+                                                                        background: 'var(--danger-light, #FEF2F2)', 
+                                                                        border: '1px solid rgba(239, 68, 68, 0.35)', 
+                                                                        color: 'var(--danger, #EF4444)', 
                                                                         fontSize: '10px', 
                                                                         fontWeight: '700', 
                                                                         cursor: 'pointer', 
@@ -893,8 +893,8 @@ export default function CheckoutModal({
                                                                         transition: 'all 0.15s ease'
                                                                     }}
                                                                     title="Remove item discount"
-                                                                    onMouseEnter={e => e.currentTarget.style.background = '#FEE2E2'}
-                                                                    onMouseLeave={e => e.currentTarget.style.background = '#FEF2F2'}
+                                                                    onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
+                                                                    onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                                                                 >
                                                                     ✕ Clear
                                                                 </button>
@@ -910,21 +910,21 @@ export default function CheckoutModal({
                         </div>
                         
                         {/* Totals Summary */}
-                        <div style={{ background: '#FFFFFF', border: '1px solid var(--border)', borderRadius: '12px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
+                        <div style={{ background: 'var(--bg-card, #FFFFFF)', border: '1px solid var(--border)', borderRadius: '12px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-secondary)' }}>
                                 <span>Subtotal</span>
                                 <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{fmt(cartTotals.rawSubtotal || cartTotals.subtotal)}</span>
                             </div>
                             
                             {(cartTotals.itemDiscountsTotal || 0) > 0 && (
-                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#2563EB' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--accent-blue-text, #2563EB)' }}>
                                     <span>Item Discounts</span>
                                     <span style={{ fontWeight: '700' }}>-{fmt(cartTotals.itemDiscountsTotal)}</span>
                                 </div>
                             )}
 
                             {(cartTotals.orderDiscountAmount || 0) > 0 && (
-                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#16A34A' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--accent-green-text, #16A34A)' }}>
                                     <span>Order Discount {(() => {
                                         if (orderDiscountType === 'CustomPercent') return `(${cartTotals.discountRate}%)`;
                                         if (orderDiscountType === 'CustomAmount') return `(Custom ₱${orderDiscountVal ? `, ${cartTotals.discountRate}%` : ''})`;
@@ -948,7 +948,7 @@ export default function CheckoutModal({
                     </div>
                     
                     {/* Right Pane: Checkout Configuration */}
-                    <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '14px', overflowY: 'auto', background: '#FFFFFF' }}>
+                    <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '14px', overflowY: 'auto', background: 'var(--bg-card, #FFFFFF)' }}>
                         <h4 style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: 0, marginBottom: '2px' }}>Payment & Invoice Details</h4>
                         
                         {/* Document & Invoice Number Info */}
@@ -974,8 +974,8 @@ export default function CheckoutModal({
                                         fontWeight: '700', 
                                         letterSpacing: '0.5px',
                                         border: siNumberingMode === 'auto' && siNo ? '1.5px solid #10B981' : '1px solid var(--border)',
-                                        backgroundColor: siNumberingMode === 'auto' ? '#F0FDF4' : '#FFFFFF',
-                                        color: siNumberingMode === 'auto' ? '#047857' : 'var(--text-primary)',
+                                        backgroundColor: siNumberingMode === 'auto' ? 'var(--success-light, #F0FDF4)' : 'var(--bg-card, #FFFFFF)',
+                                        color: siNumberingMode === 'auto' ? 'var(--success-hover, #047857)' : 'var(--text-primary)',
                                         cursor: siNumberingMode === 'auto' ? 'not-allowed' : 'text'
                                     }} 
                                     value={siNo} 
@@ -994,9 +994,9 @@ export default function CheckoutModal({
                         </div>
 
                         {isPo && (
-                            <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '8px', padding: '10px 12px', fontSize: '12px', color: '#475569', lineHeight: 1.45, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
+                            <div style={{ background: 'var(--detail-panel-bg, #EFF6FF)', border: '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.3))', borderRadius: '8px', padding: '10px 12px', fontSize: '12px', color: 'var(--text-secondary, #475569)', lineHeight: 1.45, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
                                 <div style={{ minWidth: 0 }}>
-                                    <div style={{ fontWeight: '700', color: '#1E3A8A', marginBottom: '2px' }}>P.O. prices are used for this sale</div>
+                                    <div style={{ fontWeight: '700', color: 'var(--primary-hover, #1E3A8A)', marginBottom: '2px' }}>P.O. prices are used for this sale</div>
                                     {poPricing.poPriceMissing.length > 0 ? (
                                         <span>
                                             {poPricing.poPriceMissing.length} {poPricing.poPriceMissing.length === 1 ? 'item needs' : 'items need'} a P.O. price.
@@ -1018,7 +1018,7 @@ export default function CheckoutModal({
                         )}
 
                         {paymentMethod === 'Cheque' && (
-                            <div style={{ background: '#F8FAFC', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            <div style={{ background: 'var(--bg-secondary, #F8FAFC)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                 <div className="form-group" style={{ marginBottom: 0 }}>
                                     <label className="form-label" style={{ fontSize: '9px', marginBottom: '4px', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase' }}>Cheque Number <span style={{ color: 'var(--danger, #EF4444)' }}>*</span></label>
                                     <input type="text" className="form-control form-control-sm" placeholder="e.g. CHK-987654" style={{ fontSize: '13px', fontWeight: '700' }} value={chequeNumber} onChange={e => setChequeNumber(e.target.value)} required autoFocus />
@@ -1027,7 +1027,7 @@ export default function CheckoutModal({
                         )}
 
                         {['Cash', 'GCash', 'Bank Transfer', 'Cheque'].includes(paymentMethod) && (
-                            <div style={{ background: '#F8FAFC', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px' }}>
+                            <div style={{ background: 'var(--bg-secondary, #F8FAFC)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px' }}>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                                     <div className="form-group" style={{ marginBottom: 0 }}>
                                         <label className="form-label" style={{ fontSize: '9px', marginBottom: '4px', color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase' }}>
@@ -1056,7 +1056,7 @@ export default function CheckoutModal({
                         )}
 
                         {/* Whole-Sale / Order Discount Controls */}
-                        <div style={{ background: '#F8FAFC', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        <div style={{ background: 'var(--bg-secondary, #F8FAFC)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                             <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Order Discount (Whole Sale)</div>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                 {['None', 'CustomAmount', 'CustomPercent'].map(t => (
@@ -1070,9 +1070,9 @@ export default function CheckoutModal({
                                             fontSize: '11px',
                                             fontWeight: '700',
                                             cursor: 'pointer',
-                                            border: orderDiscountType === t ? '1px solid #2563EB' : '1px solid #CBD5E1',
-                                            background: orderDiscountType === t ? '#EFF6FF' : '#FFFFFF',
-                                            color: orderDiscountType === t ? '#2563EB' : '#475569'
+                                            border: orderDiscountType === t ? '1px solid var(--primary, #2563EB)' : '1px solid var(--border-hover, #CBD5E1)',
+                                            background: orderDiscountType === t ? 'var(--primary-light, #EFF6FF)' : 'var(--bg-card, #FFFFFF)',
+                                            color: orderDiscountType === t ? 'var(--primary-hover, #2563EB)' : 'var(--text-secondary, #475569)'
                                         }}
                                     >
                                         {t === 'None' && 'None'}
@@ -1111,7 +1111,7 @@ export default function CheckoutModal({
                                         }}
                                         style={{ fontSize: '12px', fontWeight: '700' }}
                                     />
-                                    <span style={{ fontSize: '10px', color: '#94A3B8', fontWeight: '500', marginTop: '4px', display: 'block' }}>
+                                    <span style={{ fontSize: '10px', color: 'var(--text-muted, #94A3B8)', fontWeight: '500', marginTop: '4px', display: 'block' }}>
                                         {orderDiscountType === 'CustomAmount' 
                                             ? 'Enter discount amount in pesos (₱)' 
                                             : 'Enter whole number percentage (e.g. 5, 10, 15%) — decimals like .05 are not accepted'}
@@ -1123,7 +1123,7 @@ export default function CheckoutModal({
                 </div>
                 
                 {/* Footer */}
-                <div className="modal-footer" style={{ padding: '14px 24px', borderTop: '1px solid var(--border)', backgroundColor: '#FAFAFA', display: 'flex', justifyContent: 'flex-end', gap: '12px', alignItems: 'center', flexShrink: 0 }}>
+                <div className="modal-footer" style={{ padding: '14px 24px', borderTop: '1px solid var(--border)', backgroundColor: 'var(--bg-secondary, #FAFAFA)', display: 'flex', justifyContent: 'flex-end', gap: '12px', alignItems: 'center', flexShrink: 0 }}>
                     <p style={{ fontSize: '10px', color: 'var(--text-muted)', margin: 0, marginRight: 'auto' }}>Drawer: Admin holds physical drawer. Match transaction details with cash.</p>
                     <button id="submitCheckoutBtn" type="submit" className="btn btn-success" disabled={isProcessing} style={{ padding: '8px 20px', fontSize: '13px', fontWeight: '700', borderRadius: '8px', background: isProcessing ? '#94A3B8' : 'linear-gradient(135deg, #10B981 0%, #059669 100%)', border: 'none', boxShadow: isProcessing ? 'none' : '0 4px 12px rgba(16,185,129,0.2)', cursor: isProcessing ? 'not-allowed' : 'pointer' }}>
                         {isProcessing ? 'Processing...' : 'Complete Checkout'}

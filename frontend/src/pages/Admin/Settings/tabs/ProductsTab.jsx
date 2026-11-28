@@ -183,8 +183,8 @@ export default function ProductsTab({
                                                     fontWeight: '700', 
                                                     padding: '2px 8px', 
                                                     borderRadius: '9999px',
-                                                    background: b.status === 'Active' ? '#DCFCE7' : '#F1F5F9',
-                                                    color: b.status === 'Active' ? '#15803D' : '#64748B'
+                                                    background: b.status === 'Active' ? 'var(--success-light, #DCFCE7)' : 'var(--bg-secondary, #F1F5F9)',
+                                                    color: b.status === 'Active' ? 'var(--success-hover, #15803D)' : 'var(--text-secondary, #64748B)'
                                                 }}>
                                                     {b.status || 'Active'}
                                                 </span>
@@ -291,7 +291,7 @@ export default function ProductsTab({
                                         getSearchText={(opt) => opt.value}
                                         empty={<p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0' }}>No options added yet.</p>}
                                         renderItem={(opt) => (
-                                        <div className="vitem" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', border: '1px solid var(--border)', borderRadius: '6px', marginBottom: '8px', background: '#fff' }}>
+                                        <div className="vitem" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', border: '1px solid var(--border)', borderRadius: '6px', marginBottom: '8px', background: 'var(--bg-card, #FFFFFF)' }}>
                                             {editingVariantId === opt.id ? (
                                                 <div style={{ display: 'flex', gap: '8px', flex: 1, alignItems: 'center' }}>
                                                     <input type="text" className="form-control" value={editValue} onChange={e => setEditValue(e.target.value)} autoFocus onKeyDown={(e) => { if(e.key === 'Enter') handleSaveEdit(opt.id); if(e.key === 'Escape') setEditingVariantId(null); }} style={{ flex: 1, height: '32px' }} />
@@ -359,7 +359,7 @@ export default function ProductsTab({
                                         getSearchText={(uom) => uom}
                                         empty={<p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0' }}>No units of measure added yet.</p>}
                                         renderItem={(uom, idx) => (
-                                        <div className="vitem" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', border: '1px solid var(--border)', borderRadius: '6px', marginBottom: '8px', background: '#fff' }}>
+                                        <div className="vitem" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', border: '1px solid var(--border)', borderRadius: '6px', marginBottom: '8px', background: 'var(--bg-card, #FFFFFF)' }}>
                                             {editingUomIdx === idx ? (
                                                 <div style={{ display: 'flex', gap: '8px', flex: 1, alignItems: 'center' }}>
                                                     <input 

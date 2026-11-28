@@ -339,7 +339,7 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
                     </button>
 
                     {isReportGenerated ? (
-                        <button className="btn" style={{ background: '#E2E8F0', color: '#64748B', cursor: 'not-allowed', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '700', borderRadius: '8px', padding: '8px 20px', border: 'none' }} disabled>
+                        <button className="btn" style={{ background: 'var(--bg-secondary, #E2E8F0)', color: 'var(--text-muted, #64748B)', cursor: 'not-allowed', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '700', borderRadius: '8px', padding: '8px 20px', border: '1px solid var(--border, transparent)' }} disabled>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                             Report Confirmed
                         </button>
@@ -389,7 +389,7 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
                 <div className="section-card-header">Sales Transactions</div>
                 <div style={{ overflowX: 'auto' }}>
                     <table className="reports-table data-table">
-                        <thead style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748B', background: 'var(--table-header-bg)', borderBottom: '2px solid var(--table-border)', whiteSpace: 'nowrap' }}>
+                        <thead style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--table-text-secondary, #64748B)', background: 'var(--table-header-bg)', borderBottom: '2px solid var(--table-border)', whiteSpace: 'nowrap' }}>
                             <tr>
                                 <th style={{ padding: '10px 12px', fontWeight: '600' }}>Date</th>
                                 <th style={{ padding: '10px 12px', fontWeight: '600' }}>S.I./C.R./D.R.</th>
@@ -461,11 +461,11 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
                                             </td>
                                             <td style={{ padding: '8px 10px', fontWeight: '600', textAlign: 'right', color: amountColor, fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>{amountPrefix}{fmt(netRowAmount)}</td>
                                             <td style={{ padding: '8px 12px', color: 'var(--table-text-primary)', fontWeight: '500', fontSize: '14px', whiteSpace: 'normal' }}>{customerVal}</td>
-                                            <td style={{ padding: '8px 10px', fontWeight: tx.payment_method?.startsWith('P.O') ? '600' : '500', color: tx.payment_method?.startsWith('P.O') ? '#C00000' : 'var(--table-text-secondary)', fontSize: '14px' }}>{tx.payment_method || 'CASH'}</td>
-                                            <td style={{ padding: '8px 8px', textAlign: 'center', color: breakdown.discountRate > 0 ? '#2563EB' : 'var(--table-text-muted)', fontWeight: breakdown.discountRate > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+                                            <td style={{ padding: '8px 10px', fontWeight: tx.payment_method?.startsWith('P.O') ? '600' : '500', color: tx.payment_method?.startsWith('P.O') ? 'var(--accent-red-text, #C00000)' : 'var(--table-text-secondary)', fontSize: '14px' }}>{tx.payment_method || 'CASH'}</td>
+                                            <td style={{ padding: '8px 8px', textAlign: 'center', color: breakdown.discountRate > 0 ? 'var(--accent-blue-text, #2563EB)' : 'var(--table-text-muted)', fontWeight: breakdown.discountRate > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
                                                 {breakdown.formattedRate}
                                             </td>
-                                            <td style={{ padding: '8px 10px', textAlign: 'right', color: discountVal > 0 ? '#2563EB' : 'var(--table-text-muted)', fontWeight: discountVal > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+                                            <td style={{ padding: '8px 10px', textAlign: 'right', color: discountVal > 0 ? 'var(--accent-blue-text, #2563EB)' : 'var(--table-text-muted)', fontWeight: discountVal > 0 ? '600' : '500', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
                                                 {discountVal > 0 ? `-${fmt(discountVal)}` : '—'}
                                             </td>
                                             <td style={{ padding: '8px 10px', color: 'var(--text-secondary)' }}>{serveByVal.split(' ')[0]}</td>
@@ -479,7 +479,7 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
                         </tbody>
                         {flattenedTransactionsItems.length > 0 && (
                             <tfoot>
-                                <tr style={{ borderTop: '2px solid var(--border)', background: '#F8FAFC' }}>
+                                <tr style={{ borderTop: '2px solid var(--border)', background: 'var(--bg-secondary, #F8FAFC)' }}>
                                     <td style={{ fontWeight: '800', padding: '16px', color: 'var(--text-primary)' }}>Total:</td>
                                     <td></td>
                                     <td></td>
@@ -490,7 +490,7 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
                                     <td></td>
                                     <td></td>
                                     <td></td>
-                                    <td style={{ fontWeight: '800', padding: '16px', textAlign: 'right', color: '#2563EB', fontSize: '15px' }}>
+                                    <td style={{ fontWeight: '800', padding: '16px', textAlign: 'right', color: 'var(--accent-blue-text, #2563EB)', fontSize: '15px' }}>
                                         {totalDiscountAmount > 0 ? `-${fmt(totalDiscountAmount)}` : fmt(0)}
                                     </td>
                                     <td></td>
@@ -522,27 +522,27 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
             {/* Confirm Report Modal */}
             {showConfirmModal && (
                 <div className="modal-overlay" style={{ zIndex: 999 }}>
-                    <div className="modal-card" style={{ maxWidth: '480px', width: '92%', backgroundColor: '#FFFFFF', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.15)', border: '1px solid #E2E8F0' }}>
-                        <div className="modal-header" style={{ padding: '20px 24px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#F8FAFC' }}>
+                    <div className="modal-card" style={{ maxWidth: '480px', width: '92%', backgroundColor: 'var(--bg-card, #FFFFFF)', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.15)', border: '1px solid var(--border, #E2E8F0)' }}>
+                        <div className="modal-header" style={{ padding: '20px 24px', borderBottom: '1px solid var(--border, #F1F5F9)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-secondary, #F8FAFC)' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB' }}>
+                                <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: 'var(--primary-light, #EFF6FF)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary, #2563EB)' }}>
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                                 </div>
-                                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#0F172A' }}>Confirm Daily Sales Report</h3>
+                                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: 'var(--text-primary, #0F172A)' }}>Confirm Daily Sales Report</h3>
                             </div>
-                            <button type="button" onClick={() => !confirming && setShowConfirmModal(false)} style={{ background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer', padding: '4px' }}>
+                            <button type="button" onClick={() => !confirming && setShowConfirmModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted, #94A3B8)', cursor: 'pointer', padding: '4px' }}>
                                 <svg viewBox="0 0 24 24" style={{ width: '20px', height: '20px', fill: 'none', stroke: 'currentColor', strokeWidth: '2' }}><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                             </button>
                         </div>
                         
                         <div className="modal-body" style={{ padding: '24px' }}>
-                            <p style={{ margin: '0 0 16px 0', fontSize: '13.5px', color: '#475569', lineHeight: '1.5' }}>
+                            <p style={{ margin: '0 0 16px 0', fontSize: '13.5px', color: 'var(--text-secondary, #475569)', lineHeight: '1.5' }}>
                                 Are you sure you want to officially confirm today's daily sales report? This will mark today's audit log as verified and generated.
                             </p>
 
                             {modalError && (
-                                <div style={{ backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', color: '#991B1B', padding: '12px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <svg viewBox="0 0 24 24" style={{ width: '18px', height: '18px', fill: 'none', stroke: '#DC2626', strokeWidth: 2, flexShrink: 0 }}>
+                                <div style={{ backgroundColor: 'var(--danger-light, #FEF2F2)', border: '1px solid rgba(239, 68, 68, 0.35)', color: 'var(--danger-hover, #991B1B)', padding: '12px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                    <svg viewBox="0 0 24 24" style={{ width: '18px', height: '18px', fill: 'none', stroke: 'var(--danger, #DC2626)', strokeWidth: 2, flexShrink: 0 }}>
                                         <circle cx="12" cy="12" r="10" />
                                         <line x1="12" y1="8" x2="12" y2="12" />
                                         <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -552,13 +552,13 @@ export default function SalesReportTab({ salesSummary, employees = [], fmt, fmtD
                             )}
                         </div>
 
-                        <div className="modal-footer" style={{ padding: '16px 24px', backgroundColor: '#F8FAFC', borderTop: '1px solid #F1F5F9', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+                        <div className="modal-footer" style={{ padding: '16px 24px', backgroundColor: 'var(--bg-secondary, #F8FAFC)', borderTop: '1px solid var(--border, #F1F5F9)', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
                             <button 
                                 type="button" 
-                                className="btn" 
+                                className="btn btn-secondary" 
                                 disabled={confirming}
                                 onClick={() => setShowConfirmModal(false)} 
-                                style={{ backgroundColor: '#FFFFFF', color: '#475569', border: '1px solid #CBD5E1', padding: '9px 18px', borderRadius: '8px', fontSize: '13.5px', fontWeight: '600', cursor: 'pointer' }}
+                                style={{ backgroundColor: 'var(--bg-card, #FFFFFF)', color: 'var(--text-secondary, #475569)', border: '1px solid var(--border-hover, #CBD5E1)', padding: '9px 18px', borderRadius: '8px', fontSize: '13.5px', fontWeight: '600', cursor: 'pointer' }}
                             >
                                 Cancel
                             </button>

@@ -14,13 +14,13 @@
 }
 
 [data-theme="dark"], html.dark-theme, body.dark-theme {
-  --table-text-primary: #F8FAFC;
-  --table-text-secondary: #94A3B8;
-  --table-text-muted: #64748B;
-  --table-header-bg: #151F38;
-  --table-border: #263354;
-  --table-border-subtle: #263354;
-  --table-hover: rgba(59, 130, 246, 0.12);
+  --table-text-primary: #F5F5F7;
+  --table-text-secondary: #A1A1A6;
+  --table-text-muted: #8E8E93;
+  --table-header-bg: #18181A;
+  --table-border: #2E2E32;
+  --table-border-subtle: #262629;
+  --table-hover: rgba(255, 255, 255, 0.04);
 }
 
 /* Base Data Table Rules — Applied to All System UI Tables (Excluding Print Receipts) */

@@ -41,23 +41,23 @@ export default function SalesLog() {
                 </div>
             </div>
 
-                <div className="content-body" style={{ padding: '20px 24px', backgroundColor: '#F8FAFC', minHeight: 'calc(100vh - 120px)' }}>
+                <div className="content-body" style={{ padding: '20px 24px', backgroundColor: 'var(--bg-canvas, #F8FAFC)', minHeight: 'calc(100vh - 120px)' }}>
                     
                     {/* Metrics Grid */}
                     <div className="daily-sales-kpis" style={{ display: 'grid', gap: '16px', marginBottom: '24px' }}>
-                        <div className="card" style={{ padding: '16px 20px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--border)' }}>
+                        <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-card, #FFFFFF)', borderRadius: '10px', border: '1px solid var(--border)' }}>
                             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: '500', marginBottom: '6px' }}>Total Transactions</div>
                             <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{sl.metrics.totalTx}</div>
                         </div>
-                        <div className="card" style={{ padding: '16px 20px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--border)' }}>
+                        <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-card, #FFFFFF)', borderRadius: '10px', border: '1px solid var(--border)' }}>
                             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: '500', marginBottom: '6px' }}>Total Items Sold</div>
                             <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{sl.metrics.totalItemsSold}</div>
                         </div>
-                        <div className="card" style={{ padding: '16px 20px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--border)' }}>
+                        <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-card, #FFFFFF)', borderRadius: '10px', border: '1px solid var(--border)' }}>
                             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: '500', marginBottom: '6px' }}>Total Net Sales</div>
                             <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{sl.fmt(sl.metrics.totalSales)}</div>
                         </div>
-                        <div className="card" style={{ padding: '16px 20px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--border)' }}>
+                        <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-card, #FFFFFF)', borderRadius: '10px', border: '1px solid var(--border)' }}>
                             <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: '500', marginBottom: '6px' }}>Average Sale</div>
                             <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>{sl.fmt(sl.metrics.avgSale)}</div>
                         </div>
@@ -65,7 +65,7 @@ export default function SalesLog() {
 
                     {/* Filters */}
                     <div style={{ marginBottom: '16px' }}>
-                        <div className="table-filters" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', background: '#FFFFFF', padding: '12px', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                        <div className="table-filters" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', background: 'var(--bg-card, #FFFFFF)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border)' }}>
                             <div style={{ flex: 1, minWidth: '250px', position: 'relative' }}>
                                 <svg style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', width: '18px', height: '18px', color: 'var(--text-muted)' }} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>

@@ -80,7 +80,7 @@ export default function ActiveSessionsView({ sessions, loading, onForceLogout, o
 
                                         {/* Role Badge */}
                                         <td style={{ padding: '12px 16px' }}>
-                                            <span style={{ fontSize: '11px', fontWeight: '700', padding: '3px 8px', borderRadius: '12px', backgroundColor: sess.role === 'Admin' ? 'rgba(79, 70, 229, 0.15)' : 'rgba(22, 163, 74, 0.15)', color: sess.role === 'Admin' ? '#818CF8' : '#4ADE80' }}>
+                                            <span style={{ fontSize: '11px', fontWeight: '700', padding: '3px 8px', borderRadius: '12px', backgroundColor: sess.role === 'Admin' ? 'var(--badge-purple-bg, rgba(79, 70, 229, 0.15))' : 'var(--badge-green-bg, rgba(22, 163, 74, 0.15))', color: sess.role === 'Admin' ? 'var(--badge-purple-text, #818CF8)' : 'var(--badge-green-text, #4ADE80)', border: `1px solid ${sess.role === 'Admin' ? 'var(--badge-purple-border, transparent)' : 'var(--badge-green-border, transparent)'}` }}>
                                                 {sess.role}
                                             </span>
                                         </td>
@@ -121,7 +121,7 @@ export default function ActiveSessionsView({ sessions, loading, onForceLogout, o
                                                     type="button"
                                                     onClick={() => onForceLogout(sess)}
                                                     className="btn btn-sm"
-                                                    style={{ fontSize: '11px', fontWeight: '700', padding: '4px 10px', backgroundColor: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#EF4444', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
+                                                    style={{ fontSize: '11px', fontWeight: '700', padding: '4px 10px', backgroundColor: 'var(--badge-red-bg, rgba(239, 68, 68, 0.12))', border: '1px solid var(--badge-red-border, rgba(239, 68, 68, 0.3))', color: 'var(--badge-red-text, #EF4444)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
                                                 >
                                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                                         <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>

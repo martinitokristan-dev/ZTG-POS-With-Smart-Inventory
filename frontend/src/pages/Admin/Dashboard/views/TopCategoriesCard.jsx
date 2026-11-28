@@ -180,7 +180,7 @@ export default function TopCategoriesCard({ topCategories = [] }) {
                                 bottom: '102%',
                                 left: '50%',
                                 transform: 'translateX(-50%)',
-                                backgroundColor: '#0F172A',
+                                backgroundColor: 'var(--tooltip-bg, #0F172A)',
                                 color: '#FFFFFF',
                                 padding: '6px 12px',
                                 borderRadius: 8,
@@ -213,7 +213,7 @@ export default function TopCategoriesCard({ topCategories = [] }) {
                                     height: 0,
                                     borderLeft: '5px solid transparent',
                                     borderRight: '5px solid transparent',
-                                    borderTop: '5px solid #0F172A',
+                                    borderTop: '5px solid var(--tooltip-bg, #0F172A)',
                                 }} />
                             </div>
                         )}

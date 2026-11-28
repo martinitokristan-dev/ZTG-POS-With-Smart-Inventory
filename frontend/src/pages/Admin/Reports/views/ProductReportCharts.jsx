@@ -73,7 +73,7 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
     if (topSellers.length === 0 && deadStock.length === 0) {
         return (
             <div className="section-card" style={{ padding: '56px 24px', textAlign: 'center', backgroundColor: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border)' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: '#F1F5F9', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748B' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: 'var(--bg-secondary, #F1F5F9)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary, #64748B)' }}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
                         <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
@@ -200,14 +200,14 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
 
                     {/* Metric Switcher Toggle (Qty Sold vs Revenue) */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#F1F5F9', borderRadius: '8px', padding: '3px', gap: '2px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--bg-secondary, #F1F5F9)', borderRadius: '8px', padding: '3px', gap: '2px' }}>
                             <button
                                 type="button"
                                 onClick={() => setMetricMode('qty')}
                                 style={{
                                     border: 'none',
-                                    background: metricMode === 'qty' ? '#FFFFFF' : 'transparent',
-                                    color: metricMode === 'qty' ? '#2563EB' : '#64748B',
+                                    background: metricMode === 'qty' ? 'var(--bg-card, #FFFFFF)' : 'transparent',
+                                    color: metricMode === 'qty' ? 'var(--primary, #2563EB)' : 'var(--text-secondary, #64748B)',
                                     boxShadow: metricMode === 'qty' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                                     borderRadius: '6px',
                                     padding: '5px 12px',
@@ -233,8 +233,8 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                 onClick={() => setMetricMode('revenue')}
                                 style={{
                                     border: 'none',
-                                    background: metricMode === 'revenue' ? '#FFFFFF' : 'transparent',
-                                    color: metricMode === 'revenue' ? '#059669' : '#64748B',
+                                    background: metricMode === 'revenue' ? 'var(--bg-card, #FFFFFF)' : 'transparent',
+                                    color: metricMode === 'revenue' ? 'var(--success-hover, #059669)' : 'var(--text-secondary, #64748B)',
                                     boxShadow: metricMode === 'revenue' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                                     borderRadius: '6px',
                                     padding: '5px 12px',
@@ -252,7 +252,7 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                             </button>
                         </div>
 
-                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '5px 10px', borderRadius: '6px', background: isRevenue ? '#ECFDF5' : '#EFF6FF', color: activeColor }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '5px 10px', borderRadius: '6px', background: isRevenue ? 'var(--badge-green-bg, #ECFDF5)' : 'var(--badge-blue-bg, #EFF6FF)', color: isRevenue ? 'var(--badge-green-text, #059669)' : 'var(--badge-blue-text, #2563EB)', border: `1px solid ${isRevenue ? 'var(--badge-green-border, transparent)' : 'var(--badge-blue-border, transparent)'}` }}>
                             {isRevenue ? `₱${totalRevenue.toLocaleString()} Total Revenue` : `${totalSoldQty.toLocaleString()} Total Qty Sold`}
                         </span>
                     </div>
@@ -277,6 +277,10 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                         <stop offset="0%" stopColor={activeColor} stopOpacity="0.25" />
                                         <stop offset="100%" stopColor={activeColor} stopOpacity="0.00" />
                                     </linearGradient>
+                                    <linearGradient id="salesBarGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stopColor={activeColor} stopOpacity="0.45" />
+                                        <stop offset="100%" stopColor={activeColor} stopOpacity="0.12" />
+                                    </linearGradient>
                                 </defs>
 
                                 {/* Y-Axis Grid Lines & Tick Labels */}
@@ -298,7 +302,7 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                                 x={fullStartX - 8}
                                                 y={yPos + 3}
                                                 textAnchor="end"
-                                                fill="#64748B"
+                                                fill="var(--text-secondary, #64748B)"
                                                 fontSize="11"
                                                 fontWeight="600"
                                                 fontFamily="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
@@ -309,11 +313,29 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                     );
                                 })}
 
+                                {/* Single-Item Bar Fallback */}
+                                {salesPoints.length === 1 && (() => {
+                                    const pt = salesPoints[0];
+                                    const barHeight = Math.max(4, (fullHeight - fullPaddingY) - pt.y);
+                                    return (
+                                        <rect
+                                            x={pt.x - 36}
+                                            y={pt.y}
+                                            width={72}
+                                            height={barHeight}
+                                            rx="6"
+                                            fill="url(#salesBarGradient)"
+                                            stroke={activeColor}
+                                            strokeWidth="1.75"
+                                        />
+                                    );
+                                })()}
+
                                 {/* Area Gradient Fill */}
-                                {salesAreaPath && <path d={salesAreaPath} fill="url(#salesAreaGradient)" />}
+                                {salesPoints.length > 1 && salesAreaPath && <path d={salesAreaPath} fill="url(#salesAreaGradient)" />}
 
                                 {/* Smooth Curve Line */}
-                                {salesLinePath && (
+                                {salesPoints.length > 1 && salesLinePath && (
                                     <path
                                         d={salesLinePath}
                                         fill="none"
@@ -343,10 +365,10 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                         <circle
                                             cx={pt.x}
                                             cy={pt.y}
-                                            r={hoveredSalesIdx === i ? 6 : 0}
+                                            r={hoveredSalesIdx === i ? 6 : (salesPoints.length === 1 ? 4.5 : 3.5)}
                                             fill={activeColor}
-                                            stroke="#FFFFFF"
-                                            strokeWidth="3"
+                                            stroke="var(--bg-card, #FFFFFF)"
+                                            strokeWidth="2.5"
                                             style={{ transition: 'r 0.1s ease' }}
                                         />
                                         <rect
@@ -375,10 +397,11 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                         position: 'absolute',
                                         left: `${pctX}%`,
                                         top: Math.max(10, salesPoints[hoveredSalesIdx].y - 58),
-                                        backgroundColor: '#0F172A',
+                                        backgroundColor: 'var(--tooltip-bg, #0F172A)',
                                         color: '#FFFFFF',
                                         padding: '8px 14px',
                                         borderRadius: 8,
+                                        border: '1px solid rgba(255, 255, 255, 0.1)',
                                         boxShadow: '0 4px 6px -1px rgba(0,0,0,0.15), 0 2px 4px -1px rgba(0,0,0,0.1)',
                                         zIndex: 10,
                                         pointerEvents: 'none',
@@ -414,8 +437,10 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                             {salesPoints.map((p, idx) => {
                                 const pctX = (p.x / fullWidth) * 100;
                                 let transformStr = 'translateX(-50%)';
-                                if (idx === 0) transformStr = 'translateX(0)';
-                                if (idx === salesPoints.length - 1) transformStr = 'translateX(-100%)';
+                                if (salesPoints.length > 1) {
+                                    if (idx === 0) transformStr = 'translateX(0)';
+                                    if (idx === salesPoints.length - 1) transformStr = 'translateX(-100%)';
+                                }
                                 const isHovered = hoveredSalesIdx === idx;
                                 const itemWidth = Math.max(70, Math.floor((fullWidth - 80) / salesPoints.length) - 8);
 
@@ -428,14 +453,14 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                             left: `${pctX}%`,
                                             transform: transformStr,
                                             fontSize: 11,
-                                            color: isHovered ? activeColor : '#64748B',
+                                            color: isHovered ? activeColor : 'var(--text-secondary, #64748B)',
                                             fontWeight: isHovered ? 700 : 500,
                                             fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
                                             whiteSpace: 'nowrap',
                                             overflow: 'hidden',
                                             textOverflow: 'ellipsis',
                                             maxWidth: `${itemWidth}px`,
-                                            textAlign: idx === 0 ? 'left' : (idx === salesPoints.length - 1 ? 'right' : 'center'),
+                                            textAlign: salesPoints.length === 1 ? 'center' : (idx === 0 ? 'left' : (idx === salesPoints.length - 1 ? 'right' : 'center')),
                                             transition: 'color 0.15s ease',
                                             cursor: 'default'
                                         }}
@@ -465,11 +490,11 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                         </div>
                         {/* Legend pills */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#FFFBEB', color: '#D97706', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'var(--warning-light, #FFFBEB)', color: 'var(--warning-hover, #D97706)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#F59E0B' }} />
                                 Returns ({totalReturns})
                             </span>
-                            <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#FEF2F2', color: '#DC2626', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'var(--danger-light, #FEF2F2)', color: 'var(--danger-hover, #DC2626)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#EF4444' }} />
                                 Refunds ({totalRefunds})
                             </span>
@@ -516,7 +541,7 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                                     x={halfStartX - 6}
                                                     y={yPos + 3}
                                                     textAnchor="end"
-                                                    fill="#64748B"
+                                                    fill="var(--text-secondary, #64748B)"
                                                     fontSize="10"
                                                     fontWeight="600"
                                                     fontFamily="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
@@ -527,11 +552,29 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                         );
                                     })}
 
+                                    {/* Single-Item Bar Fallback (Returns & Refunds) */}
+                                    {returnPoints.length === 1 && (() => {
+                                        const pt = returnPoints[0];
+                                        const baseY = halfHeight - halfPaddingY;
+                                        const retH = Math.max(0, baseY - pt.yReturn);
+                                        const refH = Math.max(0, baseY - pt.yRefund);
+                                        return (
+                                            <g>
+                                                {retH > 0 && (
+                                                    <rect x={pt.x - 32} y={pt.yReturn} width={28} height={Math.max(4, retH)} rx="5" fill="rgba(245, 158, 11, 0.30)" stroke="#F59E0B" strokeWidth="1.5" />
+                                                )}
+                                                {refH > 0 && (
+                                                    <rect x={pt.x + 4} y={pt.yRefund} width={28} height={Math.max(4, refH)} rx="5" fill="rgba(239, 68, 68, 0.30)" stroke="#EF4444" strokeWidth="1.5" />
+                                                )}
+                                            </g>
+                                        );
+                                    })()}
+
                                     {/* Returns Gradient Area Fill */}
-                                    {returnsAreaPath && <path d={returnsAreaPath} fill="url(#returnsAreaGradient)" />}
+                                    {returnPoints.length > 1 && returnsAreaPath && <path d={returnsAreaPath} fill="url(#returnsAreaGradient)" />}
 
                                     {/* Returns Line (Amber) */}
-                                    {returnsLinePath && (
+                                    {returnPoints.length > 1 && returnsLinePath && (
                                         <path
                                             d={returnsLinePath}
                                             fill="none"
@@ -543,7 +586,7 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                     )}
 
                                     {/* Refunds Line (Red) */}
-                                    {refundsLinePath && (
+                                    {returnPoints.length > 1 && refundsLinePath && (
                                         <path
                                             d={refundsLinePath}
                                             fill="none"
@@ -572,20 +615,20 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                     {returnPoints.map((pt, i) => (
                                         <g key={i}>
                                             <circle
-                                                cx={pt.x}
+                                                cx={returnPoints.length === 1 ? pt.x - 18 : pt.x}
                                                 cy={pt.yReturn}
-                                                r={hoveredRetIdx === i ? 6 : 0}
+                                                r={hoveredRetIdx === i ? 6 : (returnPoints.length === 1 ? 4 : 3)}
                                                 fill="#F59E0B"
-                                                stroke="#FFFFFF"
-                                                strokeWidth="3"
+                                                stroke="var(--bg-card, #FFFFFF)"
+                                                strokeWidth="2.5"
                                                 style={{ transition: 'r 0.1s ease' }}
                                             />
                                             <circle
-                                                cx={pt.x}
+                                                cx={returnPoints.length === 1 ? pt.x + 18 : pt.x}
                                                 cy={pt.yRefund}
-                                                r={hoveredRetIdx === i ? 5 : 0}
+                                                r={hoveredRetIdx === i ? 5 : (returnPoints.length === 1 ? 4 : 3)}
                                                 fill="#EF4444"
-                                                stroke="#FFFFFF"
+                                                stroke="var(--bg-card, #FFFFFF)"
                                                 strokeWidth="2.5"
                                                 style={{ transition: 'r 0.1s ease' }}
                                             />
@@ -615,10 +658,11 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                             position: 'absolute',
                                             left: `${pctX}%`,
                                             top: Math.max(10, Math.min(returnPoints[hoveredRetIdx].yReturn, returnPoints[hoveredRetIdx].yRefund) - 62),
-                                            backgroundColor: '#0F172A',
+                                            backgroundColor: 'var(--tooltip-bg, #0F172A)',
                                             color: '#FFFFFF',
                                             padding: '8px 12px',
                                             borderRadius: 8,
+                                            border: '1px solid rgba(255, 255, 255, 0.1)',
                                             boxShadow: '0 4px 6px -1px rgba(0,0,0,0.15), 0 2px 4px -1px rgba(0,0,0,0.1)',
                                             zIndex: 10,
                                             pointerEvents: 'none',
@@ -645,8 +689,10 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                 {returnPoints.map((p, idx) => {
                                     const pctX = (p.x / halfWidth) * 100;
                                     let transformStr = 'translateX(-50%)';
-                                    if (idx === 0) transformStr = 'translateX(0)';
-                                    if (idx === returnPoints.length - 1) transformStr = 'translateX(-100%)';
+                                    if (returnPoints.length > 1) {
+                                        if (idx === 0) transformStr = 'translateX(0)';
+                                        if (idx === returnPoints.length - 1) transformStr = 'translateX(-100%)';
+                                    }
                                     const isHovered = hoveredRetIdx === idx;
                                     const itemWidth = Math.max(50, Math.floor((halfWidth - 60) / returnPoints.length) - 6);
 
@@ -659,14 +705,14 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                                 left: `${pctX}%`,
                                                 transform: transformStr,
                                                 fontSize: 10,
-                                                color: isHovered ? '#F59E0B' : '#64748B',
+                                                color: isHovered ? '#F59E0B' : 'var(--text-secondary, #64748B)',
                                                 fontWeight: isHovered ? 700 : 500,
                                                 fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
                                                 whiteSpace: 'nowrap',
                                                 overflow: 'hidden',
                                                 textOverflow: 'ellipsis',
                                                 maxWidth: `${itemWidth}px`,
-                                                textAlign: idx === 0 ? 'left' : (idx === returnPoints.length - 1 ? 'right' : 'center'),
+                                                textAlign: returnPoints.length === 1 ? 'center' : (idx === 0 ? 'left' : (idx === returnPoints.length - 1 ? 'right' : 'center')),
                                                 transition: 'color 0.15s ease',
                                                 cursor: 'default'
                                             }}
@@ -691,7 +737,7 @@ export default function ProductReportCharts({ topSellers = [], deadStock = [], t
                                 Product volume distribution across categories
                             </p>
                         </div>
-                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: '#ECFDF5', color: '#059669' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: 'var(--success-light, #ECFDF5)', color: 'var(--success-hover, #059669)' }}>
                             {categoryList.length} Categories
                         </span>
                     </div>

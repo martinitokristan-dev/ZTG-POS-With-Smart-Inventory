@@ -52,25 +52,31 @@ export default function ProductsTable({
         const isLowStock = product.stock > 0 && product.stock <= alertLevel;
 
         let stockStatusText = 'Active';
-        let statusBg = '#DCFCE7';
-        let statusText = '#15803D';
-        let stockColor = '#1F2937';
+        let statusBg = 'var(--badge-green-bg, #DCFCE7)';
+        let statusText = 'var(--badge-green-text, #15803D)';
+        let statusBorder = 'var(--badge-green-border, transparent)';
+        let stockColor = 'var(--badge-green-text, #1F2937)';
+        let stockBorder = 'var(--badge-green-border, transparent)';
 
         if (isOutOfStock) {
             stockStatusText = 'No Stock';
-            statusBg = '#FEE2E2';
-            statusText = '#B91C1C';
-            stockColor = '#EF4444';
+            statusBg = 'var(--badge-red-bg, #FEE2E2)';
+            statusText = 'var(--badge-red-text, #B91C1C)';
+            statusBorder = 'var(--badge-red-border, transparent)';
+            stockColor = 'var(--badge-red-text, #EF4444)';
+            stockBorder = 'var(--badge-red-border, transparent)';
         } else if (isLowStock) {
             stockStatusText = 'Low Stock';
-            statusBg = '#FEF3C7';
-            statusText = '#B45309';
-            stockColor = '#D97706';
+            statusBg = 'var(--badge-amber-bg, #FEF3C7)';
+            statusText = 'var(--badge-amber-text, #B45309)';
+            statusBorder = 'var(--badge-amber-border, transparent)';
+            stockColor = 'var(--badge-amber-text, #D97706)';
+            stockBorder = 'var(--badge-amber-border, transparent)';
         }
 
-        let stockBadgeBg = '#F0FDF4';
-        if (isOutOfStock) stockBadgeBg = '#FEF2F2';
-        else if (isLowStock) stockBadgeBg = '#FEFCE8';
+        let stockBadgeBg = 'var(--badge-green-bg, #F0FDF4)';
+        if (isOutOfStock) stockBadgeBg = 'var(--badge-red-bg, #FEF2F2)';
+        else if (isLowStock) stockBadgeBg = 'var(--badge-amber-bg, #FEFCE8)';
 
         // Variant options label
         let varLabel = '';
@@ -87,8 +93,9 @@ export default function ProductsTable({
         // Check if status is explicitly disabled
         let finalStatusText = product.status || stockStatusText;
         if (product.status === 'Disabled') {
-            statusBg = '#FEE2E2';
-            statusText = '#DC2626';
+            statusBg = 'var(--badge-red-bg, #FEE2E2)';
+            statusText = 'var(--badge-red-text, #DC2626)';
+            statusBorder = 'var(--badge-red-border, transparent)';
             finalStatusText = 'Disabled';
         }
 
@@ -103,7 +110,8 @@ export default function ProductsTable({
                         <img
                             src={product.image || parentProduct?.image || DEFAULT_PLACEHOLDER_IMAGE}
                             alt={product.name}
-                            className="w-10 h-10 rounded-lg object-cover bg-slate-100 border border-slate-200 flex-shrink-0"
+                            className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
+                            style={{ backgroundColor: 'var(--bg-secondary, #F1F5F9)', border: '1px solid var(--border, #E2E8F0)' }}
                             onError={(e) => { e.target.src = DEFAULT_PLACEHOLDER_IMAGE; }}
                         />
                         <div className="flex flex-col" style={{ minWidth: 0, maxWidth: '100%', overflow: 'hidden' }}>
@@ -127,15 +135,15 @@ export default function ProductsTable({
                         </div>
                     </div>
                 </td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', fontSize: '15px', fontWeight: '600', fontVariantNumeric: 'tabular-nums' }}>
+                <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', fontSize: '15px', fontWeight: '600', color: 'var(--accent-blue-text, inherit)', fontVariantNumeric: 'tabular-nums' }}>
                     <CopyableText text={product.part_no} label="Part No." />
                 </td>
                 <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', color: 'var(--table-text-secondary)', fontSize: '15px', fontWeight: '500' }}>{catName}</td>
                 {track_warehouse_locations && (
-                    <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)' }}><code style={{ background: 'var(--bg-secondary)', color: 'var(--primary)', padding: '3px 8px', borderRadius: '4px', fontSize: '13px', fontWeight: 500 }}>{product.address || '—'}</code></td>
+                    <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)' }}><code style={{ background: 'var(--badge-blue-bg, var(--bg-secondary))', color: 'var(--badge-blue-text, var(--primary))', border: '1px solid var(--badge-blue-border, transparent)', padding: '3px 8px', borderRadius: '4px', fontSize: '13px', fontWeight: 500 }}>{product.address || '—'}</code></td>
                 )}
                 <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', textAlign: 'right' }}>
-                    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: '1.2', padding: '4px 10px', borderRadius: '6px', backgroundColor: stockBadgeBg, color: stockColor, minWidth: '54px', fontVariantNumeric: 'tabular-nums' }}>
+                    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: '1.2', padding: '4px 10px', borderRadius: '6px', backgroundColor: stockBadgeBg, color: stockColor, border: `1px solid ${stockBorder}`, minWidth: '54px', fontVariantNumeric: 'tabular-nums' }}>
                         <span style={{ fontSize: '14px', fontWeight: '600' }}>{product.stock}</span>
                         <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>
                             {product.uom ? product.uom.replace(/^.*\/\s*/, '') : 'Units'}
@@ -144,7 +152,7 @@ export default function ProductsTable({
                 </td>
                 <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', color: 'var(--text-primary)', fontWeight: '600', fontSize: '15px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{formatPrice(product.price1, {})}</td>
                 {enable_dual_pricing && (
-                    <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', fontWeight: '600', fontSize: '15px', color: 'var(--primary)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{formatPrice(product.price2, {})}</td>
+                    <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', fontWeight: '600', fontSize: '15px', color: 'var(--accent-blue-text, var(--primary))', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{formatPrice(product.price2, {})}</td>
                 )}
                 <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)', fontWeight: '600', fontSize: '15px', color: hasPoPrice(product.po_price) ? 'var(--text-primary)' : 'var(--table-text-secondary)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }} title={hasPoPrice(product.po_price) ? undefined : 'No P.O. price: typed at a P.O. checkout'}>{hasPoPrice(product.po_price) ? formatPrice(product.po_price, {}) : '—'}</td>
                 <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle)' }}>
@@ -153,6 +161,7 @@ export default function ProductsTable({
                             style={{ 
                                 backgroundColor: statusBg, 
                                 color: statusText, 
+                                border: `1px solid ${statusBorder}`,
                                 padding: '4px 10px', 
                                 borderRadius: '9999px', 
                                 fontSize: '11px', 
@@ -169,8 +178,9 @@ export default function ProductsTable({
                         {product.is_dead_stock && (
                             <span 
                                 style={{ 
-                                    backgroundColor: '#FFE4E6', 
-                                    color: '#BE123C', 
+                                    backgroundColor: 'var(--badge-red-bg, #FFE4E6)', 
+                                    color: 'var(--badge-red-text, #BE123C)', 
+                                    border: '1px solid var(--badge-red-border, transparent)',
                                     padding: '4px 10px', 
                                     borderRadius: '9999px', 
                                     fontSize: '11px', 
@@ -187,7 +197,7 @@ export default function ProductsTable({
                         )}
                     </div>
                 </td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #F1F5F9', textAlign: 'center' }}>
+                <td style={{ padding: '12px 16px', borderBottom: '1px solid var(--table-border-subtle, #F1F5F9)', textAlign: 'center' }}>
                     <div className="flex items-center justify-center gap-1.5" style={{ position: 'relative' }}>
                         {/* Inline View Button */}
                         <button 
@@ -261,7 +271,7 @@ export default function ProductsTable({
                                                 </svg>
                                                 Edit Product
                                             </button>
-                                            <div className="actions-dropdown-divider" style={{ margin: '4px 0', borderTop: '1px solid #E2E8F0' }}></div>
+                                            <div className="actions-dropdown-divider" style={{ margin: '4px 0', borderTop: '1px solid var(--border, #E2E8F0)' }}></div>
                                             <button 
                                                 onClick={(e) => {
                                                     e.stopPropagation();
@@ -287,7 +297,7 @@ export default function ProductsTable({
 
                                     {canDelete && (
                                         <>
-                                            {canEdit && <div className="actions-dropdown-divider" style={{ margin: '4px 0', borderTop: '1px solid #E2E8F0' }}></div>}
+                                            {canEdit && <div className="actions-dropdown-divider" style={{ margin: '4px 0', borderTop: '1px solid var(--border, #E2E8F0)' }}></div>}
                                             <button 
                                                 onClick={(e) => {
                                                     e.stopPropagation();
@@ -322,7 +332,7 @@ export default function ProductsTable({
                 <div style={{
                     position: 'fixed', bottom: '24px', right: '24px', zIndex: 99999,
                     display: 'flex', alignItems: 'center',
-                    background: '#0F172A', color: '#F8FAFC',
+                    background: 'var(--tooltip-bg, #0F172A)', color: '#F5F5F7',
                     padding: '11px 20px', borderRadius: '12px',
                     border: '1px solid rgba(255, 255, 255, 0.12)',
                     boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.15)',
@@ -392,7 +402,7 @@ export default function ProductsTable({
             <div className="card table-card" style={{ overflow: 'visible', paddingBottom: '120px' }}>
                 <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
                     <table className="data-table" style={{ minWidth: '780px', width: '100%' }}>
-                        <thead style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748B', borderBottom: '2px solid var(--table-border)', background: 'var(--table-header-bg)' }}>
+                        <thead style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--table-text-secondary, #64748B)', borderBottom: '2px solid var(--table-border)', background: 'var(--table-header-bg)' }}>
                             <tr>
                                 <th style={{ padding: '12px 16px', fontWeight: '600', textAlign: 'left' }}>Product / Brand</th>
                                 <th style={{ padding: '12px 16px', fontWeight: '600', textAlign: 'left' }}>Part No.</th>

@@ -119,10 +119,10 @@ export default function PaymentMethodsTab({ salesSummary, employees = [], fmt, s
                     <div style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        backgroundColor: '#F1F5F9',
+                        backgroundColor: 'var(--bg-secondary, #F1F5F9)',
                         borderRadius: '8px',
                         padding: '3px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--border, #E2E8F0)',
                         gap: '2px'
                     }}>
                         <button
@@ -138,8 +138,8 @@ export default function PaymentMethodsTab({ salesSummary, employees = [], fmt, s
                                 height: '32px',
                                 borderRadius: '6px',
                                 border: 'none',
-                                backgroundColor: viewMode === 'table' ? '#FFFFFF' : 'transparent',
-                                color: viewMode === 'table' ? '#2563EB' : '#64748B',
+                                backgroundColor: viewMode === 'table' ? 'var(--bg-card, #FFFFFF)' : 'transparent',
+                                color: viewMode === 'table' ? 'var(--primary, #2563EB)' : 'var(--text-secondary, #64748B)',
                                 boxShadow: viewMode === 'table' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                                 cursor: 'pointer',
                                 transition: 'all 0.15s ease'
@@ -167,8 +167,8 @@ export default function PaymentMethodsTab({ salesSummary, employees = [], fmt, s
                                 height: '32px',
                                 borderRadius: '6px',
                                 border: 'none',
-                                backgroundColor: viewMode === 'graph' ? '#FFFFFF' : 'transparent',
-                                color: viewMode === 'graph' ? '#2563EB' : '#64748B',
+                                backgroundColor: viewMode === 'graph' ? 'var(--bg-card, #FFFFFF)' : 'transparent',
+                                color: viewMode === 'graph' ? 'var(--primary, #2563EB)' : 'var(--text-secondary, #64748B)',
                                 boxShadow: viewMode === 'graph' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                                 cursor: 'pointer',
                                 transition: 'all 0.15s ease'

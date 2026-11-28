@@ -444,14 +444,14 @@ export default function IOSDatePicker({
                             <button
                                 type="button"
                                 onClick={handleClear}
-                                style={{ background: 'none', border: 'none', color: '#EF4444', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
+                                style={{ background: 'none', border: 'none', color: 'var(--accent-red-text, #EF4444)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}
                             >
                                 Clear
                             </button>
                             <button
                                 type="button"
                                 onClick={handleToday}
-                                style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
+                                style={{ background: 'none', border: 'none', color: 'var(--accent-blue-text, #3B82F6)', fontSize: '12px', fontWeight: 700, cursor: 'pointer' }}
                             >
                                 Today
                             </button>

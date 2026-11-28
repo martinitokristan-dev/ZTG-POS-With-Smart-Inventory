@@ -69,14 +69,14 @@ function ItemsPurchasedSection({
     } else if (isFullRefund) {
         const pillText = isReturnAction ? 'Full return' : 'Full refund';
         headerPill = (
-            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '600', background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '600', background: 'var(--danger-light, #FEF2F2)', color: 'var(--danger, #DC2626)', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
                 {pillText}
             </span>
         );
     } else if (isPartialRefund) {
         const actionPillWord = isReturnAction ? 'Partial return' : 'Partial refund';
         headerPill = (
-            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '600', background: '#FFFBEB', color: '#B45309', border: '1px solid #FDE68A' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '600', background: 'var(--warning-light, #FFFBEB)', color: 'var(--warning-hover, #B45309)', border: '1px solid rgba(245, 158, 11, 0.35)' }}>
                 {actionPillWord} · {refundedItemsCount} of {itemsCount} {itemsCount === 1 ? 'item' : 'items'}
             </span>
         );
@@ -236,7 +236,7 @@ function ItemsPurchasedSection({
                                                 {item.qty}
                                             </div>
                                             {!isVoid && isRefundOrReturn && refundedQty > 0 && (
-                                                <div style={{ fontSize: '11px', marginTop: '2px', color: '#DC2626', fontWeight: '500', whiteSpace: 'nowrap' }}>
+                                                <div style={{ fontSize: '11px', marginTop: '2px', color: 'var(--accent-red-text, #DC2626)', fontWeight: '500', whiteSpace: 'nowrap' }}>
                                                     {refundedQty} {word}
                                                 </div>
                                             )}
@@ -269,7 +269,7 @@ function ItemsPurchasedSection({
                                         {isRefundOrReturn && (
                                             <td style={{ padding: '12px 12px', textAlign: 'right', verticalAlign: 'middle', fontVariantNumeric: 'tabular-nums', fontSize: '13px', whiteSpace: 'nowrap' }}>
                                                 {item.lineRefunded > 0 ? (
-                                                    <span style={{ color: '#DC2626', fontWeight: '500' }}>
+                                                    <span style={{ color: 'var(--accent-red-text, #DC2626)', fontWeight: '500' }}>
                                                         −{fmt(item.lineRefunded)}
                                                     </span>
                                                 ) : (
@@ -310,7 +310,7 @@ function ItemsPurchasedSection({
                     {isRefundOrReturn && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '6px' }}>
                             <span>Total {word} ({totalRefundedQty} {totalRefundedQty === 1 ? 'pc' : 'pcs'})</span>
-                            <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: '500', color: '#DC2626' }}>
+                            <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: '500', color: 'var(--accent-red-text, #DC2626)' }}>
                                 −{fmt(Number(tx.refunded_amount || 0))}
                             </span>
                         </div>
@@ -368,33 +368,33 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
 
     let title = 'Transaction Details';
     let subtitle = tx.si_no || '—';
-    let statusColor = '#334155';
+    let statusColor = 'var(--text-primary, #334155)';
     let itemsBlock = null;
 
     if (status === 'Restocked') {
         title = 'Restock Details';
         subtitle = 'Inventory restock record';
-        statusColor = '#059669';
+        statusColor = 'var(--success-hover, #059669)';
     } else if (isImportRecord) {
         title = status === 'Imported' ? 'Product Import Details' : 'Import Undone';
         subtitle = `${tx.si_no || '—'} · ${importInfo.file_name || 'Excel file'}`;
-        statusColor = status === 'Imported' ? '#059669' : '#DC2626';
+        statusColor = status === 'Imported' ? 'var(--success-hover, #059669)' : 'var(--danger, #DC2626)';
     } else if (isVoid) {
         title = 'Void Transaction Details';
         subtitle = 'Cancelled sale record';
-        statusColor = '#DC2626';
+        statusColor = 'var(--danger, #DC2626)';
     } else if (isPartialRefund) {
         title = status === 'Return' ? 'Partial Return Details' : 'Partial Refund Details';
         subtitle = tx.si_no || '—';
-        statusColor = '#D97706';
+        statusColor = 'var(--warning-hover, #D97706)';
     } else if (isFullRefund) {
         title = status === 'Return' ? 'Full Return Details' : 'Full Refund Details';
         subtitle = tx.si_no || '—';
-        statusColor = '#DC2626';
+        statusColor = 'var(--danger, #DC2626)';
     } else {
         title = 'Transaction Details';
         subtitle = tx.si_no || '—';
-        statusColor = status === 'Completed' ? '#059669' : '#334155';
+        statusColor = status === 'Completed' ? 'var(--success-hover, #059669)' : 'var(--text-primary, #334155)';
     }
 
     const txItems = Array.isArray(tx.items) ? tx.items : [];
@@ -565,7 +565,7 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                 {auditDetailRow('Action', 'Inventory Restock')}
                                 {auditDetailRow('Date & Time', fmtDate(tx.date || tx.created_at))}
                                 {auditDetailRow('Restocked By', tx.cashier?.full_name || tx.cashier?.name || '—')}
-                                {auditDetailRow('Total Qty Added', `+${tx.total_qty || 0}`, { color: '#059669', fontWeight: '700' })}
+                                {auditDetailRow('Total Qty Added', `+${tx.total_qty || 0}`, { color: 'var(--accent-green-text, #059669)', fontWeight: '700' })}
                                 {auditDetailRow('Reason', reason)}
                             </>
                         )}
@@ -577,7 +577,7 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                 {auditDetailRow('Customer', tx.customer_name || tx.customer?.name || 'Walk-in')}
                                 {auditDetailRow('Served By', tx.checker?.name || tx.cashier?.full_name || tx.cashier?.name || '—')}
                                 {auditDetailRow('Original Sale (after discount)', fmt(totalOriginalAmount))}
-                                {auditDetailRow('Voided Amount', `-${fmt(totalRefundedAmount)}`, { color: '#DC2626', fontWeight: '700' })}
+                                {auditDetailRow('Voided Amount', `-${fmt(totalRefundedAmount)}`, { color: 'var(--accent-red-text, #DC2626)', fontWeight: '700' })}
                                 {auditDetailRow('Net Sales', fmt(0), { color: 'var(--text-primary)', fontWeight: '700' })}
                                 {auditDetailRow('Processed By', tx.approver?.full_name || tx.approver?.name || '—')}
                                 {auditDetailRow('Reason', reason)}
@@ -593,7 +593,7 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                 {auditDetailRow('Payment Method', (tx.payment_method || '—').replace(/\s*\([^)]*\)/g, '').trim())}
                                 {chequeNo && auditDetailRow('Cheque Number', chequeNo)}
                                 {auditDetailRow('Gross Sales', fmt(totalOriginalAmount))}
-                                {totalDiscounts > 0 && auditDetailRow(`Total Discounts${discountTypeLabel}`, `-${fmt(totalDiscounts)}`, { color: '#2563EB', fontWeight: '700' })}
+                                {totalDiscounts > 0 && auditDetailRow(`Total Discounts${discountTypeLabel}`, `-${fmt(totalDiscounts)}`, { color: 'var(--accent-blue-text, #2563EB)', fontWeight: '700' })}
                                 {auditDetailRow(status === 'Deposit' ? 'Deposit Amount Collected' : 'Payment Collected', fmt(tx.amount || tx.total), { color: 'var(--text-primary)', fontWeight: '700' })}
                                 {auditDetailRow('Served By', tx.checker?.name || tx.cashier?.full_name || tx.cashier?.name || '—')}
                                 {auditDetailRow('Status', status, { color: statusColor, fontWeight: '700' })}
@@ -607,10 +607,10 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                 {auditDetailRow(status === 'Imported' ? 'Imported By' : 'Undone By', tx.cashier?.full_name || tx.cashier?.name || '—')}
                                 {auditDetailRow('File', importInfo.file_name || '—')}
                                 {status === 'Imported'
-                                    ? auditDetailRow('Products Added', `${importInfo.products ?? 0} products, ${importInfo.variants ?? 0} variants`, { color: '#059669', fontWeight: '700' })
-                                    : auditDetailRow('Products Removed', `${importInfo.removed?.products ?? importInfo.products ?? 0} products`, { color: '#DC2626', fontWeight: '700' })}
-                                {status === 'Imported' && auditDetailRow('Total Stock Added', `+${tx.total_qty || 0}`, { color: '#059669', fontWeight: '700' })}
-                                {status === 'Imported' && Number(importInfo.failed || 0) > 0 && auditDetailRow('Could Not Be Saved', `${importInfo.failed} products`, { color: '#DC2626', fontWeight: '700' })}
+                                    ? auditDetailRow('Products Added', `${importInfo.products ?? 0} products, ${importInfo.variants ?? 0} variants`, { color: 'var(--accent-green-text, #059669)', fontWeight: '700' })
+                                    : auditDetailRow('Products Removed', `${importInfo.removed?.products ?? importInfo.products ?? 0} products`, { color: 'var(--accent-red-text, #DC2626)', fontWeight: '700' })}
+                                {status === 'Imported' && auditDetailRow('Total Stock Added', `+${tx.total_qty || 0}`, { color: 'var(--accent-green-text, #059669)', fontWeight: '700' })}
+                                {status === 'Imported' && Number(importInfo.failed || 0) > 0 && auditDetailRow('Could Not Be Saved', `${importInfo.failed} products`, { color: 'var(--accent-red-text, #DC2626)', fontWeight: '700' })}
                             </>
                         )}
 
@@ -626,13 +626,13 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                 {isPartialRefund ? (
                                     <>
                                         {auditDetailRow('Original Sale (after discount)', fmt(totalOriginalAmount))}
-                                        {auditDetailRow(isReturnAction ? 'Returned Amount' : 'Refunded Amount', `-${fmt(totalRefundedAmount)}`, { color: '#DC2626', fontWeight: '700' })}
+                                        {auditDetailRow(isReturnAction ? 'Returned Amount' : 'Refunded Amount', `-${fmt(totalRefundedAmount)}`, { color: 'var(--accent-red-text, #DC2626)', fontWeight: '700' })}
                                         {auditDetailRow('Net Sales Remaining', fmt(netSalesRemaining), { color: 'var(--text-primary)', fontWeight: '700', fontSize: '14px' })}
                                     </>
                                 ) : isFullRefund ? (
                                     <>
                                         {auditDetailRow('Original Sale (after discount)', fmt(totalOriginalAmount))}
-                                        {auditDetailRow(isReturnAction ? 'Returned Amount' : 'Refunded Amount', `-${fmt(totalRefundedAmount)}`, { color: '#DC2626', fontWeight: '700' })}
+                                        {auditDetailRow(isReturnAction ? 'Returned Amount' : 'Refunded Amount', `-${fmt(totalRefundedAmount)}`, { color: 'var(--accent-red-text, #DC2626)', fontWeight: '700' })}
                                         {auditDetailRow('Net Sales Remaining', fmt(0), { color: 'var(--text-primary)', fontWeight: '700', fontSize: '14px' })}
                                     </>
                                 ) : (
@@ -641,12 +641,12 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                         {totalDiscounts > 0 && (
                                             (directItemDiscTotal > 0 && orderDiscountAmt > 0) ? (
                                                 <>
-                                                    {auditDetailRow('Item Discounts', `-${fmt(directItemDiscTotal)}`, { color: '#2563EB', fontWeight: '700' })}
-                                                    {auditDetailRow(`Order Discount${discountTypeLabel}`, `-${fmt(orderDiscountAmt)}`, { color: '#2563EB', fontWeight: '700' })}
-                                                    {auditDetailRow('Total Discounts', `-${fmt(totalDiscounts)}`, { color: '#2563EB', fontWeight: '700' })}
+                                                    {auditDetailRow('Item Discounts', `-${fmt(directItemDiscTotal)}`, { color: 'var(--accent-blue-text, #2563EB)', fontWeight: '700' })}
+                                                    {auditDetailRow(`Order Discount${discountTypeLabel}`, `-${fmt(orderDiscountAmt)}`, { color: 'var(--accent-blue-text, #2563EB)', fontWeight: '700' })}
+                                                    {auditDetailRow('Total Discounts', `-${fmt(totalDiscounts)}`, { color: 'var(--accent-blue-text, #2563EB)', fontWeight: '700' })}
                                                 </>
                                             ) : (
-                                                auditDetailRow(`Discount${discountTypeLabel}`, `-${fmt(totalDiscounts)}`, { color: '#2563EB', fontWeight: '700' })
+                                                auditDetailRow(`Discount${discountTypeLabel}`, `-${fmt(totalDiscounts)}`, { color: 'var(--accent-blue-text, #2563EB)', fontWeight: '700' })
                                             )
                                         )}
                                         {auditDetailRow('Net Sales', fmt(tx.amount || tx.total), { color: 'var(--text-primary)', fontWeight: '700', fontSize: '14px' })}
@@ -662,10 +662,10 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
 
                     {status === 'Restocked' && restockEntries.length > 0 && (
                         <div style={{ marginTop: '16px' }}>
-                            <span style={{ fontSize: '11px', fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '10px' }}>Restocked Items</span>
+                            <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '10px' }}>Restocked Items</span>
                             <div style={{ border: '1px solid var(--border)', borderRadius: '10px', overflowX: 'auto', overflowY: 'auto', background: 'var(--bg-card)', maxHeight: '300px' }}>
                                 <table className="modal-table data-table" style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', textAlign: 'left' }}>
-                                    <thead style={{ background: 'var(--table-header-bg)', borderBottom: '2px solid var(--table-border)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748B' }}>
+                                    <thead style={{ background: 'var(--table-header-bg)', borderBottom: '2px solid var(--table-border)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--table-text-secondary, #64748B)' }}>
                                         <tr>
                                             <th style={{ padding: '10px 14px', fontWeight: '600' }}>Part No.</th>
                                             <th style={{ padding: '10px 14px', fontWeight: '600' }}>Product</th>
@@ -690,7 +690,7 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                                                         {prevStock}
                                                     </td>
                                                     <td style={{ padding: '10px 14px', textAlign: 'right', fontWeight: '700', fontVariantNumeric: 'tabular-nums', fontSize: '14px' }}>
-                                                        <span style={{ color: '#059669', background: '#ECFDF5', border: '1px solid #A7F3D0', padding: '2px 8px', borderRadius: '12px', fontSize: '13px' }}>
+                                                        <span style={{ color: 'var(--success-hover, #059669)', background: 'var(--success-light, #ECFDF5)', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '2px 8px', borderRadius: '12px', fontSize: '13px' }}>
                                                             +{entry.qty || 0}
                                                         </span>
                                                     </td>
@@ -707,7 +707,7 @@ export default function TransactionDetailsModal({ isOpen, onClose, transaction, 
                     )}
                     {status === 'Imported' && importInfo.import_batch_id && (
                         <div style={{ marginTop: '16px' }}>
-                            <span style={{ fontSize: '11px', fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '10px' }}>Imported Products</span>
+                            <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '10px' }}>Imported Products</span>
                             <ImportBatchDetails batchId={importInfo.import_batch_id} showSummary={false} />
                         </div>
                     )}

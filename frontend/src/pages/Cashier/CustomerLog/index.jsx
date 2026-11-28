@@ -17,9 +17,9 @@ export default function CustomerLog() {
                     <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>                    </div>
                 </div>
 
-                <div className="content-body" style={{ padding: '20px 24px', backgroundColor: '#F8FAFC', minHeight: 'calc(100vh - 120px)' }}>
+                <div className="content-body" style={{ padding: '20px 24px', backgroundColor: 'var(--bg-canvas, #F8FAFC)', minHeight: 'calc(100vh - 120px)' }}>
                     
-                    <div className="card table-card" style={{ background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--border)' }}>
+                    <div className="card table-card" style={{ background: 'var(--bg-card, #FFFFFF)', borderRadius: '10px', border: '1px solid var(--border)' }}>
                         <div className="table-header-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 24px', borderBottom: '1px solid var(--border)' }}>
                             <h3 style={{ fontSize: '16px', fontWeight: '700', margin: 0, color: 'var(--text-primary)' }}>Customer Directory</h3>
                             

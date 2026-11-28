@@ -74,10 +74,10 @@ export default function ReservationDetailsModal({ isOpen, onClose, reservation, 
                 {/* Body */}
                 <div className="modal-body audit-detail-body" style={{ padding: '20px 24px', maxHeight: '70vh', overflowY: 'auto', background: 'var(--bg-card)' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', columnGap: '32px' }}>
-                        {detailRow('Order Number', r.order_no, { color: 'var(--primary)', fontWeight: '700' })}
-                        {r.deposit_cr_no && detailRow('Deposit C.R. No.', r.deposit_cr_no, { color: '#059669', fontWeight: '700' })}
-                        {r.si_no && detailRow(isDirectFull && !r.deposit_cr_no ? 'Collection Receipt (C.R. No.)' : 'Balance C.R. No.', r.si_no, { color: '#059669', fontWeight: '700' })}
-                        {!r.deposit_cr_no && !r.si_no && crNo && detailRow('Collection Receipt (C.R. No.)', crNo, { color: '#059669', fontWeight: '700' })}
+                        {detailRow('Order Number', r.order_no, { color: 'var(--accent-blue-text, var(--primary))', fontWeight: '700' })}
+                        {r.deposit_cr_no && detailRow('Deposit C.R. No.', r.deposit_cr_no, { color: 'var(--accent-green-text, #059669)', fontWeight: '700' })}
+                        {r.si_no && detailRow(isDirectFull && !r.deposit_cr_no ? 'Collection Receipt (C.R. No.)' : 'Balance C.R. No.', r.si_no, { color: 'var(--accent-green-text, #059669)', fontWeight: '700' })}
+                        {!r.deposit_cr_no && !r.si_no && crNo && detailRow('Collection Receipt (C.R. No.)', crNo, { color: 'var(--accent-green-text, #059669)', fontWeight: '700' })}
                         {detailRow('Customer Name', custName)}
                         {detailRow('Contact Phone', custPhone)}
                         {custEmail !== '—' && detailRow('Customer Email', custEmail)}
@@ -87,23 +87,23 @@ export default function ReservationDetailsModal({ isOpen, onClose, reservation, 
                         {chequeNo && detailRow('Cheque Number', chequeNo)}
                         {detailRow('Payment Type', isDirectFull ? 'Full Payment (100%)' : '50% Deposit')}
                         {detailRow('Total Order Price', fmt(totalVal), { fontWeight: '700' })}
-                        {!isDirectFull && detailRow('Deposit Amount Paid', fmt(depositVal), { color: 'var(--primary)', fontWeight: '700' })}
+                        {!isDirectFull && detailRow('Deposit Amount Paid', fmt(depositVal), { color: 'var(--accent-blue-text, var(--primary))', fontWeight: '700' })}
                         {!isDirectFull && rawStatus === 'completed' && (
-                            detailRow('Balance Paid at Pickup', fmt(totalVal - depositVal), { color: 'var(--success)', fontWeight: '700' })
+                            detailRow('Balance Paid at Pickup', fmt(totalVal - depositVal), { color: 'var(--accent-green-text, var(--success))', fontWeight: '700' })
                         )}
                         {!isDirectFull && rawStatus !== 'completed' && balanceDue > 0 && (
-                            detailRow('Balance Due at Pickup', fmt(balanceDue), { color: 'var(--danger)', fontWeight: '700' })
+                            detailRow('Balance Due at Pickup', fmt(balanceDue), { color: 'var(--accent-red-text, var(--danger))', fontWeight: '700' })
                         )}
                         {detailRow('Reserved By', reservedByName)}
-                        {fullyPaidDate && detailRow('Fulfilled / Paid Date', fullyPaidDate, { color: 'var(--success)', fontWeight: '700' })}
-                        {fulfilledByName && detailRow('Fulfilled By', fulfilledByName, { color: 'var(--success)', fontWeight: '700' })}
+                        {fullyPaidDate && detailRow('Fulfilled / Paid Date', fullyPaidDate, { color: 'var(--accent-green-text, var(--success))', fontWeight: '700' })}
+                        {fulfilledByName && detailRow('Fulfilled By', fulfilledByName, { color: 'var(--accent-green-text, var(--success))', fontWeight: '700' })}
                         {r.notes && detailRow('Notes', r.notes)}
                     </div>
 
                     {/* Items Table */}
                     {items.length > 0 && (
                         <div className="audit-detail-section" style={{ marginTop: '16px' }}>
-                            <span className="audit-detail-section-title" style={{ fontSize: '11px', fontWeight: '700', color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '8px' }}>
+                            <span className="audit-detail-section-title" style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '8px' }}>
                                 Reserved Items ({items.length})
                             </span>
                             <div style={{ border: '1px solid var(--border)', borderRadius: '10px', overflowX: 'hidden', overflowY: 'auto', background: 'var(--bg-card)', maxHeight: '250px' }}>
@@ -129,7 +129,7 @@ export default function ReservationDetailsModal({ isOpen, onClose, reservation, 
 
                                             return (
                                                 <tr key={idx} style={{ borderBottom: '1px solid var(--table-border-subtle)', minHeight: '44px' }}>
-                                                    <td style={{ padding: '10px 12px', fontWeight: isDash ? '500' : '600', color: isDash ? 'var(--text-secondary)' : 'var(--primary)', fontVariantNumeric: 'tabular-nums', overflow: 'hidden' }}>
+                                                    <td style={{ padding: '10px 12px', fontWeight: isDash ? '500' : '600', color: isDash ? 'var(--text-secondary)' : 'var(--accent-blue-text, var(--primary))', fontVariantNumeric: 'tabular-nums', overflow: 'hidden' }}>
                                                         {isDash ? (
                                                             '—'
                                                         ) : (
@@ -161,7 +161,7 @@ export default function ReservationDetailsModal({ isOpen, onClose, reservation, 
                                 type="button" 
                                 className="btn btn-outline" 
                                 onClick={() => onReprintDepositCR ? onReprintDepositCR(r) : (onPrintCR && onPrintCR(r))}
-                                style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '600', color: '#059669', borderColor: '#A7F3D0' }}
+                                style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '600', color: 'var(--accent-green-text, #059669)', borderColor: 'var(--badge-green-border, #A7F3D0)' }}
                             >
                                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -178,7 +178,7 @@ export default function ReservationDetailsModal({ isOpen, onClose, reservation, 
                                 type="button" 
                                 className="btn btn-outline" 
                                 onClick={() => onReprintBalanceCR ? onReprintBalanceCR(r) : (onPrintCR && onPrintCR(r))}
-                                style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '600', color: '#2563EB', borderColor: '#BFDBFE' }}
+                                style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '600', color: 'var(--accent-blue-text, #2563EB)', borderColor: 'var(--badge-blue-border, #BFDBFE)' }}
                             >
                                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -195,7 +195,7 @@ export default function ReservationDetailsModal({ isOpen, onClose, reservation, 
                                 type="button" 
                                 className="btn btn-outline" 
                                 onClick={() => onPrintCR ? onPrintCR(r) : (onReprintDepositCR && onReprintDepositCR(r))}
-                                style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '600', color: '#059669', borderColor: '#A7F3D0' }}
+                                style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '600', color: 'var(--accent-green-text, #059669)', borderColor: 'var(--badge-green-border, #A7F3D0)' }}
                             >
                                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <polyline points="6 9 6 2 18 2 18 9"></polyline>

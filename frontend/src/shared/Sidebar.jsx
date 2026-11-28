@@ -38,7 +38,7 @@ function SidebarTooltip({ label, top, left, visible }) {
             left: left,
             top: top,
             transform: 'translateY(-50%)',
-            backgroundColor: '#0F172A',
+            backgroundColor: 'var(--tooltip-bg, #0F172A)',
             color: '#FFFFFF',
             padding: '7px 14px',
             borderRadius: '8px',
@@ -63,7 +63,7 @@ function SidebarTooltip({ label, top, left, visible }) {
                 transform: 'translateY(-50%)',
                 borderWidth: '5px',
                 borderStyle: 'solid',
-                borderColor: 'transparent #0F172A transparent transparent'
+                borderColor: 'transparent var(--tooltip-bg, #0F172A) transparent transparent'
             }} />
         </div>
     );
@@ -689,7 +689,7 @@ function Sidebar({ isOpen = false, onClose = () => {}, isMobile = false }) {
                                                                             height: '38px',
                                                                             fontSize: '13.5px',
                                                                             fontWeight: 500,
-                                                                            color: isSubActive ? '#FFFFFF' : '#1E293B',
+                                                                            color: isSubActive ? '#FFFFFF' : 'var(--text-primary, #1E293B)',
                                                                             textDecoration: 'none',
                                                                             borderRadius: '8px',
                                                                             backgroundColor: isSubActive ? '#3B82F6' : 'transparent',
@@ -709,7 +709,7 @@ function Sidebar({ isOpen = false, onClose = () => {}, isMobile = false }) {
                                                                             const isActive = link.getAttribute('aria-current') === 'page' || link.classList.contains('active');
                                                                             if (!isActive) {
                                                                                 link.style.backgroundColor = 'transparent';
-                                                                                link.style.color = '#1E293B';
+                                                                                link.style.color = 'var(--text-primary, #1E293B)';
                                                                                 link.querySelectorAll('svg').forEach(s => s.style.stroke = '');
                                                                             }
                                                                         }}
@@ -752,7 +752,7 @@ function Sidebar({ isOpen = false, onClose = () => {}, isMobile = false }) {
                                                     padding: '10px 12px',
                                                     width: '100%',
                                                     height: '42px',
-                                                    color: isActive ? '#FFFFFF' : '#1E293B',
+                                                    color: isActive ? '#FFFFFF' : 'var(--text-primary, #1E293B)',
                                                     textDecoration: 'none',
                                                     fontSize: 14.5,
                                                     fontWeight: 500,
@@ -918,9 +918,9 @@ function Sidebar({ isOpen = false, onClose = () => {}, isMobile = false }) {
                                 }}
                                 onMouseEnter={(e) => {
                                     showTooltip(e, effectiveCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar');
-                                    e.currentTarget.style.backgroundColor = '#EFF6FF';
-                                    e.currentTarget.style.color = '#2563EB';
-                                    e.currentTarget.style.borderColor = '#93C5FD';
+                                    e.currentTarget.style.backgroundColor = 'var(--primary-light, #EFF6FF)';
+                                    e.currentTarget.style.color = 'var(--primary, #2563EB)';
+                                    e.currentTarget.style.borderColor = 'var(--primary, #93C5FD)';
                                     e.currentTarget.style.transform = 'scale(1.05)';
                                 }}
                                 onMouseLeave={(e) => {
@@ -972,7 +972,7 @@ function Sidebar({ isOpen = false, onClose = () => {}, isMobile = false }) {
                             padding: '10px 12px',
                             width: '100%',
                             height: '42px',
-                            color: '#1E293B',
+                            color: 'var(--text-primary, #1E293B)',
                             backgroundColor: 'transparent',
                             border: 'none',
                             borderRadius: 8,

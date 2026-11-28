@@ -127,28 +127,30 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
             padding: '20px'
         }}>
             <div style={{
-                backgroundColor: '#FFFFFF',
+                backgroundColor: 'var(--bg-card, #FFFFFF)',
+                border: '1px solid var(--border, #E2E8F0)',
                 borderRadius: '16px',
                 width: '100%',
                 maxWidth: '440px',
                 boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                overflow: 'hidden',
                 position: 'relative'
             }}>
                 <ImageUploadOverlay isUploading={loading} progress={progress} borderRadius="16px" />
                 {/* Header */}
                 <div style={{
                     padding: '18px 24px',
-                    borderBottom: '1px solid #E2E8F0',
+                    borderBottom: '1px solid var(--border, #E2E8F0)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    backgroundColor: '#FFFFFF'
+                    backgroundColor: 'var(--bg-card, #FFFFFF)'
                 }}>
                     <div>
-                        <h5 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#0F172A' }}>
+                        <h5 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: 'var(--text-primary, #0F172A)' }}>
                             Crop Logo for Sidebar
                         </h5>
-                        <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748B' }}>
+                        <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
                             Adjust position and zoom for the circular sidebar icon
                         </p>
                     </div>
@@ -160,7 +162,7 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                             background: 'none',
                             border: 'none',
                             fontSize: '20px',
-                            color: '#94A3B8',
+                            color: 'var(--text-muted, #94A3B8)',
                             cursor: 'pointer',
                             padding: '4px'
                         }}
@@ -170,15 +172,15 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                 </div>
 
                 {/* Body - Crop Area */}
-                <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', backgroundColor: '#FFFFFF' }}>
+                <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', backgroundColor: 'var(--bg-card, #FFFFFF)' }}>
                     
-                    {/* Light Crop Container */}
+                    {/* Crop Container */}
                     <div style={{
                         width: '100%',
                         padding: '20px',
-                        backgroundColor: '#F8FAFC',
+                        backgroundColor: 'var(--bg-secondary, #F8FAFC)',
                         borderRadius: '12px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--border, #E2E8F0)',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -204,7 +206,7 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 userSelect: 'none',
-                                backgroundColor: '#FFFFFF',
+                                backgroundColor: 'var(--bg-card, #FFFFFF)',
                                 boxShadow: '0 4px 12px rgba(59, 130, 246, 0.15)'
                             }}
                         >
@@ -226,8 +228,8 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                             )}
                         </div>
 
-                        <div style={{ fontSize: '11.5px', fontWeight: '500', color: '#64748B', marginTop: '12px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <div style={{ fontSize: '11.5px', fontWeight: '500', color: 'var(--text-secondary, #64748B)', marginTop: '12px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="5 9 2 12 5 15"></polyline>
                                 <polyline points="9 5 12 2 15 5"></polyline>
                                 <polyline points="15 19 12 22 9 19"></polyline>
@@ -241,7 +243,7 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
 
                     {/* Controls */}
                     <div style={{ width: '100%', marginTop: '20px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '6px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: '600', color: 'var(--text-primary, #475569)', marginBottom: '6px' }}>
                             <span>Zoom</span>
                             <span>{zoomPercent}%</span>
                         </div>
@@ -259,7 +261,7 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                                 cursor: 'pointer'
                             }}
                         />
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#94A3B8', marginTop: '2px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: 'var(--text-muted, #94A3B8)', marginTop: '2px' }}>
                             <span>20%</span>
                             <span>100%</span>
                             <span>300%</span>
@@ -269,17 +271,17 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                     <div style={{
                         marginTop: '16px',
                         padding: '10px 14px',
-                        backgroundColor: '#EFF6FF',
+                        backgroundColor: 'var(--detail-panel-bg, #EFF6FF)',
                         borderRadius: '8px',
-                        border: '1px solid #BFDBFE',
+                        border: '1px solid var(--detail-panel-border, rgba(59, 130, 246, 0.3))',
                         fontSize: '11.5px',
-                        color: '#1E40AF',
+                        color: 'var(--text-primary, #1E40AF)',
                         width: '100%',
                         display: 'flex',
                         alignItems: 'flex-start',
                         gap: '8px'
                     }}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue-text, #1D4ED8)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
                             <circle cx="12" cy="12" r="10"></circle>
                             <line x1="12" y1="16" x2="12" y2="12"></line>
                             <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -293,11 +295,11 @@ function LogoCropModal({ isOpen, onClose, onConfirm, imageFile, loading, progres
                 {/* Footer */}
                 <div style={{
                     padding: '16px 24px',
-                    borderTop: '1px solid #E2E8F0',
+                    borderTop: '1px solid var(--border, #E2E8F0)',
                     display: 'flex',
                     justifyContent: 'flex-end',
                     gap: '10px',
-                    backgroundColor: '#F8FAFC'
+                    backgroundColor: 'var(--bg-secondary, #F8FAFC)'
                 }}>
                     <button
                         type="button"

@@ -72,6 +72,7 @@ export default function TablePagination({
                         <span style={{ color: 'var(--text-muted)' }}>Rows per page:</span>
                         <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
                             <select
+                                className="table-pagination-select"
                                 value={perPage}
                                 onChange={(e) => {
                                     const val = e.target.value === 'All' ? 'All' : Number(e.target.value);

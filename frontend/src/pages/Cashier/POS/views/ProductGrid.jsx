@@ -198,7 +198,7 @@ export default function ProductGrid({
                                             )}
                                         </td>
                                         {enable_dual_pricing && (
-                                            <td style={{ padding: '12px 20px', fontSize: '15px', fontWeight: '600', textAlign: 'right', color: 'var(--primary)', fontVariantNumeric: 'tabular-nums' }}>
+                                            <td style={{ padding: '12px 20px', fontSize: '15px', fontWeight: '600', textAlign: 'right', color: 'var(--accent-blue-text, var(--primary))', fontVariantNumeric: 'tabular-nums' }}>
                                                 {!hasPrice(p.price2) ? (
                                                     <span title={`No ${price2_label || 'Retail Price'} set`} style={{ color: 'var(--table-text-secondary)' }}>—</span>
                                                 ) : !isOut ? (

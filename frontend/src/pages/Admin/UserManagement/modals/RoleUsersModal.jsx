@@ -79,7 +79,7 @@ export default function RoleUsersModal({
                 {/* Header */}
                 <div style={{ padding: '18px 24px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB', flexShrink: 0 }}>
+                        <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: 'var(--badge-blue-bg, #EFF6FF)', border: '1px solid var(--badge-blue-border, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--badge-blue-text, #2563EB)', flexShrink: 0 }}>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                                 <circle cx="9" cy="7" r="4" />
@@ -121,7 +121,7 @@ export default function RoleUsersModal({
                 {/* Body */}
                 <div style={{ padding: '20px 24px', flex: 1, overflowY: 'auto' }}>
                     {removeError && (
-                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 14px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '10px', color: '#DC2626', fontSize: '13px', marginBottom: '16px' }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 14px', backgroundColor: 'var(--danger-light, #FEF2F2)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '10px', color: 'var(--danger-hover, #DC2626)', fontSize: '13px', marginBottom: '16px' }}>
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '1px' }}>
                                 <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                             </svg>
@@ -152,8 +152,8 @@ export default function RoleUsersModal({
                                     width: '52px',
                                     height: '52px',
                                     borderRadius: '50%',
-                                    backgroundColor: '#EFF6FF',
-                                    color: '#2563EB',
+                                    backgroundColor: 'var(--primary-light, #EFF6FF)',
+                                    color: 'var(--primary-hover, #2563EB)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -215,7 +215,7 @@ export default function RoleUsersModal({
                                 return (
                                     <div key={u.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', borderRadius: '10px', border: '1px solid var(--border)', backgroundColor: 'var(--bg-card, #FFFFFF)', gap: '12px', flexWrap: 'wrap' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '200px' }}>
-                                            <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '13px', flexShrink: 0 }}>
+                                            <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--primary-light, #EFF6FF)', color: 'var(--primary-hover, #2563EB)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '13px', flexShrink: 0 }}>
                                                 {(u.full_name || u.name || u.username || 'U').charAt(0).toUpperCase()}
                                             </div>
                                             <div>
@@ -227,7 +227,7 @@ export default function RoleUsersModal({
                                             </div>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                            <span style={{ fontSize: '11.5px', fontWeight: '600', padding: '3px 8px', borderRadius: '6px', backgroundColor: u.status === 'Active' ? '#DCFCE7' : '#F1F5F9', color: u.status === 'Active' ? '#166534' : '#64748B', border: u.status === 'Active' ? '1px solid #BBF7D0' : '1px solid var(--border)' }}>
+                                            <span style={{ fontSize: '11.5px', fontWeight: '600', padding: '3px 8px', borderRadius: '6px', backgroundColor: u.status === 'Active' ? 'var(--success-light, #DCFCE7)' : 'var(--bg-secondary, #F1F5F9)', color: u.status === 'Active' ? 'var(--success-hover, #166534)' : 'var(--text-secondary, #64748B)', border: u.status === 'Active' ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid var(--border)' }}>
                                                 {u.status || 'Active'}
                                             </span>
                                             {isProtectedUser ? (
@@ -238,7 +238,7 @@ export default function RoleUsersModal({
                                                     Protected
                                                 </span>
                                             ) : onRemoveUser ? (
-                                                <button type="button" disabled={isWorking} onClick={() => handleRequestRemove(u)} style={{ padding: '6px 14px', fontSize: '12px', fontWeight: '600', borderRadius: '6px', border: '1px solid #FEE2E2', backgroundColor: '#FEF2F2', color: '#DC2626', cursor: isWorking ? 'wait' : 'pointer', transition: 'all 0.15s ease', whiteSpace: 'nowrap' }}>
+                                                <button type="button" disabled={isWorking} onClick={() => handleRequestRemove(u)} style={{ padding: '6px 14px', fontSize: '12px', fontWeight: '600', borderRadius: '6px', border: '1px solid rgba(239, 68, 68, 0.35)', backgroundColor: 'var(--danger-light, #FEF2F2)', color: 'var(--danger-hover, #DC2626)', cursor: isWorking ? 'wait' : 'pointer', transition: 'all 0.15s ease', whiteSpace: 'nowrap' }}>
                                                     {isWorking ? 'Removing...' : 'Remove from Role'}
                                                 </button>
                                             ) : null}

@@ -195,11 +195,11 @@ export default function ReservationsTable({
                                                                     <span style={{
                                                                         fontWeight: isDash ? 500 : 600,
                                                                         fontSize: '13px',
-                                                                        color: isMatch ? '#2563EB' : (isDash ? 'var(--table-text-secondary)' : 'var(--primary)'),
-                                                                        backgroundColor: isMatch ? 'rgba(37, 99, 235, 0.12)' : 'transparent',
+                                                                        color: isMatch ? 'var(--accent-blue-text, #2563EB)' : (isDash ? 'var(--table-text-secondary)' : 'var(--accent-blue-text, var(--primary))'),
+                                                                        backgroundColor: isMatch ? 'var(--badge-blue-bg, rgba(37, 99, 235, 0.12))' : 'transparent',
                                                                         padding: isMatch ? '1px 5px' : '0',
                                                                         borderRadius: '4px',
-                                                                        border: isMatch ? '1px solid rgba(37, 99, 235, 0.3)' : 'none'
+                                                                        border: isMatch ? '1px solid var(--badge-blue-border, rgba(37, 99, 235, 0.3))' : 'none'
                                                                     }}>
                                                                         {pNo}
                                                                     </span>
@@ -213,7 +213,7 @@ export default function ReservationsTable({
                                                         const singlePNo = (!rawSingle || String(rawSingle).trim().toUpperCase() === 'N/A' || String(rawSingle).trim() === '') ? '—' : String(rawSingle).trim();
                                                         const isSingleDash = singlePNo === '—';
                                                         return (
-                                                            <span style={{ fontWeight: isSingleDash ? 500 : 600, fontSize: '13px', color: isSingleDash ? 'var(--table-text-secondary)' : 'var(--primary)' }}>
+                                                            <span style={{ fontWeight: isSingleDash ? 500 : 600, fontSize: '13px', color: isSingleDash ? 'var(--table-text-secondary)' : 'var(--accent-blue-text, var(--primary))' }}>
                                                                 {singlePNo}
                                                             </span>
                                                         );
@@ -233,7 +233,7 @@ export default function ReservationsTable({
                                                             );
                                                             return (
                                                                 <div key={iIdx} style={{
-                                                                    color: isMatch ? 'var(--primary)' : 'var(--table-text-primary)',
+                                                                    color: isMatch ? 'var(--accent-blue-text, var(--primary))' : 'var(--table-text-primary)',
                                                                     fontWeight: isMatch ? 600 : 400,
                                                                     maxWidth: '100%',
                                                                     overflow: 'hidden'
@@ -296,7 +296,7 @@ export default function ReservationsTable({
                                                 {fmt(totalVal)}
                                             </td>
                                             <td style={{ textAlign: 'right', verticalAlign: 'middle' }}>
-                                                <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--primary)', fontVariantNumeric: 'tabular-nums' }}>
+                                                <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--accent-blue-text, var(--primary))', fontVariantNumeric: 'tabular-nums' }}>
                                                     {fmt(depositVal)}
                                                 </div>
                                                 <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--table-text-muted)', textTransform: 'uppercase', letterSpacing: '0.3px', marginTop: '2px' }}>
@@ -316,7 +316,7 @@ export default function ReservationsTable({
                                                 <div style={{
                                                     fontWeight: 700,
                                                     fontSize: '13px',
-                                                    color: activeTab === 'completed' ? '#059669' : '#DC2626',
+                                                    color: activeTab === 'completed' ? 'var(--accent-green-text, #059669)' : 'var(--accent-red-text, #DC2626)',
                                                     fontVariantNumeric: 'tabular-nums'
                                                 }}>
                                                     {fmt(activeTab === 'completed' ? paidVal : balanceVal)}
@@ -324,7 +324,7 @@ export default function ReservationsTable({
                                                 <div style={{
                                                     fontSize: '11px',
                                                     fontWeight: 700,
-                                                    color: activeTab === 'completed' ? '#059669' : '#DC2626',
+                                                    color: activeTab === 'completed' ? 'var(--accent-green-text, #059669)' : 'var(--accent-red-text, #DC2626)',
                                                     textTransform: 'uppercase',
                                                     letterSpacing: '0.4px',
                                                     marginTop: '2px'
@@ -426,13 +426,13 @@ export default function ReservationsTable({
                                                                             <button 
                                                                                 type="button"
                                                                                 className="actions-dropdown-item"
-                                                                                style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: '#D97706', borderRadius: '4px', fontWeight: '600' }}
+                                                                                style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-amber-text, #D97706)', borderRadius: '4px', fontWeight: '600' }}
                                                                                 onClick={() => {
                                                                                     setOpenDropdownId(null);
                                                                                     setDropdownPos(null);
                                                                                     onUpdateStatus && onUpdateStatus(r.id, 'Order Received');
                                                                                 }}
-                                                                                onMouseOver={e => e.currentTarget.style.backgroundColor = '#FEF3C7'}
+                                                                                onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--badge-amber-bg, #FEF3C7)'}
                                                                                 onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}
                                                                             >
                                                                                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -470,7 +470,7 @@ export default function ReservationsTable({
                                                                             <button 
                                                                                 type="button"
                                                                                 className="actions-dropdown-item"
-                                                                                style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: '#059669', borderRadius: '4px' }}
+                                                                                style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-green-text, #059669)', borderRadius: '4px' }}
                                                                                 onClick={() => {
                                                                                     setOpenDropdownId(null);
                                                                                     setDropdownPos(null);
@@ -493,7 +493,7 @@ export default function ReservationsTable({
                                                                             <button 
                                                                                 type="button"
                                                                                 className="actions-dropdown-item"
-                                                                                style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: '#059669', borderRadius: '4px' }}
+                                                                                style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-green-text, #059669)', borderRadius: '4px' }}
                                                                                 onClick={() => {
                                                                                     setOpenDropdownId(null);
                                                                                     setDropdownPos(null);
@@ -518,13 +518,13 @@ export default function ReservationsTable({
                                                                                 <button 
                                                                                     type="button"
                                                                                     className="actions-dropdown-item disable"
-                                                                                    style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: '#DC2626', borderRadius: '4px' }}
+                                                                                    style={{ width: '100%', textAlign: 'left', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent-red-text, #DC2626)', borderRadius: '4px' }}
                                                                                     onClick={() => {
                                                                                         setOpenDropdownId(null);
                                                                                         setDropdownPos(null);
                                                                                         openCancel && openCancel(r);
                                                                                     }}
-                                                                                    onMouseOver={e => e.currentTarget.style.backgroundColor = '#FEE2E2'}
+                                                                                    onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--badge-red-bg, #FEE2E2)'}
                                                                                     onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}
                                                                                 >
                                                                                     <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -12,7 +12,7 @@ export default function AbnormalAlertsView({ logs, loading, onViewDetails, onRef
             {/* Header Banner */}
             <div style={{ padding: '16px 20px', borderRadius: '12px', backgroundColor: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.25)', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: 'rgba(239, 68, 68, 0.18)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: 'rgba(239, 68, 68, 0.18)', color: 'var(--badge-red-text, #EF4444)', border: '1px solid rgba(239, 68, 68, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
                             <line x1="12" y1="9" x2="12" y2="13"></line>
@@ -73,7 +73,7 @@ export default function AbnormalAlertsView({ logs, loading, onViewDetails, onRef
                                 }}
                             >
                                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', flex: 1, minWidth: '280px' }}>
-                                    <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: isCritical ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.15)', color: isCritical ? '#EF4444' : '#F59E0B', border: isCritical ? '1px solid rgba(239, 68, 68, 0.25)' : '1px solid rgba(245, 158, 11, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                                    <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: isCritical ? 'var(--badge-red-bg, rgba(239, 68, 68, 0.15))' : 'var(--badge-amber-bg, rgba(245, 158, 11, 0.15))', color: isCritical ? 'var(--badge-red-text, #EF4444)' : 'var(--badge-amber-text, #F59E0B)', border: isCritical ? '1px solid var(--badge-red-border, rgba(239, 68, 68, 0.25))' : '1px solid var(--badge-amber-border, rgba(245, 158, 11, 0.25))', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                             <circle cx="12" cy="12" r="10"></circle>
                                             <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -85,7 +85,7 @@ export default function AbnormalAlertsView({ logs, loading, onViewDetails, onRef
                                             <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)' }}>
                                                 {log.action.replace(/_/g, ' ').toUpperCase()}
                                             </span>
-                                            <span style={{ fontSize: '10.5px', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', backgroundColor: isCritical ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.15)', color: isCritical ? '#EF4444' : '#F59E0B', border: isCritical ? '1px solid rgba(239, 68, 68, 0.25)' : '1px solid rgba(245, 158, 11, 0.25)' }}>
+                                            <span style={{ fontSize: '10.5px', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', backgroundColor: isCritical ? 'var(--badge-red-bg, rgba(239, 68, 68, 0.15))' : 'var(--badge-amber-bg, rgba(245, 158, 11, 0.15))', color: isCritical ? 'var(--badge-red-text, #EF4444)' : 'var(--badge-amber-text, #F59E0B)', border: isCritical ? '1px solid var(--badge-red-border, rgba(239, 68, 68, 0.25))' : '1px solid var(--badge-amber-border, rgba(245, 158, 11, 0.25))' }}>
                                                 {log.severity.toUpperCase()}
                                             </span>
                                             <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>

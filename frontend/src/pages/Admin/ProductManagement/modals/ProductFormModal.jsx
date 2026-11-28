@@ -384,7 +384,7 @@ export default function ProductFormModal({
                             </div>
                         )}
 
-                        {(formError || errorMessage) && <div role="alert" style={{ padding: '12px', background: '#FEF2F2', border: '1px solid #FCA5A5', color: '#991B1B', borderRadius: '6px', fontSize: '13px', fontWeight: 600, marginBottom: '16px' }}>{formError || errorMessage}</div>}
+                        {(formError || errorMessage) && <div role="alert" style={{ padding: '12px', background: 'var(--danger-light, #FEF2F2)', border: '1px solid rgba(239, 68, 68, 0.35)', color: 'var(--danger-hover, #991B1B)', borderRadius: '6px', fontSize: '13px', fontWeight: 600, marginBottom: '16px' }}>{formError || errorMessage}</div>}
 
                         <div className="form-group" style={{ marginBottom: '16px' }}>
                             <label className="form-label">Product Image <span style={{ color: 'red' }}>*</span></label>
@@ -706,7 +706,7 @@ export default function ProductFormModal({
                                                             {variantDisplayName}
                                                         </span>
                                                         {selectedOptionLabels.length > 0 && (
-                                                            <span style={{ color: 'var(--primary, #3B82F6)', fontWeight: '600', fontSize: '13px' }}>
+                                                            <span style={{ color: 'var(--accent-blue-text, var(--primary, #3B82F6))', fontWeight: '600', fontSize: '13px' }}>
                                                                 ({selectedOptionLabels.join(', ')})
                                                             </span>
                                                         )}
@@ -714,8 +714,9 @@ export default function ProductFormModal({
                                                             <span
                                                                 style={{
                                                                     fontSize: '11px', fontWeight: 700, padding: '3px 9px', borderRadius: '9999px', lineHeight: 1,
-                                                                    backgroundColor: variantOff ? '#FEE2E2' : '#DCFCE7',
-                                                                    color: variantOff ? '#DC2626' : '#15803D'
+                                                                    backgroundColor: variantOff ? 'var(--badge-red-bg, #FEE2E2)' : 'var(--badge-green-bg, #DCFCE7)',
+                                                                    color: variantOff ? 'var(--badge-red-text, #DC2626)' : 'var(--badge-green-text, #15803D)',
+                                                                    border: `1px solid ${variantOff ? 'var(--badge-red-border, transparent)' : 'var(--badge-green-border, transparent)'}`
                                                                 }}
                                                             >
                                                                 {variantOff ? 'Disabled' : 'Active'}

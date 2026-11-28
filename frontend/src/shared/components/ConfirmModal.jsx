@@ -44,8 +44,8 @@ export default function ConfirmModal({
         switch (variant) {
             case 'danger':
                 return {
-                    iconBg: '#FEE2E2',
-                    iconColor: '#DC2626',
+                    iconBg: 'var(--badge-red-bg, #FEE2E2)',
+                    iconColor: 'var(--badge-red-text, #DC2626)',
                     confirmBg: '#DC2626',
                     confirmHover: '#B91C1C',
                     icon: (
@@ -58,8 +58,8 @@ export default function ConfirmModal({
                 };
             case 'warning':
                 return {
-                    iconBg: '#FEF3C7',
-                    iconColor: '#D97706',
+                    iconBg: 'var(--badge-amber-bg, #FEF3C7)',
+                    iconColor: 'var(--badge-amber-text, #D97706)',
                     confirmBg: '#D97706',
                     confirmHover: '#B45309',
                     icon: (
@@ -73,8 +73,8 @@ export default function ConfirmModal({
             case 'primary':
             default:
                 return {
-                    iconBg: '#EFF6FF',
-                    iconColor: '#2563EB',
+                    iconBg: 'var(--badge-blue-bg, #EFF6FF)',
+                    iconColor: 'var(--badge-blue-text, #2563EB)',
                     confirmBg: '#2563EB',
                     confirmHover: '#1D4ED8',
                     icon: (
