@@ -20,18 +20,26 @@ class ReportService
     private const GIVEN_BACK_STATUSES = ['Refund', 'Return', 'Void'];
 
     /**
-     * Money really paid for the units of a line that were not given back, in pesos.
-     *
-     * Same rule as TransactionService::paidRatio / paidForUnits: line net (price × qty − item
-     * discount) times the sale's paid share (original_amount ÷ sum of line nets, at most 1, which
-     * spreads the order discount), times units kept ÷ units sold. Needs the `tx_lines` join from
-     * lineTotalsSubquery(). The "* 1.0" keeps SQLite from dividing whole numbers.
+     * Net peso value of the remaining (un-refunded) units of one line before spreading any
+     * order-level discount or centavo refund rounding.
      */
-    private const PAID_REVENUE_SQL = 'CASE WHEN tx_lines.lines_net > 0 AND transaction_items.qty > 0 THEN '
+    private const KEPT_LINE_NET_SQL = 'CASE WHEN transaction_items.qty > 0 THEN '
         . '(transaction_items.price * transaction_items.qty - COALESCE(transaction_items.discount, 0)) * 1.0'
         . ' * (transaction_items.qty - COALESCE(transaction_items.refunded_qty, 0)) / transaction_items.qty'
-        . ' * (CASE WHEN COALESCE(transactions.original_amount, transactions.amount) < tx_lines.lines_net'
-        . ' THEN COALESCE(transactions.original_amount, transactions.amount) * 1.0 / tx_lines.lines_net ELSE 1 END)'
+        . ' ELSE 0 END';
+
+    /**
+     * Money really kept for the units of a line that were not given back, in pesos.
+     *
+     * Pro-rates each transaction's actual kept revenue (`transactions.amount`) across its remaining
+     * lines by their share of kept line nets (`KEPT_LINE_NET_SQL / tx_lines.kept_lines_net`), so
+     * Product Performance and Top Categories always reconcile to Total Revenue — including after
+     * item discounts, order discounts, and sequential partial refunds with centavo rounding.
+     * Needs the `tx_lines` join from lineTotalsSubquery(). The "* 1.0" keeps SQLite from dividing
+     * whole numbers.
+     */
+    private const PAID_REVENUE_SQL = 'CASE WHEN tx_lines.kept_lines_net > 0 AND transaction_items.qty > 0 THEN '
+        . 'transactions.amount * 1.0 * (' . self::KEPT_LINE_NET_SQL . ') / tx_lines.kept_lines_net'
         . ' ELSE 0 END';
 
     /**
@@ -54,15 +62,15 @@ class ReportService
     }
 
     /**
-     * Sum of line nets (price × qty − item discount) per transaction, joined as `tx_lines`
-     * so PAID_REVENUE_SQL can spread the order discount over the lines.
+     * Sum of kept line nets ((price × qty − item discount) × kept_qty ÷ qty) per transaction,
+     * joined as `tx_lines` so PAID_REVENUE_SQL can pro-rate `transactions.amount` over kept lines.
      *
      * @return \Illuminate\Database\Query\Builder
      */
     private function lineTotalsSubquery()
     {
         return DB::table('transaction_items')
-            ->select('transaction_id', DB::raw('SUM(price * qty - COALESCE(discount, 0)) as lines_net'))
+            ->select('transaction_id', DB::raw('SUM(' . self::KEPT_LINE_NET_SQL . ') as kept_lines_net'))
             ->groupBy('transaction_id');
     }
 
@@ -103,7 +111,7 @@ class ReportService
             $salesQuery->whereBetween('date', [$utcStart, $utcEnd]);
         }
 
-        $totalRevenue = max(0, (float) (clone $salesQuery)->sum('amount'));
+        $totalRevenue = round(max(0, (float) (clone $salesQuery)->sum('amount')), 2);
         $txCount = (clone $salesQuery)->count();
         $averageTx = $txCount > 0 ? round($totalRevenue / $txCount, 2) : 0.00;
 
@@ -129,7 +137,7 @@ class ReportService
             $topCashier = [
                 'cashier_id' => $topCashierRow->cashier_id,
                 'name' => $cashierUser ? $cashierUser->name : 'Unknown',
-                'total_sales' => (float) $topCashierRow->total_sales,
+                'total_sales' => round((float) $topCashierRow->total_sales, 2),
             ];
         }
 
@@ -144,7 +152,7 @@ class ReportService
             ->get()
             ->map(fn($row) => [
                 'name' => $row->payment_method_normalized,
-                'amount' => (float) $row->total_sales,
+                'amount' => round((float) $row->total_sales, 2),
                 'count' => (int) $row->tx_count,
             ])
             ->toArray();
@@ -165,7 +173,7 @@ class ReportService
                 $last7Days[] = [
                     'date' => today('Asia/Manila')->format('Y-m-d') . ' ' . sprintf('%02d:00:00', $h),
                     'day' => $ampm,
-                    'revenue' => (float) ($trendMap[$h] ?? 0),
+                    'revenue' => round((float) ($trendMap[$h] ?? 0), 2),
                 ];
             }
         } elseif ($norm === 'thismonth') {
@@ -183,7 +191,7 @@ class ReportService
                 $last7Days[] = [
                     'date' => $dateStr,
                     'day' => (string) $i,
-                    'revenue' => (float) ($trendMap[$dateStr] ?? 0),
+                    'revenue' => round((float) ($trendMap[$dateStr] ?? 0), 2),
                 ];
             }
         } elseif ($norm === 'thisyear') {
@@ -198,7 +206,7 @@ class ReportService
                 $last7Days[] = [
                     'date' => now('Asia/Manila')->year . '-' . sprintf('%02d-01', $m),
                     'day' => $monthName,
-                    'revenue' => (float) ($trendMap[$m] ?? 0),
+                    'revenue' => round((float) ($trendMap[$m] ?? 0), 2),
                 ];
             }
         } else {
@@ -217,7 +225,7 @@ class ReportService
                 $last7Days[] = [
                     'date' => $dateStr,
                     'day' => $dayName,
-                    'revenue' => (float) ($trendMap[$dateStr] ?? 0),
+                    'revenue' => round((float) ($trendMap[$dateStr] ?? 0), 2),
                 ];
             }
         }
@@ -559,7 +567,7 @@ class ReportService
                 'address'             => $row->address,
                 'tx_count'            => (int) $row->tx_count,
                 'total_purchases'     => (int) $row->tx_count,
-                'total_spent'         => (float) $row->total_spent,
+                'total_spent'         => round((float) $row->total_spent, 2),
                 'first_purchase_date' => $row->first_transaction,
                 'last_purchase_date'  => $row->last_transaction,
                 'last_transaction'    => $row->last_transaction,
